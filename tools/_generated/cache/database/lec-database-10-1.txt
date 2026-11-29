@@ -1,0 +1,49 @@
+<<<CONTENT>>>
+## 本节要解决的问题
+本节将学习如何在PostgreSQL中使用PL/pgSQL编写存储过程和函数。重点需要掌握变量的声明与使用、流程控制语句的编写方法，以及异常处理机制。我们还将讨论存储过程与应用程序之间的职责划分原则。
+
+## PL/pgSQL变量与控制流
+在PL/pgSQL中，变量使用DECLARE块进行声明，支持各种数据类型。控制流语句包括IF-THEN-ELSE条件判断和LOOP循环结构。异常处理通过EXCEPTION块实现，可以捕获特定错误类型并执行相应的处理逻辑。
+
+## 参数化与结果集返回
+存储过程可以接受输入参数和输出参数，函数则通过RETURN语句返回单个值或结果集。使用RETURN QUERY可以返回查询结果集，这使得函数能够像视图一样返回多行数据，但具有更强的逻辑处理能力。
+
+## 与应用程序层的职责划分
+存储过程应负责数据密集型操作和复杂业务逻辑，而应用程序层主要负责用户交互和业务规则验证。这种划分能够减少网络传输开销，提高系统性能，同时保持代码的模块化和可维护性。
+
+## 代码示例
+```sql
+CREATE OR REPLACE FUNCTION get_employee_salary(dept_id INTEGER)
+RETURNS TABLE(emp_name TEXT, salary NUMERIC) AS $$
+DECLARE
+    min_salary NUMERIC := 5000;
+BEGIN
+    IF dept_id IS NULL THEN
+        RAISE EXCEPTION '部门ID不能为空';
+    END IF;
+    
+    RETURN QUERY
+    SELECT name, salary 
+    FROM employees 
+    WHERE department_id = dept_id AND salary > min_salary;
+    
+EXCEPTION
+    WHEN others THEN
+        RAISE NOTICE '查询过程中发生错误';
+END;
+$$ LANGUAGE plpgsql;
+```
+
+这个示例创建了一个函数，接收部门ID参数，返回该部门中薪资高于5000的员工信息。函数使用了变量声明、条件判断、异常处理等特性，展示了PL/pgSQL的基本编程模式。
+
+## 易错点
+1. 忘记在DECLARE块中声明变量会导致编译错误
+2. 异常处理块中未正确指定异常类型可能无法捕获预期错误
+3. 返回结果集时未使用RETURN QUERY而直接使用SELECT
+
+## 本节小结
+存储过程和函数是数据库编程的重要组成部分，通过PL/pgSQL可以实现复杂的业务逻辑。合理使用变量、控制流和异常处理能够编写出健壮的数据操作代码。同时，需要明确存储过程与应用程序的职责边界，优化系统架构设计。
+
+<<<QUIZ>>>
+Q|choice|在PL/pgSQL中，使用哪个关键字可以返回查询结果集？|RETURN|RETURN QUERY|SELECT|OUTPUT|1|RETURN QUERY专门用于返回查询结果集
+Q|judge|存储过程应该包含用户界面交互逻辑|false|存储过程负责数据操作，界面交互属于应用程序层职责

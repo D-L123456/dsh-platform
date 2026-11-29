@@ -1,0 +1,1 @@
+import{K as c}from"./index-Bki29jQ9.js";async function n(t,a){const{data:e}=await c.get(`/submit/${encodeURIComponent(t)}/practice/pick`,{params:{item_id:a}});return e}async function o(t,a){const{data:e}=await c.post(`/submit/${encodeURIComponent(t)}/practice/eval`,a,{timeout:12e4});return e}export{o as e,n as p};

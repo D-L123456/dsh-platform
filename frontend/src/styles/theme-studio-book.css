@@ -1,0 +1,301 @@
+/**
+ * 教师端工作台：书页皮肤。
+ *
+ * P0 重构：与 theme-book.css 挂载同一组 token（值必须一致），
+ * 本文件的页面级规则负责压过教师端 scoped 里的旧字面量；
+ * 通用组件形制（按钮/输入/模态/状态/页头）已下沉到 theme-book.css 组件规则层，
+ * 这里仅保留「需要 !important 对抗 scoped 旧值」的部分。
+ *
+ * 选择器用 .theme-book.theme-book（0,2,0）+ 视图根类（0,3,0）压过 scoped。
+ */
+
+/* ---------- 第 1 段 · 变量层（与 theme-book.css 值一致） ---------- */
+/* 变量块已删除：原来在 .theme-book.theme-book（0,2,0）上又定义了一整套纸色，
+   而 body[data-theme='book']（0,1,1）上是另一套深色/浅色 —— 同一页两套色打架，
+   这就是「工」看着像半成品的原因。现在统一由 body[data-theme] 提供 token，
+   这个类只保留页面级规则（下面那些 !important 对抗 scoped 的部分）。 */
+
+/* 教师端各页 scoped 里的局部变量 → 全局 token 别名 */
+.theme-book.theme-book .st-page,
+.theme-book.theme-book .lv-page,
+.theme-book.theme-book .rv-page,
+.theme-book.theme-book .db-page {
+  /* sx 主题没有 book 的旧别名（--paper-ink / --paper / --paper-accent…）。
+     这里每条都要给兜底；尤其别再覆盖 --brand —— 中心节点是白字+实底，
+     --brand 一失效就变成白字透明底，看上去像"文字没了"。 */
+  --ink: var(--paper-ink, var(--ink-900));
+  --line: var(--paper-line, var(--paper-400));
+  --brand2: var(--paper-500);
+  background: var(--paper, var(--paper-200)) !important;
+  font-family: var(--paper-sans, var(--font-sans));
+  color: var(--paper-ink, var(--ink-900));
+}
+
+/* ---------- 页面头：双界栏（组件层已写，这里用 !important 对抗 scoped） ---------- */
+.theme-book.theme-book .st-head,
+.theme-book.theme-book .lv-head,
+.theme-book.theme-book .rv-head,
+.theme-book.theme-book .db-head {
+  background: var(--paper-50) !important;
+  border-bottom: 1px solid var(--paper-400) !important;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04) !important;
+}
+.theme-book.theme-book .st-course,
+.theme-book.theme-book .lv-course,
+.theme-book.theme-book .rv-course,
+.theme-book.theme-book .db-course {
+  color: var(--ink-900) !important;
+  font-family: var(--paper-sans);
+  letter-spacing: 0.5px;
+}
+.theme-book.theme-book .st-sub,
+.theme-book.theme-book .lv-sub,
+.theme-book.theme-book .rv-sub,
+.theme-book.theme-book .db-sub { color: var(--ink-400) !important; }
+
+/* ---------- 卡片 / 侧栏（签名双界栏） ---------- */
+.theme-book.theme-book .st-side,
+.theme-book.theme-book .lv-side,
+.theme-book.theme-book .rv-card,
+.theme-book.theme-book .db-card,
+.theme-book.theme-book .lv-q {
+  background: var(--paper-50) !important;
+  border: 1px solid var(--paper-400) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: var(--shadow-1) !important;
+}
+.theme-book.theme-book .lv-q-head,
+.theme-book.theme-book .rv-card-head {
+  background: var(--paper-accent-soft, var(--brand-soft, #e9f4f6)) !important;
+  border-bottom: 1px solid var(--paper-400) !important;
+  box-shadow: none !important;
+}
+.theme-book.theme-book .lv-match-card,
+.theme-book.theme-book .lv-report-row,
+.theme-book.theme-book .lv-add-row,
+.theme-book.theme-book .lv-inline {
+  background: var(--paper-50) !important;
+  border: 1px solid var(--paper-400) !important;
+  border-radius: var(--r-md) !important;
+}
+
+/* ---------- 按钮：印章感（统一无衬线） ---------- */
+.theme-book.theme-book .st-btn,
+.theme-book.theme-book .lv-btn,
+.theme-book.theme-book .rv-btn,
+.theme-book.theme-book .db-btn,
+.theme-book.theme-book .lv-type-btn {
+  background: var(--paper-100) !important;
+  border: 1px solid var(--paper-400) !important;
+  border-radius: var(--r-sm) !important;
+  color: var(--ink-700) !important;
+  font-family: var(--paper-sans) !important;
+  letter-spacing: 0.5px;
+  box-shadow: none !important;
+}
+.theme-book.theme-book .st-btn:hover,
+.theme-book.theme-book .lv-btn:hover,
+.theme-book.theme-book .rv-btn:hover,
+.theme-book.theme-book .db-btn:hover {
+  border-color: var(--brand) !important;
+  color: var(--ink-900) !important;
+  transform: none !important;
+}
+/* 主操作 = primary 印章钮（--seal 行动色） */
+.theme-book.theme-book .st-primary,
+.theme-book.theme-book .lv-primary,
+.theme-book.theme-book .rv-primary {
+  background: var(--seal) !important;
+  border-color: var(--seal) !important;
+  color: #fffdf7 !important;
+  font-weight: 600;
+}
+.theme-book.theme-book .st-primary:hover:not(:disabled),
+.theme-book.theme-book .lv-primary:hover:not(:disabled),
+.theme-book.theme-book .rv-primary:hover:not(:disabled) {
+  background: var(--seal-deep) !important;
+  border-color: var(--seal-deep) !important;
+}
+.theme-book.theme-book .st-primary:active:not(:disabled),
+.theme-book.theme-book .lv-primary:active:not(:disabled),
+.theme-book.theme-book .rv-primary:active:not(:disabled) {
+  box-shadow: inset 0 1px 2px rgba(var(--seal-rgb), 0.35) !important;
+}
+.theme-book.theme-book .st-primary:disabled,
+.theme-book.theme-book .lv-primary:disabled {
+  background: var(--paper-300) !important;
+  border-color: var(--paper-400) !important;
+  color: var(--ink-400) !important;
+}
+
+/* 选中态：淡底 + 品牌边 */
+.theme-book.theme-book .lv-side-tab.on,
+.theme-book.theme-book .lv-tab.on,
+.theme-book.theme-book .lv-level-chip.on,
+.theme-book.theme-book .lv-task.on {
+  background: var(--paper-accent-soft, var(--brand-soft, #e9f4f6)) !important;
+  border-color: var(--paper-accent, var(--brand, #0c8599)) !important;
+  color: var(--paper-accent, var(--brand, #0c8599)) !important;
+  box-shadow: none !important;
+}
+.theme-book.theme-book .lv-side-tab,
+.theme-book.theme-book .lv-tab,
+.theme-book.theme-book .lv-level-chip {
+  background: transparent !important;
+  border: 1px solid var(--paper-400) !important;
+  border-radius: var(--r-sm) !important;
+  color: var(--ink-500) !important;
+  font-family: var(--paper-sans) !important;
+}
+
+/* ---------- 输入（无衬线 + 焦点环） ---------- */
+.theme-book.theme-book .st-input,
+.theme-book.theme-book .lv-input,
+.theme-book.theme-book .lv-textarea,
+.theme-book.theme-book .rv-input,
+.theme-book.theme-book .if-input {
+  background: var(--paper-50) !important;
+  border: 1px solid var(--paper-400) !important;
+  border-radius: var(--r-sm) !important;
+  color: var(--ink-900) !important;
+  font-family: var(--paper-sans) !important;
+  box-shadow: none !important;
+}
+.theme-book.theme-book .st-input:focus,
+.theme-book.theme-book .lv-input:focus,
+.theme-book.theme-book .lv-textarea:focus {
+  border-color: var(--brand) !important;
+  box-shadow: var(--ring-focus) !important;
+}
+
+/* ---------- 图谱 ---------- */
+.theme-book.theme-book .st-canvas {
+  background: var(--paper) !important;
+  background-image: radial-gradient(circle at 1px 1px, var(--paper-400) 1px, transparent 0) !important;
+  background-size: 22px 22px !important;
+}
+.theme-book.theme-book .st-node {
+  background: var(--paper-50) !important;
+  border: 1px solid var(--paper-400) !important;
+  border-radius: var(--r-seal) !important;
+  color: var(--ink-900) !important;
+  box-shadow: var(--shadow-1) !important;
+}
+.theme-book.theme-book .st-node.on {
+  border-color: var(--seal) !important;
+  background: var(--paper-50) !important;
+  box-shadow: var(--ring-focus) !important;
+}
+/* 一级能力：左缘黄铜印 —— 层级信息用黄铜，不用绿（绿=达成） */
+.theme-book.theme-book .st-node.is-cap {
+  box-shadow: inset 2px 0 0 var(--accent) !important;
+}
+/* 课程中心节点：墨蓝实底。绿色留给"已达成的节点"。 */
+.theme-book.theme-book .st-center {
+  background: var(--brand, #0c8599) !important;
+  color: #ffffff !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: none !important;
+  font-family: var(--paper-sans) !important;
+  letter-spacing: 0;
+}
+.theme-book.theme-book .st-center-add {
+  background: var(--paper-50) !important;
+  color: var(--paper-accent, var(--brand, #0c8599)) !important;
+  border: 1px solid var(--paper-accent, var(--brand, #0c8599)) !important;
+  box-shadow: none !important;
+}
+.theme-book.theme-book .st-link { stroke: var(--paper-500) !important; }
+.theme-book.theme-book .st-link.d2 { stroke: var(--paper-400) !important; }
+
+/* ---------- 进度条 / 雷达 ---------- */
+/* 这条是「轨道」的底色。⚠️ 必须排除 i.fx-bar：
+   填充元素本身也带 -bar 字样（class="fx-bar"），会被 [class*='-bar'] 命中，
+   于是填充被涂成和轨道一样的 paper-300 —— 表现就是"有百分比、有轨道、没有条"。
+   只有父容器不是 *-bar 的进度条（如 .cd-prog > i.fx-bar）会踩到，
+   父容器是 *-bar 的（如 .pp-match-bar > i）靠后面的 `i` 规则压回来，所以只坏一部分。 */
+.theme-book.theme-book [class*='-bar']:not(.fx-bar) {
+  background: var(--paper-300) !important;
+  border-radius: var(--r-pill) !important;
+  box-shadow: none !important;
+}
+.theme-book.theme-book [class*='-bar'] i {
+  background: linear-gradient(90deg, var(--paper-500), var(--brand)) !important;
+  border-radius: var(--r-pill) !important;
+}
+.theme-book.theme-book .db-shape {
+  fill: rgba(var(--brand-rgb), 0.16) !important;
+  stroke: var(--brand) !important;
+}
+.theme-book.theme-book .db-shape-student {
+  fill: rgba(var(--seal-rgb), 0.16) !important;
+  stroke: var(--seal) !important;
+}
+.theme-book.theme-book .db-grid-line,
+.theme-book.theme-book .db-axis { stroke: rgba(var(--ink-rgb), 0.08) !important; }
+
+/* ---------- 排行 / 5C ---------- */
+/* 名次用黄铜，不用绿：绿在本系统里专指「达成 / 正确」，
+   拿它标第 1 名会让人以为"绿色 = 已完成"这类语义。 */
+.theme-book.theme-book .db-rank li.top { background: var(--accent-soft) !important; }
+.theme-book.theme-book .db-rank li.top .db-rank-no {
+  background: transparent !important;
+  color: var(--accent) !important;
+  font-weight: 700 !important;
+  border-radius: var(--r-seal) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+.theme-book.theme-book .db-rank-score,
+.theme-book.theme-book .db-out-rate.hi,
+.theme-book.theme-book .db-out-avg,
+.theme-book.theme-book .db-item-rate,
+.theme-book.theme-book .db-legend b { color: var(--brand) !important; }
+.theme-book.theme-book .db-out-avg { background: rgba(var(--brand-rgb), 0.1) !important; }
+
+/* ---------- 弹窗 ---------- */
+.theme-book.theme-book .lv-modal,
+.theme-book.theme-book .st-modal {
+  background: var(--paper-50) !important;
+  border: 1px solid var(--paper-400) !important;
+  border-radius: var(--r-lg) !important;
+  box-shadow: var(--shadow-modal) !important;
+}
+.theme-book.theme-book .lv-mask,
+.theme-book.theme-book .st-mask {
+  background: rgba(var(--ink-rgb), 0.4) !important;
+  backdrop-filter: blur(3px);
+}
+
+/* ---------- 向导条 ---------- */
+.theme-book.theme-book .fs-bar {
+  background: var(--paper-50) !important;
+  border-bottom: 1px solid var(--paper-400) !important;
+}
+.theme-book.theme-book .fs-link { color: var(--ink-500); }
+.theme-book.theme-book .fs-link:hover { background: var(--paper-accent-soft, var(--brand-soft, #e9f4f6)); color: var(--paper-accent, var(--brand, #0c8599)); }
+.theme-book.theme-book .fs-dot {
+  background: var(--paper-300) !important;
+  border: 1px solid var(--paper-400) !important;
+  color: var(--ink-500) !important;
+}
+/* 当前步骤＝淡青底 + 深青字（青阅统一语言：soft 底强调，不再用实底白字——
+   墨蓝时代的实底白字在青色品牌色上对比度不足，且与其余三步反差过大） */
+.theme-book.theme-book .fs-item.on .fs-link {
+  background: var(--brand-soft) !important;
+  color: var(--brand-deep) !important;
+}
+/* 副标题跟主标签同色系，只降一档 */
+.theme-book.theme-book .fs-item.on .fs-hint { color: var(--brand-deep) !important; opacity: 0.75; }
+.theme-book.theme-book .fs-item.on .fs-dot {
+  background: var(--brand) !important;
+  border-color: var(--brand) !important;
+  color: #ffffff !important;
+}
+.theme-book.theme-book .fs-item.done .fs-dot {
+  background: var(--seal) !important;
+  border-color: var(--seal) !important;
+  color: #fffdf7 !important;
+}
+.theme-book.theme-book .fs-item.done .fs-label { color: var(--ink-700) !important; }
+.theme-book.theme-book .fs-line { background: var(--paper-400) !important; }
+.theme-book.theme-book .fs-line.lit { background: var(--warn) !important; }

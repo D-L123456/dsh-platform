@@ -1,0 +1,45 @@
+<<<CONTENT>>>
+## 什么是并查集
+并查集是一种用于处理不相交集合合并与查询问题的数据结构，特别适合解决等价类划分和连通分量问题。本节将重点介绍并查集的三个核心操作：MakeSet、Find和Union，以及两种优化方法：路径压缩和按秩合并。这些优化能使操作时间复杂度接近常数级O(α(n))，其中α(n)是反阿克曼函数。最后我们会看到并查集在Kruskal最小生成树算法中的典型应用。
+
+## 核心操作与优化
+MakeSet操作用于初始化，每个元素自成一个集合。Find操作查找元素所在集合的代表元（根节点），Union操作合并两个元素所在的集合。朴素实现可能导致树形结构退化为链表，使时间复杂度恶化至O(n)。通过路径压缩（在Find操作中 flatten 树结构）和按秩合并（在Union时总是将小树合并到大树上），可以将单次操作均摊时间复杂度优化至近O(1)。
+
+## 代码实现与Kruskal应用
+以下Python代码实现了带路径压缩和按秩合并的并查集：
+
+```python
+class UnionFind:
+    def __init__(self, n):
+        self.parent = list(range(n))
+        self.rank = [0] * n
+        
+    def find(self, x):
+        if self.parent[x] != x:
+            self.parent[x] = self.find(self.parent[x])
+        return self.parent[x]
+    
+    def union(self, x, y):
+        rx, ry = self.find(x), self.find(y)
+        if rx == ry:
+            return
+        if self.rank[rx] < self.rank[ry]:
+            self.parent[rx] = ry
+        elif self.rank[rx] > self.rank[ry]:
+            self.parent[ry] = rx
+        else:
+            self.parent[ry] = rx
+            self.rank[rx] += 1
+```
+
+在Kruskal算法中，并查集用于高效判断边是否会形成环：将边按权重排序后，依次尝试加入边，若边的两个顶点不属于同一集合（即不连通）则合并，否则跳过。
+
+## 易错点
+常见的错误包括：忘记初始化父指针和秩数组；在Union时未先调用Find获取根节点；错误实现路径压缩（应递归更新父指针）；混淆按秩合并与路径压缩的作用时机。
+
+## 本节小结
+并查集通过MakeSet/Find/Union三操作高效处理集合合并与查询问题，配合路径压缩和按秩合并可达近线性时间复杂度。它在连通分量判断和Kruskal等图算法中具有重要应用价值。
+
+<<<QUIZ>>>
+Q|choice|在并查集的优化中，路径压缩主要改善哪个操作的时间复杂度？|MakeSet|Find|Union|按秩合并|1|路径压缩通过在Find操作中 flatten 树结构来优化查询效率
+Q|judge|在Kruskal算法中，并查集用于判断加入边是否会形成环|true|通过Find操作判断边的两个顶点是否属于同一集合（连通）来检测环

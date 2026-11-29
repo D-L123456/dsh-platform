@@ -1,0 +1,41 @@
+FROM python:3.13-slim
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1 \
+    TZ=Asia/Shanghai
+
+WORKDIR /app
+
+# curl 供 healthcheck 用；tzdata 让容器内时间与国内一致
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends curl tzdata \
+ && ln -snf /usr/share/zoneinfo/$TZ /etc/localtime \
+ && rm -rf /var/lib/apt/lists/*
+
+COPY backend/requirements.txt /app/backend/requirements.txt
+RUN pip install --no-cache-dir -r /app/backend/requirements.txt
+
+# 只拷代码；data / static / packs 由 compose 挂载进来
+COPY backend/app /app/backend/app
+COPY backend/run_server.py /app/backend/run_server.py
+
+# 目录结构必须与本地一致，否则下面三处硬编码路径会断：
+#   app/services/packs.py     parents[3] / "packs"
+#   app/services/material.py  parents[2] / "data" / "materials"
+#   app/main.py               ../static
+RUN mkdir -p /app/backend/data/materials /app/backend/static /app/packs
+
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \
+  CMD curl -fsS http://127.0.0.1:8000/health || exit 1
+
+# 必须单 worker：知识库索引(kb.py)是进程内内存缓存，
+# swarm 会话与 SSE 流也在内存里有状态。多 worker 会导致
+# 内存翻倍 + 各 worker 索引不一致（学生查到的教材片段时有时无）。
+CMD ["python", "-m", "uvicorn", "app.main:app", \
+     "--app-dir", "/app/backend", \
+     "--host", "0.0.0.0", "--port", "8000", \
+     "--workers", "1", \
+     "--proxy-headers", "--forwarded-allow-ips", "*"]

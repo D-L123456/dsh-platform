@@ -1,0 +1,591 @@
+/**
+ * 全息主题（cosmos）· 2026-11-05  v2
+ * ============================================================
+ * 照着 open2_3d 的 MetaverseView 做，不是"深色皮肤"而是**全息投影**：
+ *
+ *   底层   #050912 深空 + 青色网格 + 星点 + 两团辉光（相当于那页的 3D 场景）
+ *   上层   一块 96vw×96vh 的浅色全息屏：
+ *          linear-gradient(135deg,#fff,#f1f8fb,#ebf4f8) + 1px 青边
+ *          + 0 0 80px rgba(8,145,178,.15) 外发光 + 内高光
+ *   细节   青色 #0e7490 字、letter-spacing 1~2px、渐变面板头、
+ *          光晕按钮、顶部扫描线动画、全息开机动画
+ *
+ * 所以 token 仍然是**浅色**（纸白/墨字），只是把主色换成青、把卡片换成玻璃、
+ * 把整页抬到一块全息屏上。组件层复用 theme-book.css（前缀已含 cosmos）。
+ */
+
+/* ============================================================
+   1 · Token：浅色全息
+   ============================================================ */
+body[data-theme='cosmos'] {
+  -webkit-font-smoothing: antialiased;
+
+  --paper-50: #ffffff;
+  --paper-100: #f5fafd;
+  --paper-200: #eef7fb;
+  --paper-300: #e2eff6;
+  --paper-400: #cfe3ee;
+  --paper-500: #a9c9d8;
+
+  --ink-900: #0f172a;
+  --ink-700: #334155;
+  --ink-500: #47607a;
+  --ink-400: #6b879c;
+  --ink-300: #9fb6c6;
+  --ink-rgb: 15, 23, 42;
+
+  /* 主色：全息青（#0891b2 / #06b6d4 是参考项目一对渐变） */
+  --brand: #0891b2;
+  --brand-deep: #0e7490;
+  --brand-soft: rgba(8, 145, 178, 0.08);
+  --brand-rgb: 8, 145, 178;
+
+  --accent: #06b6d4;
+  --accent-deep: #0891b2;
+  --accent-soft: rgba(6, 182, 212, 0.1);
+  --accent-rgb: 6, 182, 212;
+
+  --seal: #0d9488;
+  --seal-deep: #0f766e;
+  --seal-soft: rgba(13, 148, 136, 0.1);
+  --seal-rgb: 13, 148, 136;
+  --ok: #059669;
+  --ok-soft: rgba(5, 150, 105, 0.1);
+  --ok-rgb: 5, 150, 105;
+  --warn: #b45309;
+  --warn-soft: rgba(180, 83, 9, 0.1);
+  --warn-rgb: 180, 83, 9;
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.09);
+  --danger-rgb: 220, 38, 38;
+  --info: #0891b2;
+  --info-soft: rgba(8, 145, 178, 0.08);
+
+  /* 形制：参考项目是 8~16px 圆角 + 青边 + 柔和外阴影。
+     --r-seal 原来继承纸质主题的 2px，是全站"直角切割"的根源（序号、徽章、小标签全是方角）。 */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --r-seal: 8px;
+  --shadow-1: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-2: 0 4px 16px rgba(15, 23, 42, 0.08);
+  --shadow-3: 0 12px 36px rgba(15, 23, 42, 0.12);
+  --shadow-modal: 0 20px 60px rgba(15, 23, 42, 0.22), 0 0 40px rgba(8, 145, 178, 0.15);
+  --ring-focus: 0 0 0 3px rgba(8, 145, 178, 0.18);
+
+  /* 旧别名 */
+  --paper: var(--paper-200);
+  --paper-card: var(--paper-50);
+  --paper-line: var(--paper-400);
+  --paper-line-soft: var(--paper-300);
+  --paper-ink: var(--ink-900);
+  --paper-ink-2: var(--ink-700);
+  --paper-ink-3: var(--ink-400);
+  --paper-accent: var(--brand);
+  --paper-accent-soft: var(--brand-soft);
+  --paper-sans: var(--font-sans);
+  --paper-serif: var(--font-serif);
+  --meta-bg: var(--paper-200);
+  --meta-text: var(--ink-900);
+  --meta-text-dim: var(--ink-400);
+  --meta-border: var(--paper-400);
+  --meta-cyan: var(--brand);
+  --meta-gold: var(--warn);
+  --meta-panel: rgba(255, 255, 255, 0.92);
+
+  color: var(--ink-900);
+}
+
+/* ============================================================
+   2 · 底层：深空场景（网格 + 星点 + 两团辉光）
+   ============================================================ */
+body[data-theme='cosmos'] {
+  background-color: #050912 !important;
+  background-image:
+    radial-gradient(720px 420px at 22% 8%, rgba(0, 229, 255, 0.10), transparent 62%),
+    radial-gradient(680px 420px at 82% 92%, rgba(0, 136, 255, 0.10), transparent 62%),
+    linear-gradient(rgba(0, 229, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.055) 1px, transparent 1px),
+    radial-gradient(1.2px 1.2px at 18% 26%, rgba(180, 245, 255, 0.9), transparent 60%),
+    radial-gradient(1px 1px at 64% 14%, rgba(160, 220, 255, 0.8), transparent 60%),
+    radial-gradient(1.3px 1.3px at 41% 74%, rgba(255, 255, 255, 0.75), transparent 60%),
+    radial-gradient(1px 1px at 86% 58%, rgba(150, 235, 255, 0.8), transparent 60%),
+    radial-gradient(1px 1px at 9% 82%, rgba(255, 255, 255, 0.6), transparent 60%) !important;
+  /* 注意：background-image 只接受 <image>，末尾原来写了个 #050912 颜色值，
+     会让整条声明被浏览器判为非法 → 网格/星点全都不渲染，只剩纯黑。
+     底色交给上面的 background-color 即可。 */
+  background-size:
+    auto, auto,
+    64px 64px, 64px 64px,
+    280px 280px, 360px 360px, 440px 440px, 320px 320px, 400px 400px;
+  /* 注意：这里**不能**给 #app 加内边距或缩高。
+     pp / cap 这些页面用 100vw 排版，屏一缩就横向溢出、右侧被裁。
+     所以深空边框用一层 fixed 覆盖层画在四周（见下），页面本身仍是满宽 100vw。 */
+}
+
+/* ============================================================
+   3 · 全息屏：固定覆盖层画边框，不动页面布局
+   ============================================================ */
+body[data-theme='cosmos']::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  pointer-events: none;
+  /* 上边收细：流程条（FlowSteps）就贴在页面最顶部，厚边框会切掉它 */
+  border-width: 6px clamp(14px, 1.6vw, 24px) clamp(14px, 1.6vw, 24px);
+  border-style: solid;
+  border-color: #050912;
+  border-radius: 14px;
+  box-shadow:
+    inset 0 0 0 1px rgba(8, 145, 178, 0.34),
+    inset 0 0 70px rgba(8, 145, 178, 0.10);
+}
+
+/* 页面底色就是"全息屏"本身：浅色渐变 + 轻微青调 */
+body[data-theme='cosmos'] #app {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.97) 0%, rgba(241, 248, 251, 0.95) 50%, rgba(235, 244, 248, 0.97) 100%);
+  border-radius: 8px;
+  animation: holoIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes holoIn {
+  0% { opacity: 0; transform: scaleY(0.02) scaleX(0.6); filter: blur(6px); }
+  60% { opacity: 1; transform: scaleY(1) scaleX(1); filter: blur(0); }
+  100% { opacity: 1; transform: scaleY(1) scaleX(1); filter: blur(0); }
+}
+
+/* 扫描线：参考项目里那道循环的青色光线 */
+body[data-theme='cosmos'] #app::after {
+  content: '';
+  position: fixed;
+  left: clamp(14px, 1.6vw, 24px);
+  right: clamp(14px, 1.6vw, 24px);
+  height: 2px;
+  z-index: 9991;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(8, 145, 178, 0.45), transparent);
+  opacity: 0.3;
+  animation: holoScan 6s linear infinite;
+}
+@keyframes holoScan {
+  0% { top: 46px; }
+  100% { top: calc(100vh - 14px); }
+}
+
+/* ============================================================
+   4 · 组件语言：青边玻璃 + 渐变头 + 光晕按钮
+   ============================================================ */
+
+/* 卡片：白色玻璃 + 青细边 + 轻阴影（对应 .panel-card） */
+body[data-theme='cosmos'] :is(
+  .pt-card, .cp-course, .cp-panel, .th-card, .fc-card, .fc-col, .fc-side,
+  .bg-detail, .bg-edit, .st-panel, .lv-panel, .ss-card, .cap-card, .cap-head,
+  .pp-glass, .pp-task-head, .pp-stage, .pp-report
+) {
+  background: rgba(255, 255, 255, 0.96) !important;
+  /* 参考项目的卡片没有"刻出来"的硬边：1px 浅青线 + 大范围柔影。
+     但不能淡到看不见——卡片和屏底都是浅色，全靠这条线分层。 */
+  border-color: rgba(15, 23, 42, 0.08) !important;
+  border-radius: var(--r-md);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 10px 26px rgba(15, 23, 42, 0.06);
+  backdrop-filter: blur(8px);
+}
+
+/* 输入框：白底青边，聚焦发光 */
+body[data-theme='cosmos'] :is(input, textarea, select) {
+  border-color: rgba(8, 145, 178, 0.22) !important;
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--ink-900);
+  caret-color: var(--brand);
+}
+body[data-theme='cosmos'] :is(input, textarea, select):focus {
+  outline: none;
+  border-color: #0891b2 !important;
+  box-shadow: 0 0 0 3px rgba(8, 145, 178, 0.12);
+}
+body[data-theme='cosmos'] :is(input, textarea)::placeholder { color: #94a3b8; }
+
+/* 主按钮：青蓝渐变（参考 .confirm-btn.ok） */
+body[data-theme='cosmos'] :is(.fc-primary, .th-primary, .cp-primary, .pp-btn-primary, .pp-guide-go) {
+  background: linear-gradient(135deg, #0891b2, #06b6d4) !important;
+  border-color: #0891b2 !important;
+  color: #fff !important;
+  box-shadow: 0 4px 14px rgba(8, 145, 178, 0.28);
+}
+body[data-theme='cosmos'] :is(.fc-primary, .th-primary, .cp-primary, .pp-btn-primary, .pp-guide-go):hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(8, 145, 178, 0.38);
+}
+
+/* 次级按钮：透明底 + 青边，hover 上浮（参考 .nav-btn） */
+body[data-theme='cosmos'] :is(.fc-btn, .th-btn, .cp-btn, .lv-link, .bg-import) {
+  border-color: rgba(8, 145, 178, 0.28);
+  color: #0e7490;
+  background: rgba(8, 145, 178, 0.05);
+}
+body[data-theme='cosmos'] :is(.fc-btn, .th-btn, .cp-btn, .bg-import):hover:not(:disabled) {
+  background: rgba(8, 145, 178, 0.12);
+  border-color: rgba(8, 145, 178, 0.5);
+  color: #0e7490;
+}
+
+/* 页面标题：青墨色（字距只给小标签，大标题加了会挤到换行） */
+body[data-theme='cosmos'] :is(h1, .fc-title h1, .th-title) {
+  color: #0e7490;
+}
+body[data-theme='cosmos'] :is(.fc-eyebrow, .th-sub, .bg-title p) {
+  letter-spacing: 1.2px;
+}
+
+/* 表头 / 面板标题：青色渐变底 + 细边（参考 .panel-header） */
+body[data-theme='cosmos'] :is(.fc-col-head, .bg-d-res-head, .pp-report-head) {
+  background: linear-gradient(90deg, rgba(8, 145, 178, 0.07), transparent);
+  border-bottom: 1px solid rgba(8, 145, 178, 0.12);
+}
+
+/* 分隔线统一换成青灰 */
+body[data-theme='cosmos'] :is(.fc-col, .fc-card, .pt-card, .pp-task-head) {
+  border-color: rgba(8, 145, 178, 0.14);
+}
+
+/* 主题切换器：跟着全息屏走 */
+body[data-theme='cosmos'] .theme-switcher {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(8, 145, 178, 0.3);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+}
+
+/* 弹窗：白玻璃 + 青边 + 大范围青辉光（参考 .confirm-box） */
+body[data-theme='cosmos'] :is(.th-modal, .fc-flow, .st-modal) {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(241, 248, 251, 0.98));
+  border-color: rgba(8, 145, 178, 0.3);
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.28), 0 0 40px rgba(8, 145, 178, 0.16);
+}
+
+/* 滚动条：青色细条 */
+body[data-theme='cosmos'] ::-webkit-scrollbar-track { background: rgba(8, 145, 178, 0.04); }
+body[data-theme='cosmos'] ::-webkit-scrollbar-thumb {
+  background: rgba(8, 145, 178, 0.28);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+body[data-theme='cosmos'] ::selection { background: rgba(8, 145, 178, 0.18); }
+
+/* 径向图谱：标签回到墨色（浅底） */
+body[data-theme='cosmos'] { --rt-name: #1a1f29; }
+
+/* ============================================================
+   5 · 圆角语言：把"直角切割"逐个圆回来
+   ============================================================ */
+
+/* 小标签 / 徽章：8px 圆角（原来的 2px 方角最像"切出来的"） */
+body[data-theme='cosmos'] :is(
+  .c5-score, .cap-req, .cmap-tag, .pp-badge, .cap-state,
+  .cap-plan-gain, .cap-task, .cap-kpi
+) { border-radius: var(--r-seal); }
+/* 5C 枢纽是同心圆，不能被上面的圆角规则改成方块 */
+body[data-theme='cosmos'] .c5-core { border-radius: 50%; }
+
+/* 行动按钮：胶囊（参考项目的进/展开都是 pill） */
+body[data-theme='cosmos'] :is(
+  .cap-go, .cap-back, .cap-btn, .cap-graphbtn, .bg-import,
+  .fc-btn, .th-btn, .cp-btn, .pp-btn, .pp-btn-ghost, .cap-plan-go, .cap-block-go
+) { border-radius: 999px; }
+
+/* 进度条：两端必须是圆的，方头会像未完成的方块 */
+body[data-theme='cosmos'] :is(
+  .c5-bar, .c5-bar i, .c5-sum-bar, .c5-sum-bar i,
+  .cap-dim-bar, .cap-dim-bar i, .cap-bar, .cap-bar span,
+  [class*='progress'] > i, [class*='-bar'] > i
+) { border-radius: 999px; }
+
+/* 页签：分段胶囊（原来是 2px 硬下划线） */
+body[data-theme='cosmos'] .cap-tabs {
+  gap: 3px; padding: 3px;
+  background: rgba(8, 145, 178, 0.07);
+  border-radius: 999px;
+}
+body[data-theme='cosmos'] .cap-tab {
+  border: 0; border-radius: 999px; background: transparent;
+}
+body[data-theme='cosmos'] .cap-tab.on {
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.10);
+}
+
+/* ============================================================
+   6 · 能力页 = 一整块全息屏（1:1 对齐 MetaverseView 的 .holo-screen）
+   96vw×96vh 居中、14px 大圆角、青边 + 外辉光，四周露出深空。
+   这一页不再叠 ::after 的 fixed 直角边框，否则圆角被方框盖住，
+   看起来还是「直角切割」。扫描线也收进屏幕内部。
+   ============================================================ */
+body[data-theme='cosmos']:has(.cap)::after { display: none; }
+body[data-theme='cosmos']:has(.cap) #app {
+  background: transparent;
+  border-radius: 0;
+  animation: none;
+}
+body[data-theme='cosmos']:has(.cap) #app::after { display: none; }
+body[data-theme='cosmos'] .cap {
+  position: relative;
+  width: calc(100vw - 32px);
+  height: calc(100vh - 32px);
+  margin: 16px auto;
+  padding: 16px;
+  border: 1px solid rgba(8, 145, 178, 0.3);
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.97) 0%,
+    rgba(241, 248, 251, 0.95) 50%,
+    rgba(235, 244, 248, 0.97) 100%
+  ) !important;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.4),
+    0 0 80px rgba(8, 145, 178, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  animation: holoIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+body[data-theme='cosmos'] .cap::before {
+  content: '';
+  position: absolute; left: 0; right: 0; top: 0; height: 2px;
+  z-index: 12; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(8, 145, 178, 0.4), transparent);
+  opacity: 0.16;
+  animation: holoCapScan 6s linear infinite;
+}
+@keyframes holoCapScan { 0% { top: 2px; } 100% { top: calc(100% - 2px); } }
+/* 屏内卡片沿用参考 .panel-card 的 12px 圆角 */
+body[data-theme='cosmos'] .cap .cap-card { border-radius: 12px; }
+/* 右下角调色盘收小，别在全息屏里抢视线（切换功能保留） */
+body[data-theme='cosmos']:has(.cap) .theme-switcher {
+  right: 26px; bottom: 26px;
+  opacity: 0.55;
+  transform: scale(0.72); transform-origin: right bottom;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+body[data-theme='cosmos']:has(.cap) .theme-switcher:hover,
+body[data-theme='cosmos']:has(.cap) .theme-switcher:focus-within {
+  opacity: 1; transform: scale(0.86);
+}
+@media (max-width: 1080px) {
+  body[data-theme='cosmos'] .cap { height: auto; min-height: calc(100vh - 32px); overflow: visible; }
+}
+
+/* 建课工作台：内容要缩进 16px 才落得进全息屏。
+   .st-page 自己写死 height:100vh，直接铺满会把底部工具条压在屏框上，
+   右侧属性栏最后一行也会被屏底切掉。 */
+body[data-theme='cosmos'] .st-page {
+  width: calc(100vw - 32px);
+  height: calc(100vh - 32px);
+  margin: 16px auto;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* ============================================================
+   7 · 闯关页 = 同一块全息屏（1:1 对齐 ChallengeView 的 .holo-screen）
+   能力页已经这么做了，闯关页还叠着 ::after 的 fixed 直角边框，
+   所以截图里四周是黑方框、卡片像被切出来。这里一并换成圆角屏。
+   ============================================================ */
+body[data-theme='cosmos']:has(.pack-play)::after,
+body[data-theme='cosmos']:has(.lv-page)::after { display: none; }
+body[data-theme='cosmos']:has(.pack-play) #app,
+body[data-theme='cosmos']:has(.lv-page) #app {
+  /* 屏上方必须也是深空，否则 #app 的浅色底会从屏顶露出一条白边 */
+  background: #050912 !important;
+  border-radius: 0;
+  animation: none;
+}
+body[data-theme='cosmos']:has(.pack-play) #app::after,
+body[data-theme='cosmos']:has(.lv-page) #app::after { display: none; }
+/* 屏顶那条 2px 青色扫描线也会在标题上方形成一层亮边，闯关页不要 */
+body[data-theme='cosmos']:has(.pack-play) .pack-play::before,
+body[data-theme='cosmos']:has(.lv-page) .lv-page::before { display: none !important; }
+/* theme-book.css 有 .pack-play.theme-book.theme-book 的 !important 底色（0,4,0），
+   这里用更高权重把它换成全息屏渐变，否则屏底还是一张纸。 */
+body[data-theme='cosmos'] .pack-play.theme-book.theme-book {
+  position: relative;
+  width: calc(100vw - 32px) !important;
+  height: calc(100vh - 32px) !important;
+  min-height: calc(100vh - 32px);
+  margin: 16px auto !important;
+  /* 屏顶不要白色高光与亮描边：那会在标题上方留一条"薄白边" */
+  border: 0 !important;
+  border-radius: 14px !important;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.97) 0%,
+    rgba(241, 248, 251, 0.95) 50%,
+    rgba(235, 244, 248, 0.97) 100%
+  ) !important;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.4),
+    0 0 80px rgba(8, 145, 178, 0.15);
+  overflow: hidden;
+  animation: holoIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+body[data-theme='cosmos'] .pack-play.theme-book.theme-book::before {
+  content: '';
+  position: absolute; left: 0; right: 0; top: 0; height: 2px;
+  z-index: 12; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(8, 145, 178, 0.4), transparent);
+  opacity: 0.16;
+  animation: holoCapScan 6s linear infinite;
+}
+/* 右下角调色盘收小，切换功能保留 */
+body[data-theme='cosmos']:has(.pack-play) .theme-switcher,
+body[data-theme='cosmos']:has(.lv-page) .theme-switcher {
+  right: 26px; bottom: 26px;
+  opacity: 0.55;
+  transform: scale(0.72); transform-origin: right bottom;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+body[data-theme='cosmos']:has(.pack-play) .theme-switcher:hover,
+body[data-theme='cosmos']:has(.pack-play) .theme-switcher:focus-within,
+body[data-theme='cosmos']:has(.lv-page) .theme-switcher:hover,
+body[data-theme='cosmos']:has(.lv-page) .theme-switcher:focus-within {
+  opacity: 1; transform: scale(0.86);
+}
+
+/* ============================================================
+   8 · 教师端「关卡任务 / 编辑题目」= 同一块全息屏
+   LevelStudio 根是 .lv-page（不是 .pack-play），此前完全吃不到第 7 节的
+   屏外壳与 PackPlayView 的深色题板规则，所以老师预览是白底白框、学生看到
+   的却是深色代码板。这里补齐外壳，题目渲染层交给 question-holo.css 共用。
+   ============================================================ */
+body[data-theme='cosmos'] .lv-page.theme-book.theme-book {
+  width: min(96vw, 1600px) !important;
+  height: calc(100vh - 32px) !important;
+  min-height: calc(100vh - 32px) !important;
+  margin: 16px auto !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(240, 248, 252, 0.94) 100%
+  ) !important;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.4),
+    0 0 80px rgba(8, 145, 178, 0.15);
+  overflow: hidden;
+  animation: holoIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+/* 屏顶不要白色高光 / 扫描线：上一轮用户明确不要那条「薄薄白边」 */
+body[data-theme='cosmos'] .lv-page.theme-book.theme-book::after { display: none !important; }
+
+/* 顶栏：与屏同材质，标题不带贴片底色；操作按钮仍全部保留 */
+body[data-theme='cosmos'] .lv-page .lv-head {
+  min-height: 46px !important;
+  background: transparent !important;
+  border-bottom: 1px solid rgba(8, 145, 178, 0.12) !important;
+}
+body[data-theme='cosmos'] .lv-page .lv-head .lv-back {
+  background: transparent !important;
+  border-color: rgba(8, 145, 178, 0.22) !important;
+  border-radius: 7px !important;
+}
+body[data-theme='cosmos'] .lv-page .lv-head .lv-btn { border-radius: 7px !important; }
+/* 阶段行里的「待审 N 道 · 一键放行」 */
+body[data-theme='cosmos'] .lv-page .lv-draft-btn {
+  background: rgba(255, 255, 255, 0.78) !important;
+  border-color: rgba(8, 145, 178, 0.3) !important;
+}
+body[data-theme='cosmos'] .lv-page .lv-course { letter-spacing: 0 !important; }
+
+/* 左栏：info-panel 式半透明卡；右栏：stage-content 式浅蓝面板 */
+body[data-theme='cosmos'] .lv-page .lv-side {
+  width: 340px !important; flex-basis: 340px !important;
+  margin: 12px 0 12px 14px !important;
+  padding: 12px !important;
+  background: rgba(255, 255, 255, 0.66) !important;
+  border: 1px solid rgba(8, 145, 178, 0.14) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 4px 18px rgba(13, 43, 92, 0.05);
+}
+body[data-theme='cosmos'] .lv-page .lv-main {
+  margin: 12px 14px 12px 0 !important;
+  padding: 14px 16px 22px !important;
+  /* 去外框：题目少时下半屏留白与全息屏同色，不再是一张装空气的空面板 */
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+/* 三阶段页签：胶囊 + 激活项青色实心（与学生端同形制） */
+body[data-theme='cosmos'] .lv-page .lv-tab {
+  border: 1px solid rgba(8, 145, 178, 0.2) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  padding: 7px 16px !important;
+  font-size: 12px !important;
+}
+body[data-theme='cosmos'] .lv-page .lv-tab.on {
+  background: linear-gradient(135deg, #22b8d6, #0e93b8) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+  box-shadow: 0 3px 10px rgba(8, 145, 178, 0.22);
+}
+body[data-theme='cosmos'] .lv-page .lv-tab.on .lv-tab-n { color: rgba(255, 255, 255, 0.85) !important; }
+
+/* 题卡：圆角浅卡，头行不再是一条直角蓝条 */
+body[data-theme='cosmos'] .lv-page .lv-q {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid rgba(8, 145, 178, 0.14) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 3px 12px rgba(13, 43, 92, 0.05);
+}
+body[data-theme='cosmos'] .lv-page .lv-q-head {
+  background: transparent !important;
+  border-bottom: 1px dashed rgba(8, 145, 178, 0.18) !important;
+}
+body[data-theme='cosmos'] .lv-page .lv-q-view:hover {
+  outline-color: rgba(125, 211, 252, 0.55) !important;
+}
+/* 就地编辑表单较长时，保存/取消贴着右栏底部，不用先滚到底才找得到 */
+body[data-theme='cosmos'] .lv-page .lv-inline-actions {
+  position: sticky; bottom: 0; z-index: 2;
+  background: rgba(255, 255, 255, 0.94);
+  padding: 10px 0 6px !important;
+  border-top-color: rgba(8, 145, 178, 0.18) !important;
+}
+body[data-theme='cosmos'] .lv-page .lv-q-empty {
+  border-color: rgba(8, 145, 178, 0.24) !important;
+  background: rgba(255, 255, 255, 0.6) !important;
+  border-radius: 10px !important;
+}
+
+@media (max-width: 1080px) {
+  body[data-theme='cosmos'] .lv-page.theme-book.theme-book {
+    height: auto !important; min-height: calc(100vh - 32px) !important; overflow: visible !important;
+  }
+}
+
+/* ============================================================
+   9 · 全站顶栏安全区（走查修复）
+   body::after 的 fixed 深空边框左右各 clamp(14px,1.6vw,24px)，
+   而多数页面顶栏只有 20px 内边距 —— 右上角「门户首页」「+ 新建课程」
+   「展开全部」「放行选中」等按钮被黑边压掉一两个字的根因。
+   这里统一给顶层 header 留出安全区；只作用 cosmos，纸质主题不变。
+   ============================================================ */
+body[data-theme='cosmos'] #app :is(
+  .pt-head, .tl-head, .th-head, .cp-head, .bg-head, .kg-head, .dc-head,
+  .st-head, .lv-head, .db-head, .fc-head, .rv-head, .holo-bar
+) {
+  padding-left: max(20px, calc(clamp(14px, 1.6vw, 24px) + 10px)) !important;
+  padding-right: max(20px, calc(clamp(14px, 1.6vw, 24px) + 10px)) !important;
+}
+
+/* ============================================================
+   10 · 去掉全局扫描线（走查修复）
+   #app::after 是一条 fixed 的 2px 青线，6 秒一趟从顶扫到底。
+   能力页 / 闯关页早已单独关掉，但其余 12 个页面仍在扫 ——
+   它会横穿正文（教材空态卡的说明文字正好被它切断），
+   纯装饰动效不值得牺牲可读性，统一停用；屏边框与渐变保留。
+   ============================================================ */
+body[data-theme='cosmos'] #app::after { display: none !important; }

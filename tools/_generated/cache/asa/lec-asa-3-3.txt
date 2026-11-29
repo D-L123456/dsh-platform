@@ -1,0 +1,59 @@
+<<<CONTENT>>>
+## 队列的基本概念
+队列是一种先进先出（FIFO）的线性结构，所有插入操作在队尾进行，所有删除操作在队头进行。这种特性使得队列天然适合模拟排队场景，比如任务调度、消息传递等需要按顺序处理的场景。队列的两个基本操作是入队（enqueue）和出队（dequeue），分别对应在队尾添加元素和在队头移除元素。
+
+## 循环队列的原理
+当使用数组实现队列时，频繁的出队操作会导致队头指针后移，使得数组前端出现空闲空间但无法利用，这种现象称为"假溢出"。循环队列通过取模运算将数组视为环形结构来解决这个问题：当指针到达数组末尾时，通过取模运算使其回到数组开头。这样就能重复利用出队后释放的空间，提高存储效率。
+
+## 判空与判满条件
+循环队列需要特别关注空和满的判定条件。常用的方法有两种：一是预留一个空位，当队尾指针的下一个位置是队头时认为队列已满；二是维护一个记录当前元素个数的size变量。采用预留空位法时，判空条件为front == rear，判满条件为(rear+1)%capacity == front。这种方法不需要额外存储空间，但会损失一个数组单元的利用率。
+
+## 代码实现示例
+```python
+class CircularQueue:
+    def __init__(self, capacity):
+        self.capacity = capacity
+        self.queue = [None] * capacity
+        self.front = 0
+        self.rear = 0
+    
+    def is_empty(self):
+        return self.front == self.rear
+    
+    def is_full(self):
+        return (self.rear + 1) % self.capacity == self.front
+    
+    def enqueue(self, item):
+        if self.is_full():
+            raise Exception("Queue is full")
+        self.queue[self.rear] = item
+        self.rear = (self.rear + 1) % self.capacity
+    
+    def dequeue(self):
+        if self.is_empty():
+            raise Exception("Queue is empty")
+        item = self.queue[self.front]
+        self.front = (self.front + 1) % self.capacity
+        return item
+
+# 使用示例
+q = CircularQueue(5)
+q.enqueue(1)
+q.enqueue(2)
+print(q.dequeue())  # 输出1
+q.enqueue(3)
+print(q.dequeue())  # 输出2
+```
+代码实现了一个基本的循环队列，通过取模运算实现指针的循环移动。enqueue和dequeue操作的时间复杂度都是O(1)，因为只涉及指针的移动和简单计算。
+
+## 易错点
+1. 忘记取模运算会导致数组越界
+2. 混淆判空和判满条件，特别是采用预留空位法时
+3. 在计算队列长度时错误使用rear - front，应该使用(rear - front + capacity) % capacity
+
+## 本节小结
+队列是重要的FIFO数据结构，循环队列通过取模运算解决了数组实现的假溢出问题。关键要掌握循环队列的判空判满条件，以及入队出队时指针的移动方式。在实际应用中，循环队列因其高效的空间利用和常数时间复杂度的操作而被广泛使用。
+
+<<<QUIZ>>>
+Q|choice|循环队列解决的是什么问题？|内存不足问题|数据排序问题|假溢出问题|数据丢失问题|2|循环队列通过取模运算解决数组实现的假溢出问题
+Q|judge|循环队列中，当front等于rear时，队列一定为空|true|采用预留空位法时，front==rear是判空条件

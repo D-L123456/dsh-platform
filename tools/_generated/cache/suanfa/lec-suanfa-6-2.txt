@@ -1,0 +1,44 @@
+<<<CONTENT>>>
+本节主要解决带权图中最短路径的计算问题，重点介绍三种核心算法：适用于非负权图的Dijkstra算法、能处理负权边的Bellman-Ford算法，以及计算所有顶点对最短路径的Floyd-Warshall算法。
+
+## Dijkstra算法与优先队列优化
+Dijkstra算法通过贪心策略逐步扩展最短路径树。使用优先队列（最小堆）优化后，时间复杂度为O((V+E)log V)。算法维护一个距离数组dist，初始时源点距离为0，其他为无穷大。每次从优先队列中取出当前距离最小的顶点，松弛其所有邻边（若通过该顶点到达邻接点的路径更短，则更新距离并加入队列）。
+
+## Bellman-Ford算法与负环检测
+Bellman-Ford算法通过V-1轮松弛操作保证找到最短路径，时间复杂度O(VE)。每轮遍历所有边，更新距离值。该算法能处理负权边，且可在第V轮检测负环：若仍能松弛，说明存在负权回路。
+
+## Floyd-Warshall算法与路径重建
+Floyd算法通过动态规划计算所有顶点对的最短路径，使用三重循环（时间复杂度O(V³)）。定义dp[k][i][j]表示经过前k个顶点中转时i到j的最短距离，可优化为二维数组。通过维护next矩阵可实现路径重建：next[i][j]记录i到j路径上的第一个中转点。
+
+## 代码示例：Dijkstra算法实现
+```python
+import heapq
+
+def dijkstra(graph, start):
+    n = len(graph)
+    dist = [float('inf')] * n
+    dist[start] = 0
+    heap = [(0, start)]
+    
+    while heap:
+        d, u = heapq.heappop(heap)
+        if d != dist[u]:
+            continue
+        for v, w in graph[u]:
+            if dist[u] + w < dist[v]:
+                dist[v] = dist[u] + w
+                heapq.heappush(heap, (dist[v], v))
+    return dist
+```
+关键点：使用最小堆维护待处理顶点，通过`d != dist[u]`跳过过期数据（因为同一顶点可能被多次加入堆），每次松弛成功时更新距离并压入堆。
+
+易错点：
+1. Dijkstra算法不能处理负权边，否则可能得到错误结果
+2. Bellman-Ford的负环检测需要执行第V轮松弛
+3. Floyd算法中k循环必须放在最外层
+
+本节小结：Dijkstra适合非负权图，Bellman-Ford可处理负权并检测负环，Floyd用于全源最短路径。需根据具体场景选择算法，注意各算法的时间复杂度与适用条件。
+
+<<<QUIZ>>>
+Q|choice|关于Dijkstra算法的时间复杂度，以下描述正确的是|使用邻接矩阵时为O(V²)|使用二叉堆优化后为O(VlogV)|使用斐波那契堆优化后为O(E+VlogV)|使用优先队列优化后为O((V+E)logV)|3|使用优先队列（最小堆）优化的Dijkstra算法时间复杂度为O((V+E)logV)
+Q|judge|Bellman-Ford算法在第V轮松弛操作中仍能更新距离时，说明图中存在负权回路|true|Bellman-Ford算法通过第V轮松弛检测负环：若仍能松弛则存在负权回路

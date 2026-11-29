@@ -1,0 +1,235 @@
+/**
+ * 西游主题：取经路。
+ *
+ * 不是把孙悟空画上去，而是借"古籍线装 + 朱砂印章 + 泥金描边"的气质：
+ * 比书页风更暖、更重，强调"一路闯关"的仪式感。
+ *
+ * P0 重构：本文件只覆写「差异变量组」（视觉规范 §2.1 journey 差异块），
+ * 组件规则全部继承 theme-book.css 组件规则层（body:is([data-theme='book'],[data-theme='journey']) 前缀）。
+ * 仅保留 journey 签名件：书口金线顶栏、泥金连线、朱砂任务印、三档学情暖色。
+ *
+ * 触发：body[data-theme='journey']
+ * 切换：localStorage.setItem('dsh_theme', 'journey') 后刷新
+ */
+
+body[data-theme='journey'] {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  background: #f7f1e1 !important;
+  color: #2e2418;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+
+  /* ================= 差异变量组 ================= */
+
+  /* ---- 纸阶（宣纸，比书页更暖） ---- */
+  --paper-50: #fffaf0;
+  --paper-100: #fdf4e3;
+  --paper-200: #f7f1e1;
+  --paper-300: #f0e2c6;
+  --paper-400: #e2d3b4;
+  --paper-500: #d9c297;
+  /* ---- 墨阶 ---- */
+  --ink-900: #2e2418;
+  --ink-700: #55432c;
+  --ink-500: #7a6440;
+  --ink-400: #8a6f4a;
+  --ink-300: #bfa77e;
+  /* ---- 品牌：赭金 ---- */
+  --brand: #a5752e;
+  --brand-soft: #f6ecd2;
+  --brand-deep: #7a4a2a;
+  /* ---- 印章：朱砂 ---- */
+  --seal: #b5382c;
+  --seal-deep: #962a20;
+  --seal-soft: #f8e8e2;
+  --seal-rgb: 181, 56, 44;
+  /* ---- 语义色：泥金升格为警示，正好呼应"金线" ---- */
+  --ok: #8a9435;
+  --ok-soft: #eef2dd;
+  --warn: #c9a227;
+  --warn-soft: #f8eed8;
+  --danger: #a32d2d;
+  --danger-soft: #f7e5e2;
+  --info: #4f6d8c;
+  --info-soft: #e8eef3;
+  /* ---- rgba 通道 ---- */
+  --brand-rgb: 165, 117, 46;
+  --ok-rgb: 138, 148, 53;
+  --warn-rgb: 201, 162, 39;
+  --danger-rgb: 163, 45, 45;
+  --ink-rgb: 46, 36, 24;
+  /* ---- 圆角 / 阴影 / 间距 / 动效 / 字体（与 book 主题一致） ---- */
+  --r-seal: 2px;
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 10px;
+  --r-pill: 999px;
+  --shadow-1: 0 1px 2px rgba(61, 47, 34, 0.07);
+  --shadow-2: 0 2px 8px rgba(61, 47, 34, 0.10);
+  --shadow-3: 0 6px 20px rgba(61, 47, 34, 0.14);
+  --shadow-modal: 0 20px 50px rgba(61, 47, 34, 0.22);
+  --ring-focus: 0 0 0 2px rgba(var(--brand-rgb), 0.16);
+  --ring-seal: 0 0 0 2px rgba(var(--seal-rgb), 0.28);
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-12: 48px;
+  --dur-1: 120ms;
+  --dur-2: 180ms;
+  --dur-3: 300ms;
+  --dur-4: 600ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-std: ease;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --font-serif: Georgia, "Songti SC", "STSong", serif;
+
+  /* ---- 旧变量别名（--paper-accent 指向朱砂，保住 journey 的强调个性） ---- */
+  --paper: var(--paper-200);
+  --paper-card: var(--paper-50);
+  --paper-line: var(--paper-400);
+  --paper-line-soft: var(--paper-300);
+  --paper-ink: var(--ink-900);
+  --paper-ink-2: var(--ink-700);
+  --paper-ink-3: var(--ink-400);
+  --paper-accent: var(--seal);
+  --paper-accent-soft: var(--seal-soft);
+  --paper-sans: var(--font-sans);
+  --paper-serif: var(--font-serif);
+  --paper-display: var(--font-serif);
+
+  /* pack-play 的 --pp-green-rgb 等通道已指向语义 token，随上面的差异组自动换色 */
+}
+
+/* ================= journey 签名件 ================= */
+
+/* ---------- 书口金线顶栏（book 是暖描线，journey 换泥金） ---------- */
+body[data-theme='journey'] .theme-book.theme-book .st-head,
+body[data-theme='journey'] .theme-book.theme-book .lv-head,
+body[data-theme='journey'] .theme-book.theme-book .rv-head,
+body[data-theme='journey'] .theme-book.theme-book .db-head {
+  box-shadow: 0 3px 0 -2px var(--warn), 0 4px 0 -3px var(--paper-500) !important;
+}
+
+/* ---------- 中心节点：像一方界碑 ---------- */
+body[data-theme='journey'] .theme-book.theme-book .st-center {
+  background: linear-gradient(160deg, var(--seal), var(--seal-deep)) !important;
+  color: #fff6e6 !important;
+  border-radius: var(--r-seal) !important;
+  box-shadow: 0 3px 12px rgba(142, 42, 32, 0.3) !important;
+  letter-spacing: 1.5px;
+}
+
+/* 「能力」角标：朱砂印章感 */
+body[data-theme='journey'] .theme-book.theme-book .st-node-tag {
+  background: var(--seal) !important;
+  color: #fff6e6 !important;
+  border-radius: 1px !important;
+  letter-spacing: 1px;
+}
+
+/* ---------- 学生端任务头：像一页书口 ---------- */
+body[data-theme='journey'] .pack-play.theme-book.theme-book .pp-task-head {
+  background: var(--paper-50) !important;
+  border: 1px solid var(--paper-400) !important;
+  border-radius: var(--r-seal) !important;
+  box-shadow: var(--shadow-2) !important;
+}
+
+/* 选中态：朱砂左缘（任务 / 芯片通用） */
+body[data-theme='journey'] .pack-play.theme-book.theme-book .pp-task.active,
+body[data-theme='journey'] .pack-play.theme-book.theme-book .pp-item.active,
+body[data-theme='journey'] .pack-play.theme-book.theme-book [class*='chip'].on {
+  background: var(--seal-soft) !important;
+  border-color: var(--seal) !important;
+  box-shadow: inset 3px 0 0 var(--seal) !important;
+  color: var(--seal-deep) !important;
+}
+
+/* ---------- 教师工作台（TeacherHome 自带局部变量，需单独接管） ---------- */
+body[data-theme='journey'] .th-page {
+  --paper: var(--paper-200);
+  --card: var(--paper-50);
+  --line: var(--paper-400);
+  --ink: var(--ink-900);
+  --ink2: var(--ink-700);
+  --ink3: var(--ink-500);
+  --accent: var(--seal);
+  background: var(--paper-200) !important;
+  color: var(--ink-900);
+}
+body[data-theme='journey'] .th-page .th-card:hover {
+  border-color: var(--warn) !important;
+}
+body[data-theme='journey'] .th-page .th-radio.on {
+  border-color: var(--seal) !important;
+  background: var(--seal-soft) !important;
+  color: var(--seal-deep) !important;
+}
+
+/* ---------- 选课中心 / 我的能力 / 排行榜（自带冷灰/白底，需整体接管） ---------- */
+body[data-theme='journey'] .cp,
+body[data-theme='journey'] .cap-page,
+body[data-theme='journey'] .lb-page,
+body[data-theme='journey'] .leaderboard-root {
+  background: var(--paper-200) !important;
+  color: var(--ink-900) !important;
+}
+body[data-theme='journey'] .cp-brand,
+body[data-theme='journey'] .cp-block-head,
+body[data-theme='journey'] .cp-card-name,
+body[data-theme='journey'] .cap-cat,
+body[data-theme='journey'] .cap-title {
+  color: var(--ink-900) !important;
+}
+body[data-theme='journey'] .cp-block-sub,
+body[data-theme='journey'] .cp-desc,
+body[data-theme='journey'] .cp-card-dir {
+  color: var(--ink-400) !important;
+}
+
+/* ---------- 能力页：它从课程包 theme（--meta-* / --cap-*）取色，需整组覆盖 ---------- */
+body[data-theme='journey'] .cap {
+  --meta-bg: var(--paper-200);
+  --meta-cyan: var(--seal);
+  --meta-gold: var(--warn);
+  --meta-text: var(--ink-900);
+  --meta-text-dim: var(--ink-400);
+  --meta-border: rgba(var(--seal-rgb), 0.2);
+
+  --cap-bg: var(--paper-200);
+  --cap-cyan: var(--seal);
+  --cap-gold: var(--warn);
+  --cap-green: var(--ok);
+  --cap-text: var(--ink-900);
+  --cap-dim: var(--ink-400);
+  --cap-line: rgba(var(--seal-rgb), 0.2);
+  --cap-panel: var(--paper-50);
+  background: var(--paper-200) !important;
+}
+body[data-theme='journey'] .cap .cap-axis { stroke: rgba(var(--seal-rgb), 0.16) !important; }
+body[data-theme='journey'] .cap .cap-shape {
+  fill: rgba(var(--seal-rgb), 0.16) !important;
+  stroke: var(--seal) !important;
+}
+body[data-theme='journey'] .cap .cap-radar-dot { fill: var(--seal) !important; }
+body[data-theme='journey'] .cap .cap-axis-label { fill: var(--ink-700) !important; }
+
+/* ---------- 滚动条 ---------- */
+body[data-theme='journey'] ::-webkit-scrollbar-thumb {
+  background: var(--paper-500);
+  border-radius: 99px;
+  border: 2px solid var(--paper-200);
+}
+
+/* ---------- 画布兜底 + 维度色点降饱和（与 book 同理） ---------- */
+html:has(body[data-theme='journey']) {
+  background: #f7f1e1 !important;
+}
+body[data-theme='journey'] .cap-dim-dot {
+  filter: saturate(0.45);
+}

@@ -1,0 +1,53 @@
+<<<CONTENT>>>
+## 散列表的基本原理
+散列表是一种通过散列函数将关键字映射到存储位置的数据结构，能够实现接近常数时间的查找操作。本节需要解决两个核心问题：如何设计高效的散列函数，以及如何处理不同关键字映射到同一位置的冲突情况。散列函数需要满足计算简单性和分布均匀性，而冲突处理直接影响查找效率。
+
+## 散列函数与冲突处理
+散列函数应将关键字均匀分布到地址空间，常用方法包括除留余数法、平方取中法等。冲突处理主要有两种策略：链地址法将同一位置的关键字通过链表连接；开放定址法通过线性探测、二次探测等方式寻找下一个空闲位置。其中线性探测按固定步长顺序查找，实现简单但容易产生聚集现象。
+
+## 装填因子与性能分析
+装填因子α定义为表中已存储元素个数与散列表长度的比值，直接影响平均查找长度。当α较小时，冲突概率低，查找效率高；随着α增大，冲突增加，性能下降。理论分析表明，链地址法的平均查找长度约为1+α/2，而线性探测法约为(1+1/(1-α))/2。
+
+## 代码示例：线性探测的实现
+以下Python代码演示了基于线性探测的散列表实现，包含插入和查找操作：
+```python
+class LinearProbingHashTable:
+    def __init__(self, size):
+        self.size = size
+        self.keys = [None] * size
+        self.values = [None] * size
+
+    def hash(self, key):
+        return key % self.size
+
+    def insert(self, key, value):
+        index = self.hash(key)
+        while self.keys[index] is not None:
+            if self.keys[index] == key:
+                self.values[index] = value
+                return
+            index = (index + 1) % self.size
+        self.keys[index] = key
+        self.values[index] = value
+
+    def search(self, key):
+        index = self.hash(key)
+        while self.keys[index] is not None:
+            if self.keys[index] == key:
+                return self.values[index]
+            index = (index + 1) % self.size
+        return None
+```
+关键点说明：hash函数采用除留余数法，insert方法通过线性探测解决冲突，search方法沿相同探测序列查找。当表接近满时，探测次数会显著增加。
+
+## 易错点
+1. 忽视装填因子对性能的影响，导致实际效率远低于理论值
+2. 线性探测中未正确处理循环探测，导致无限循环
+3. 删除操作时简单置空会导致查找链断裂，需要特殊处理
+
+## 本节小结
+散列表通过散列函数实现快速访问，冲突处理是核心问题。链地址法适合频繁插入删除的场景，开放定址法更节省空间。装填因子α是衡量表空间利用率和性能的关键指标，需要根据实际需求合理选择表大小和冲突解决策略。
+
+<<<QUIZ>>>
+Q|choice|以下关于装填因子α的描述，正确的是？|α越小，平均查找长度越大|α越大，散列冲突概率越低|α等于表中已存元素数与表长度的比值|α与冲突处理方式无关|2|装填因子定义为表中元素数与表长度的比值，直接影响冲突概率
+Q|judge|线性探测法处理冲突时，每次探测的步长是固定的|true|线性探测按固定步长（通常为1）顺序查找空闲位置

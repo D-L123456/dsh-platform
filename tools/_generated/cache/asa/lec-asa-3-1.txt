@@ -1,0 +1,51 @@
+<<<CONTENT>>>
+## 栈的定义与特性
+栈是一种限定仅在表尾进行插入和删除操作的线性表，具有后进先出（LIFO）的特性。表尾称为栈顶（top），表头称为栈底（bottom）。所有操作都集中在栈顶进行，包括入栈（push）和出栈（pop）。栈的典型应用包括函数调用栈、表达式求值和括号匹配等场景。
+
+## 顺序栈的实现
+顺序栈使用数组存储元素，需要预先分配固定大小的存储空间。通过一个整型变量 top 作为栈顶指针，初始时设为 -1 表示空栈。入栈操作需先判断栈是否已满（top == max_size-1），若未满则将元素放入 top+1 位置并更新 top；出栈操作需判断栈是否为空（top == -1），若非空则返回 top 位置元素并将 top 减 1。顺序栈的入栈和出栈操作时间复杂度均为 O(1)。
+
+## 链栈的实现
+链栈采用链表结构实现，无需预设容量限制。每个节点包含数据域和指向下一节点的指针。栈顶指针指向链表的头节点，入栈操作相当于在链表头部插入新节点，出栈操作相当于删除头节点。链栈的动态特性避免了顺序栈可能出现的溢出问题，但每个节点需要额外存储指针空间。
+
+## 代码示例：Python 实现顺序栈
+```python
+class ArrayStack:
+    def __init__(self, capacity=10):
+        self.capacity = capacity
+        self.stack = [None] * capacity
+        self.top = -1
+
+    def push(self, item):
+        if self.top == self.capacity - 1:
+            raise Exception("Stack overflow")
+        self.top += 1
+        self.stack[self.top] = item
+
+    def pop(self):
+        if self.top == -1:
+            raise Exception("Stack underflow")
+        item = self.stack[self.top]
+        self.top -= 1
+        return item
+
+# 使用示例
+stack = ArrayStack(3)
+stack.push(1)
+stack.push(2)
+print(stack.pop())  # 输出 2
+print(stack.pop())  # 输出 1
+```
+关键点说明：初始化时 top 为 -1；push 操作前检查是否栈满；pop 操作前检查是否栈空；操作后及时更新 top 指针。
+
+## 易错点
+1. 未检查栈空状态直接执行 pop 操作会导致下溢错误
+2. 顺序栈未处理栈满情况可能造成数据覆盖
+3. 链栈的指针操作顺序错误会导致节点丢失
+
+## 本节小结
+栈是 LIFO 线性表，核心操作是 push 和 pop。顺序栈通过数组实现，需要处理边界条件；链栈通过链表实现，具有动态扩展能力。两种实现方式的时间复杂度均为 O(1)，但空间特性不同。
+
+<<<QUIZ>>>
+Q|choice|下列关于栈的叙述正确的是？|栈底元素是最先入栈的元素|栈顶指针始终指向最后一个入栈的元素|链栈需要预先设置存储容量|顺序栈的入栈操作时间复杂度为O(n)|0|栈底元素确实是最先入栈的，其他选项均与栈的特性不符
+Q|judge|链栈不需要预先分配固定存储空间|true|链栈使用动态分配的节点，无需预设容量

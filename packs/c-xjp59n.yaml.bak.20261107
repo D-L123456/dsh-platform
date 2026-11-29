@@ -1,0 +1,118 @@
+# 学科包：寄生虫研究课（c-xjp59n）
+# 由 DSH 学科通用平台管理；可视化编辑请使用老师后台，勿手工破坏结构。
+
+pack_version: 1
+course:
+  id: c-xjp59n
+  name: 寄生虫研究课
+  direction: ''
+  description: ''
+  institution: ''
+  term: ''
+  theme:
+    primary: '#3d2f22'
+    secondary: '#8b5e34'
+    accent: '#a8896a'
+    background: '#f7f2e8'
+  tags: []
+levels:
+- lv: 1
+  title: 第 1 关
+  stars: 1
+  bg: ''
+  goal: ''
+  badge: ''
+  tasks:
+  - id: '1.1'
+    name: 新任务
+    description: ''
+    reward:
+      base: 100
+      bonus: 0
+    estimate_minutes: 15
+    knowledge_nodes: []
+- lv: 2
+  title: 第 2 关
+  stars: 2
+  bg: ''
+  goal: ''
+  badge: ''
+  tasks: []
+ability_dims:
+- id: dim-1
+  name: 基础概念
+  short: ''
+  desc: ''
+  color: ''
+- id: dim-2
+  name: 分析建模
+  short: ''
+  desc: ''
+  color: ''
+- id: dim-3
+  name: 实践应用
+  short: ''
+  desc: ''
+  color: ''
+task_ability: {}
+outcomes: []
+categories:
+  competition:
+    label: 竞赛
+    icon: 🏆
+    color: ''
+    desc: ''
+    researchable: true
+  certificate:
+    label: 证书
+    icon: 🎖️
+    color: ''
+    desc: ''
+    researchable: true
+  research:
+    label: 科研
+    icon: 🔬
+    color: ''
+    desc: ''
+    researchable: true
+  position:
+    label: 岗位
+    icon: 💼
+    color: ''
+    desc: ''
+    researchable: true
+knowledge:
+  nodes: []
+  edges: []
+  task_node_map: {}
+stages:
+  '1.1':
+  - stage: 0
+    title: 阶段 0
+    description: ''
+    items:
+    - id: 1.1-0-l8gkk
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: '1231'
+        options:
+        - '123'
+        - '2222'
+        answer: 0
+        explain: ''
+      tags: []
+      draft: false
+      deleted: false
+env_templates: []
+agents:
+  search_providers:
+  - tavily
+  - serper
+  - offline
+  outcome_cache_days: 30
+  min_outcomes_per_category: 4
+  require_review: true
+  audience: 本科生
+  research_hints: []

@@ -1,0 +1,42 @@
+<<<CONTENT>>>
+本节我们将重点解决如何从多个表中提取关联数据的问题，以及如何通过嵌套查询实现复杂的数据检索需求。主要涉及连接查询的不同类型、子查询的特定用法以及集合运算的实现方式。
+
+## 连接查询的类型与用法
+连接查询允许我们将多个表中的数据按照某种关联条件进行组合。内连接（INNER JOIN）返回两个表中匹配条件的记录，是最常用的连接方式。左外连接（LEFT JOIN）返回左表所有记录及右表匹配记录，右外连接（RIGHT JOIN）则相反，全外连接（FULL JOIN）返回左右表的所有记录。
+
+## 子查询与EXISTS运算符
+子查询是嵌套在主查询中的查询语句，可以分为相关子查询和非相关子查询。相关子查询的执行依赖于外部查询的每一行数据，通常使用EXISTS运算符来判断子查询是否返回结果。EXISTS返回布尔值，当子查询至少返回一行时结果为真。
+
+## 集合运算的实现
+集合运算包括并集（UNION）、交集（INTERSECT）和差集（EXCEPT）。UNION将两个查询结果合并并去重，INTERSECT返回两个查询结果的共同部分，EXCEPT返回第一个查询结果中不在第二个查询结果中的记录。
+
+下面是一个使用SQL的示例，演示内连接和EXISTS的用法：
+
+```sql
+-- 创建示例表
+CREATE TABLE students (id INT, name VARCHAR(50));
+CREATE TABLE scores (student_id INT, subject VARCHAR(50), score INT);
+
+-- 插入示例数据
+INSERT INTO students VALUES (1, 'Alice'), (2, 'Bob');
+INSERT INTO scores VALUES (1, 'Math', 90), (2, 'Math', 85);
+
+-- 查询所有学生的姓名及其数学成绩（使用内连接）
+SELECT s.name, sc.score
+FROM students s
+INNER JOIN scores sc ON s.id = sc.student_id
+WHERE sc.subject = 'Math';
+
+-- 查询至少有一门成绩的学生（使用EXISTS）
+SELECT name
+FROM students s
+WHERE EXISTS (SELECT 1 FROM scores WHERE student_id = s.id);
+```
+
+易错点：在使用外连接时，要注意NULL值的处理，左连接中右表不匹配的字段会显示为NULL。相关子查询可能导致性能问题，因为需要对外部查询的每一行执行子查询。
+
+本节小结：连接查询和子查询是SQL中处理多表数据关联的核心技术，正确使用它们可以高效地完成复杂的数据检索任务。集合运算则提供了对查询结果进行进一步处理的能力。
+
+<<<QUIZ>>>
+Q|choice|以下哪种连接类型会返回左表所有记录，即使右表中没有匹配？|内连接|左外连接|右外连接|全外连接|1|左外连接会返回左表所有记录，右表无匹配时显示NULL。
+Q|judge|EXISTS运算符用于判断子查询是否至少返回一行结果。|true|EXISTS返回布尔值，当子查询有结果时返回真。

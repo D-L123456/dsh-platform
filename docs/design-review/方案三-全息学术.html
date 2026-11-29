@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>方案三 · 全息学术 — openGauss 数据库实训平台设计评审</title>
+<style>
+/* ============================================================
+   方案三「全息学术 · 深浅呼应」设计示意图
+   - 深空舱外：#050912 + 星点 + 青色辉光
+   - 全息舱内：浅色全息屏（白→淡青 135° 渐变）
+   - 桌面端 1440px 专用，纯 CSS 无外部资源
+   ============================================================ */
+:root {
+  /* 深空（舱外） */
+  --space-bg: #050912;
+  --space-glow-1: rgba(8, 145, 178, .14);
+  --space-glow-2: rgba(6, 182, 212, .10);
+  --star-color: rgba(190, 227, 248, .55);
+
+  /* 全息屏（舱内） */
+  --screen-grad: linear-gradient(135deg, #ffffff 0%, #f1f8fb 100%);
+  --screen-border: rgba(8, 145, 178, .3);
+  --screen-glow: 0 0 60px rgba(8, 145, 178, .18);
+  --screen-radius: 18px;
+
+  /* 主色板 */
+  --holo-cyan: #0891b2;        /* 全息青 · 主色 */
+  --holo-cyan-bright: #06b6d4; /* 亮青 · 高光/发光 */
+  --teal-ok: #0d9488;          /* 达成 */
+  --amber-warn: #b45309;       /* 警示 */
+  --ink-1: #0f172a;            /* 主文字 */
+  --ink-2: #47607a;            /* 次文字 */
+  --ink-3: #7d93a8;            /* 弱文字 */
+
+  /* 玻璃拟态 */
+  --glass-bg: rgba(255, 255, 255, .72);
+  --glass-blur: blur(8px);
+  --glass-border: rgba(8, 145, 178, .22);
+
+  /* 发光 */
+  --glow-sm: 0 0 12px rgba(6, 182, 212, .35);
+  --glow-md: 0 0 22px rgba(6, 182, 212, .45);
+  --glow-btn: 0 0 18px rgba(8, 145, 178, .45), 0 4px 14px rgba(8, 145, 178, .25);
+
+  /* 排版 */
+  --font-main: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, "Courier New", monospace;
+  --ls-title: 1.5px;
+
+  /* 面板头青色渐变细条 */
+  --panel-head-bar: linear-gradient(90deg, var(--holo-cyan), var(--holo-cyan-bright) 60%, transparent);
+
+  /* 交互语言：卡片默认贴底，hover 浮起 */
+  --card-shadow: 0 1px 3px rgba(15, 23, 42, .06);
+  --card-shadow-hover: 0 8px 24px rgba(8, 145, 178, .18), 0 0 16px rgba(6, 182, 212, .22);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { width: 1440px; }
+
+body {
+  font-family: var(--font-main);
+  color: var(--ink-1);
+  background: var(--space-bg);
+  min-width: 1440px;
+  overflow-x: auto;
+  position: relative;
+}
+
+/* ---- 深空星点（纯 CSS 径向渐变，两层密度） ---- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, var(--star-color) 50%, transparent 51%),
+    radial-gradient(1px 1px at 34% 72%, var(--star-color) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 58% 12%, rgba(255,255,255,.7) 50%, transparent 51%),
+    radial-gradient(1px 1px at 76% 44%, var(--star-color) 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 82%, var(--star-color) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 22% 52%, rgba(6,182,212,.6) 50%, transparent 51%),
+    radial-gradient(1px 1px at 45% 33%, var(--star-color) 50%, transparent 51%),
+    radial-gradient(1px 1px at 66% 90%, var(--star-color) 50%, transparent 51%),
+    radial-gradient(1px 1px at 5% 88%, var(--star-color) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 93% 25%, rgba(255,255,255,.6) 50%, transparent 51%),
+    radial-gradient(1px 1px at 40% 95%, var(--star-color) 50%, transparent 51%),
+    radial-gradient(1px 1px at 81% 8%, var(--star-color) 50%, transparent 51%);
+  z-index: 0;
+}
+
+/* ---- 两团青色辉光 ---- */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 560px 380px at 8% 20%, var(--space-glow-1), transparent 70%),
+    radial-gradient(ellipse 640px 420px at 94% 78%, var(--space-glow-2), transparent 70%);
+  z-index: 0;
+}
+
+.page-wrap {
+  position: relative;
+  z-index: 1;
+  width: 1440px;
+  margin: 0 auto;
+  padding: 56px 0 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 88px; /* 全息屏之间露出深空底 */
+}
+
+/* ============================================================
+   全息屏容器 —— 浅色屏悬浮在深空中
+   ============================================================ */
+.holo-screen {
+  width: 94%;
+  background: var(--screen-grad);
+  border: 1px solid var(--screen-border);
+  border-radius: var(--screen-radius);
+  box-shadow: var(--screen-glow);
+  position: relative;
+  overflow: hidden;
+  padding: 40px 48px 48px;
+}
+
+/* ---- 顶部扫描线动画 ---- */
+.holo-screen::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(6, 182, 212, .05) 20%,
+    var(--holo-cyan-bright) 50%,
+    rgba(6, 182, 212, .05) 80%,
+    transparent 100%);
+  background-size: 40% 100%;
+  background-repeat: no-repeat;
+  animation: scanline 4.5s linear infinite;
+  z-index: 5;
+}
+
+@keyframes scanline {
+  0%   { background-position: -40% 0; }
+  100% { background-position: 140% 0; }
+}
+
+/* ---- 屏幕内微弱的横向全息纹理 ---- */
+.holo-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    transparent 5px,
+    rgba(8, 145, 178, .015) 5px,
+    rgba(8, 145, 178, .015) 6px
+  );
+  z-index: 0;
+}
+
+.holo-screen > * { position: relative; z-index: 1; }
+
+/* ============================================================
+   通用部件
+   ============================================================ */
+.mock-title {
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--holo-cyan);
+  font-weight: 700;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.mock-title::before {
+  content: "";
+  width: 26px;
+  height: 2px;
+  background: var(--panel-head-bar);
+  border-radius: 1px;
+  box-shadow: var(--glow-sm);
+}
+
+.mock-note {
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--ink-2);
+  margin-bottom: 26px;
+  max-width: 860px;
+}
+.mock-note b { color: var(--holo-cyan); font-weight: 600; }
+
+/* 面板（玻璃拟态） */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+}
+
+.panel-head {
+  padding: 12px 16px 10px;
+  border-bottom: 1px solid rgba(8, 145, 178, .12);
+  position: relative;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: var(--ls-title);
+  color: var(--ink-1);
+}
+.panel-head::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  background: var(--panel-head-bar);
+  border-radius: 2px 0 0 2px;
+}
+
+/* 卡片：默认贴底，hover 浮起 */
+.holo-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  cursor: default;
+}
+.holo-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--card-shadow-hover);
+  border-color: rgba(6, 182, 212, .45);
+}
+
+/* 徽章 */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: .5px;
+}
+.badge::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.badge-ok    { color: var(--teal-ok);    background: rgba(13, 148, 136, .10); border: 1px solid rgba(13, 148, 136, .3); }
+.badge-doing { color: var(--holo-cyan);  background: rgba(8, 145, 178, .10);  border: 1px solid rgba(8, 145, 178, .32); box-shadow: 0 0 8px rgba(6,182,212,.18); }
+.badge-lock  { color: var(--ink-3);      background: rgba(125, 147, 168, .10); border: 1px solid rgba(125, 147, 168, .28); }
+.badge-warn  { color: var(--amber-warn); background: rgba(180, 83, 9, .09);   border: 1px solid rgba(180, 83, 9, .3); }
+
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: var(--holo-cyan);
+  background: rgba(8, 145, 178, .08);
+  border: 1px solid rgba(8, 145, 178, .22);
+  letter-spacing: .5px;
+}
+
+/* 按钮：青色光晕 */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--holo-cyan), var(--holo-cyan-bright));
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 28px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  box-shadow: var(--glow-btn);
+  font-family: var(--font-main);
+}
+.btn-primary:hover { box-shadow: 0 0 26px rgba(8,145,178,.6), 0 6px 18px rgba(8,145,178,.32); }
+
+/* ============================================================
+   0. 设计说明条
+   ============================================================ */
+.spec-bar { padding: 36px 48px 34px; }
+
+.spec-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.spec-name { font-size: 26px; font-weight: 800; letter-spacing: var(--ls-title); }
+.spec-name em {
+  font-style: normal;
+  color: var(--holo-cyan);
+  text-shadow: 0 0 14px rgba(6, 182, 212, .35);
+}
+.spec-sub { font-size: 12.5px; color: var(--ink-2); margin-top: 6px; letter-spacing: .5px; }
+
+.spec-keywords { display: flex; gap: 10px; }
+.spec-keywords span {
+  font-size: 12px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  color: var(--holo-cyan);
+  border: 1px solid rgba(8, 145, 178, .35);
+  background: rgba(8, 145, 178, .06);
+  letter-spacing: 1px;
+  box-shadow: inset 0 0 10px rgba(6, 182, 212, .08);
+}
+
+.palette { display: flex; gap: 14px; flex-wrap: wrap; }
+.swatch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 8px;
+  border-radius: 10px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+}
+.swatch i {
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  display: block;
+  border: 1px solid rgba(15, 23, 42, .08);
+}
+.swatch .s-name { font-size: 12px; font-weight: 700; color: var(--ink-1); }
+.swatch .s-hex { font-size: 11px; color: var(--ink-2); font-family: var(--font-mono); }
+.swatch .s-role { font-size: 10.5px; color: var(--ink-3); }
+
+/* ============================================================
+   1. 门户页 · 全息驾驶舱
+   ============================================================ */
+.portal-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 22px;
+  margin-bottom: 44px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-logo {
+  width: 36px; height: 36px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--holo-cyan), var(--holo-cyan-bright));
+  box-shadow: var(--glow-md);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 800; font-size: 15px;
+}
+.brand-name { font-size: 15px; font-weight: 800; letter-spacing: var(--ls-title); }
+.brand-course { font-size: 11px; color: var(--ink-2); letter-spacing: .5px; margin-top: 1px; }
+
+.user-chip {
+  display: flex; align-items: center; gap: 9px;
+  padding: 7px 16px 7px 8px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--card-shadow), 0 0 10px rgba(6,182,212,.12);
+}
+.user-chip i {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--holo-cyan-bright), var(--teal-ok));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 12px; font-weight: 700; font-style: normal;
+}
+.user-chip span { font-size: 12.5px; font-weight: 600; color: var(--ink-1); letter-spacing: .5px; }
+
+.portal-hero { text-align: center; margin-bottom: 44px; }
+.portal-hero h1 {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  line-height: 1.5;
+  background: linear-gradient(120deg, var(--ink-1) 30%, var(--holo-cyan) 75%, var(--holo-cyan-bright));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.portal-hero p { font-size: 13.5px; color: var(--ink-2); margin-top: 12px; letter-spacing: 1px; }
+
+.portal-grid { display: grid; grid-template-columns: 1fr 360px; gap: 26px; }
+
+.feature-list { display: flex; flex-direction: column; gap: 18px; }
+.feature-card { padding: 20px 22px; display: flex; gap: 16px; align-items: flex-start; }
+.feature-icon {
+  flex: none;
+  width: 44px; height: 44px;
+  border-radius: 11px;
+  border: 1px solid rgba(8, 145, 178, .35);
+  background: rgba(8, 145, 178, .07);
+  box-shadow: inset 0 0 12px rgba(6,182,212,.12);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--holo-cyan);
+  font-size: 19px;
+}
+.feature-card h3 { font-size: 15px; font-weight: 700; letter-spacing: 1px; margin-bottom: 5px; }
+.feature-card p { font-size: 12.5px; color: var(--ink-2); line-height: 1.7; }
+
+.login-panel { padding: 26px 26px 28px; align-self: start; }
+.login-panel h3 {
+  font-size: 16px; font-weight: 800; letter-spacing: var(--ls-title);
+  padding-bottom: 14px; margin-bottom: 20px;
+  border-bottom: 1px solid rgba(8,145,178,.14);
+  position: relative;
+}
+.login-panel h3::after {
+  content: ""; position: absolute; left: 0; bottom: -1px;
+  width: 64px; height: 2px;
+  background: var(--panel-head-bar);
+  box-shadow: var(--glow-sm);
+}
+.field { margin-bottom: 16px; }
+.field label { display: block; font-size: 11.5px; color: var(--ink-2); margin-bottom: 6px; letter-spacing: 1px; }
+.field .input {
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid rgba(8, 145, 178, .25);
+  background: rgba(255, 255, 255, .85);
+  display: flex; align-items: center;
+  padding: 0 14px;
+  font-size: 13px; color: var(--ink-2);
+}
+.field .input.focus {
+  border-color: var(--holo-cyan-bright);
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, .14), var(--glow-sm);
+  color: var(--ink-1);
+}
+.login-panel .btn-primary { width: 100%; margin-top: 8px; }
+.login-tip { text-align: center; font-size: 11px; color: var(--ink-3); margin-top: 14px; letter-spacing: .5px; }
+
+/* ============================================================
+   2. 闯关页
+   ============================================================ */
+.challenge-grid { display: grid; grid-template-columns: 300px 1fr; gap: 26px; }
+
+.level-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 15px 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  position: relative;
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+.level-item + .level-item { margin-top: 8px; }
+.level-item .lv-no {
+  flex: none;
+  width: 34px; height: 34px;
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 13px; font-weight: 700;
+  border: 1px solid rgba(125,147,168,.3);
+  color: var(--ink-3);
+  background: rgba(255,255,255,.6);
+}
+.level-item .lv-name { font-size: 13px; font-weight: 700; letter-spacing: .5px; }
+.level-item .lv-meta { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+
+.level-item.active {
+  background: rgba(8, 145, 178, .07);
+  border-color: rgba(8, 145, 178, .3);
+  box-shadow: 0 0 14px rgba(6, 182, 212, .16), inset 0 0 18px rgba(6, 182, 212, .05);
+}
+.level-item.active::before {
+  content: "";
+  position: absolute;
+  left: -1px; top: 10px; bottom: 10px;
+  width: 3px; border-radius: 2px;
+  background: linear-gradient(180deg, var(--holo-cyan-bright), var(--holo-cyan));
+  box-shadow: var(--glow-sm);
+}
+.level-item.active .lv-no {
+  border-color: var(--holo-cyan);
+  color: var(--holo-cyan);
+  background: rgba(8, 145, 178, .1);
+  box-shadow: var(--glow-sm);
+}
+
+.level-item.done .lv-no { border-color: rgba(13,148,136,.45); color: var(--teal-ok); background: rgba(13,148,136,.08); }
+.level-item.done .lv-name { color: var(--ink-2); }
+
+.goal-block {
+  padding: 18px 22px;
+  margin-bottom: 20px;
+  border-left: 3px solid var(--holo-cyan);
+  background: linear-gradient(90deg, rgba(8,145,178,.08), rgba(8,145,178,.02) 60%, transparent);
+  border-radius: 0 12px 12px 0;
+  border-top: 1px solid rgba(8,145,178,.15);
+  border-right: 1px solid rgba(8,145,178,.15);
+  border-bottom: 1px solid rgba(8,145,178,.15);
+}
+.goal-block h4 { font-size: 13px; font-weight: 800; letter-spacing: var(--ls-title); color: var(--holo-cyan); margin-bottom: 6px; }
+.goal-block p { font-size: 12.5px; color: var(--ink-2); line-height: 1.75; }
+
+.task-list { display: flex; flex-direction: column; gap: 14px; }
+.task-card { padding: 18px 22px; display: flex; align-items: center; gap: 18px; }
+.task-card .t-seq {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 18px; font-weight: 700;
+  color: rgba(8, 145, 178, .4);
+  width: 40px;
+}
+.task-card .t-main { flex: 1; }
+.task-card .t-name { font-size: 14.5px; font-weight: 700; letter-spacing: .5px; margin-bottom: 7px; }
+.task-card .t-tags { display: flex; gap: 8px; align-items: center; }
+.task-card .t-point {
+  flex: none;
+  text-align: right;
+  font-family: var(--font-mono);
+}
+.task-card .t-point b { font-size: 20px; color: var(--holo-cyan); text-shadow: 0 0 10px rgba(6,182,212,.3); }
+.task-card .t-point span { display: block; font-size: 10.5px; color: var(--ink-3); margin-top: 2px; font-family: var(--font-main); }
+
+/* hover 注解便签 */
+.hover-note {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px dashed rgba(8, 145, 178, .45);
+  background: rgba(8, 145, 178, .05);
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.8;
+}
+.hover-note b { color: var(--holo-cyan); }
+.hover-note code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: rgba(8,145,178,.1);
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: var(--holo-cyan);
+}
+
+/* ============================================================
+   3. 能力页
+   ============================================================ */
+.ability-grid { display: grid; grid-template-columns: 1fr 380px; gap: 26px; margin-bottom: 26px; }
+
+/* 天梯进度 */
+.ladder { padding: 24px 28px 28px; margin-bottom: 26px; }
+.ladder-track {
+  display: flex; align-items: flex-start;
+  margin-top: 22px;
+  position: relative;
+}
+.ladder-track::before {
+  content: "";
+  position: absolute;
+  top: 17px; left: 5%; right: 5%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--teal-ok) 0%, var(--holo-cyan) 55%, rgba(125,147,168,.3) 56%);
+  box-shadow: 0 0 8px rgba(6,182,212,.25);
+}
+.ladder-node { flex: 1; text-align: center; position: relative; }
+.ladder-node .dot {
+  width: 36px; height: 36px;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 2px solid rgba(125,147,168,.35);
+  background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  color: var(--ink-3);
+  position: relative;
+  z-index: 1;
+}
+.ladder-node .ln-name { font-size: 12px; font-weight: 700; margin-top: 10px; color: var(--ink-3); letter-spacing: .5px; }
+.ladder-node .ln-sub { font-size: 10.5px; color: var(--ink-3); margin-top: 2px; font-family: var(--font-mono); }
+
+.ladder-node.passed .dot { border-color: var(--teal-ok); color: var(--teal-ok); background: rgba(13,148,136,.08); }
+.ladder-node.passed .ln-name { color: var(--teal-ok); }
+
+.ladder-node.current .dot {
+  border-color: var(--holo-cyan-bright);
+  color: #fff;
+  background: linear-gradient(135deg, var(--holo-cyan), var(--holo-cyan-bright));
+  box-shadow: 0 0 0 5px rgba(6,182,212,.15), var(--glow-md);
+  font-weight: 800;
+}
+.ladder-node.current .ln-name { color: var(--holo-cyan); text-shadow: 0 0 8px rgba(6,182,212,.3); }
+.ladder-node.current .ln-sub { color: var(--holo-cyan); }
+
+/* 雷达图 */
+.radar-panel { padding: 20px 22px 24px; }
+.radar-wrap { display: flex; justify-content: center; padding: 8px 0 4px; }
+.radar-legend {
+  display: flex; justify-content: center; gap: 18px;
+  margin-top: 6px;
+  font-size: 11px; color: var(--ink-2);
+}
+.radar-legend i {
+  display: inline-block; width: 10px; height: 10px; border-radius: 3px;
+  margin-right: 5px; vertical-align: -1px;
+}
+
+/* 数据面板 */
+.stat-panel { padding: 22px 24px 26px; }
+.stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 16px; }
+.stat-cell {
+  text-align: center;
+  padding: 20px 10px 18px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.6);
+  border: 1px solid rgba(8,145,178,.16);
+  box-shadow: inset 0 0 20px rgba(6,182,212,.05);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+.stat-cell:hover { transform: translateY(-2px); box-shadow: var(--card-shadow-hover); }
+.stat-cell .num {
+  font-family: var(--font-mono);
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--holo-cyan);
+  text-shadow: 0 0 14px rgba(6,182,212,.35);
+  font-variant-numeric: tabular-nums;
+}
+.stat-cell .num small { font-size: 15px; color: var(--ink-3); font-weight: 400; }
+.stat-cell .lbl { font-size: 12px; color: var(--ink-2); margin-top: 8px; letter-spacing: 1.5px; }
+.stat-cell .trend { font-size: 10.5px; margin-top: 5px; font-family: var(--font-mono); }
+.trend.up { color: var(--teal-ok); }
+.trend.warn { color: var(--amber-warn); }
+
+.five-c { padding: 20px 24px 24px; }
+.five-c-row { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.five-c-row .c-name { flex: none; width: 118px; font-size: 12.5px; font-weight: 600; color: var(--ink-1); }
+.five-c-row .c-bar {
+  flex: 1; height: 8px; border-radius: 4px;
+  background: rgba(125,147,168,.15);
+  overflow: hidden;
+}
+.five-c-row .c-bar i {
+  display: block; height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--holo-cyan), var(--holo-cyan-bright));
+  box-shadow: 0 0 8px rgba(6,182,212,.4);
+}
+.five-c-row .c-bar i.warn { background: linear-gradient(90deg, var(--amber-warn), #d97706); box-shadow: 0 0 8px rgba(180,83,9,.3); }
+.five-c-row .c-val { flex: none; width: 46px; text-align: right; font-family: var(--font-mono); font-size: 12.5px; color: var(--ink-2); }
+
+/* 页脚 */
+.page-foot {
+  width: 94%;
+  text-align: center;
+  color: rgba(190, 227, 248, .4);
+  font-size: 11.5px;
+  letter-spacing: 2px;
+  padding-bottom: 8px;
+}
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- ==================== 0. 设计说明条 ==================== -->
+  <section class="holo-screen spec-bar">
+    <div class="spec-head">
+      <div>
+        <div class="spec-name">方案三 · <em>全息学术</em> —— 深浅呼应</div>
+        <div class="spec-sub">openGauss 数据库实训平台 · 新平台页视觉方向设计示意图（评审稿 / 非产品代码）</div>
+      </div>
+      <div class="spec-keywords">
+        <span>全息舱</span><span>深浅呼应</span><span>科技感</span>
+      </div>
+    </div>
+    <div class="palette">
+      <div class="swatch"><i style="background:#0891b2"></i><div><div class="s-name">全息青 · 主色</div><div class="s-hex">#0891b2</div><div class="s-role">品牌 / 主按钮 / 强调</div></div></div>
+      <div class="swatch"><i style="background:#06b6d4"></i><div><div class="s-name">亮青 · 高光</div><div class="s-hex">#06b6d4</div><div class="s-role">发光 / hover / 选中</div></div></div>
+      <div class="swatch"><i style="background:#0d9488"></i><div><div class="s-name">达成 teal</div><div class="s-hex">#0d9488</div><div class="s-role">已完成 / 正向反馈</div></div></div>
+      <div class="swatch"><i style="background:#b45309"></i><div><div class="s-name">警示琥珀</div><div class="s-hex">#b45309</div><div class="s-role">待改进 / 预警</div></div></div>
+      <div class="swatch"><i style="background:#0f172a"></i><div><div class="s-name">主文字 slate</div><div class="s-hex">#0f172a</div><div class="s-role">标题 / 正文</div></div></div>
+      <div class="swatch"><i style="background:#47607a"></i><div><div class="s-name">次文字 slate</div><div class="s-hex">#47607a</div><div class="s-role">说明 / 辅助</div></div></div>
+      <div class="swatch"><i style="background:#050912"></i><div><div class="s-name">深空底（舱外）</div><div class="s-hex">#050912</div><div class="s-role">与 3D 深色页同色系</div></div></div>
+      <div class="swatch"><i style="background:linear-gradient(135deg,#ffffff,#f1f8fb)"></i><div><div class="s-name">全息屏（舱内）</div><div class="s-hex">#ffffff → #f1f8fb</div><div class="s-role">135° 浅色渐变屏体</div></div></div>
+    </div>
+  </section>
+
+  <!-- ==================== 1. 门户页 · 全息驾驶舱 ==================== -->
+  <section class="holo-screen">
+    <div class="mock-title">页面 ① · 门户页（全息驾驶舱）</div>
+    <div class="mock-note">
+      整页为一块悬浮深空的<b>全息屏</b>：顶部扫描线循环划过，暗示"系统在线"。
+      左侧三枚<b>玻璃拟态特性卡</b>说明平台能力，右侧登录面板同样采用玻璃材质；
+      主按钮"进入学习"带青色光晕，是舱内最强发光体，引导第一视线。
+    </div>
+
+    <div class="glass-panel portal-topbar">
+      <div class="brand">
+        <div class="brand-logo">σ</div>
+        <div>
+          <div class="brand-name">课程建设与学习平台</div>
+          <div class="brand-course">数据库原理与应用 · openGauss 实训</div>
+        </div>
+      </div>
+      <div class="user-chip"><i>张</i><span>学生 · 张明</span></div>
+    </div>
+
+    <div class="portal-hero">
+      <h1>把知识结构、关卡任务与学情诊断连成一条线</h1>
+      <p>知识图谱驱动 · 关卡化闯关 · 5C 能力达成度评价</p>
+    </div>
+
+    <div class="portal-grid">
+      <div class="feature-list">
+        <div class="holo-card feature-card">
+          <div class="feature-icon">◎</div>
+          <div>
+            <h3>能力图谱</h3>
+            <p>课程知识点以图谱结构组织，学习路径清晰可见，掌握状态实时点亮。</p>
+          </div>
+        </div>
+        <div class="holo-card feature-card">
+          <div class="feature-icon">⚑</div>
+          <div>
+            <h3>闯关任务</h3>
+            <p>以关卡串联 SQL 实训任务，从单表查询到多表关联逐级进阶。</p>
+          </div>
+        </div>
+        <div class="holo-card feature-card">
+          <div class="feature-icon">✓</div>
+          <div>
+            <h3>5C 达成</h3>
+            <p>从概念理解到创新迁移五个维度诊断学情，生成个人能力画像。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-panel login-panel">
+        <h3>登录全息舱</h3>
+        <div class="field">
+          <label>学号 / 账号</label>
+          <div class="input focus">2024010301</div>
+        </div>
+        <div class="field">
+          <label>密码</label>
+          <div class="input">••••••••</div>
+        </div>
+        <button class="btn-primary">进入学习 →</button>
+        <div class="login-tip">首次登录请使用学号 + 初始密码</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. 闯关页 ==================== -->
+  <section class="holo-screen">
+    <div class="mock-title">页面 ② · 闯关页</div>
+    <div class="mock-note">
+      左栏关卡列表沿用<b>选中态青色左边条 + 微光</b>的舱内语言，已完成关用 teal 收束；
+      右栏顶部"综合目标"块以渐变光带呈现关卡意图，下方任务卡默认贴底、<b>hover 浮起发光</b>，与团队既定交互语言一致。
+    </div>
+
+    <div class="challenge-grid">
+      <!-- 左栏：关卡列表 -->
+      <div class="glass-panel">
+        <div class="panel-head">关卡列表 · 数据库原理与应用</div>
+        <div style="padding:14px 14px 16px">
+          <div class="level-item done">
+            <div class="lv-no">✓</div>
+            <div><div class="lv-name">第0关 环境与数据准备</div><div class="lv-meta">4 任务 · 已完成</div></div>
+          </div>
+          <div class="level-item active">
+            <div class="lv-no">01</div>
+            <div><div class="lv-name">第1关 数据查询基础</div><div class="lv-meta">3 任务 · 进行中</div></div>
+          </div>
+          <div class="level-item">
+            <div class="lv-no">02</div>
+            <div><div class="lv-name">第2关 多表关联查询</div><div class="lv-meta">5 任务 · 未解锁</div></div>
+          </div>
+          <div class="level-item">
+            <div class="lv-no">03</div>
+            <div><div class="lv-name">第3关 聚合与子查询</div><div class="lv-meta">4 任务 · 未解锁</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右栏：任务区 -->
+      <div>
+        <div class="goal-block">
+          <h4>综合目标 · 第1关 数据查询基础</h4>
+          <p>掌握 SELECT 语句的基本结构，能够完成单表查询、条件过滤与结果排序，为后续多表关联打下基础。</p>
+        </div>
+
+        <div class="task-list">
+          <div class="holo-card task-card">
+            <div class="t-seq">T1</div>
+            <div class="t-main">
+              <div class="t-name">SELECT 单表查询</div>
+              <div class="t-tags"><span class="tag">SQL 实操</span><span class="tag">基础</span></div>
+            </div>
+            <span class="badge badge-ok">已完成</span>
+            <div class="t-point"><b>100</b><span>得分</span></div>
+          </div>
+
+          <div class="holo-card task-card">
+            <div class="t-seq">T2</div>
+            <div class="t-main">
+              <div class="t-name">WHERE 条件过滤</div>
+              <div class="t-tags"><span class="tag">SQL 实操</span><span class="tag">基础</span></div>
+            </div>
+            <span class="badge badge-doing">进行中</span>
+            <div class="t-point"><b>—</b><span>得分</span></div>
+          </div>
+
+          <div class="holo-card task-card">
+            <div class="t-seq">T3</div>
+            <div class="t-main">
+              <div class="t-name">ORDER BY 结果排序</div>
+              <div class="t-tags"><span class="tag">SQL 实操</span><span class="tag">进阶</span></div>
+            </div>
+            <span class="badge badge-lock">未解锁</span>
+            <div class="t-point"><b>—</b><span>得分</span></div>
+          </div>
+        </div>
+
+        <div class="hover-note">
+          <b>hover 交互注解：</b>任务卡默认贴底（<code>box-shadow: 0 1px 3px</code> 轻投影）；鼠标悬停时
+          <code>translateY(-2px)</code> 浮起，边框转为亮青 <code>rgba(6,182,212,.45)</code>，外发光加深为
+          <code>0 8px 24px rgba(8,145,178,.18)</code>，过渡 <code>.22s ease</code> —— 全息屏上"被点亮"的反馈。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. 能力页 ==================== -->
+  <section class="holo-screen">
+    <div class="mock-title">页面 ③ · 能力页</div>
+    <div class="mock-note">
+      顶部<b>天梯进度</b>用五段发光节点呈现成长路径，当前段位"黄金 III"为最强发光点；
+      左下 <b>5C 雷达图</b>以青色半透明填充示意能力轮廓，右下数据面板使用<b>大号等宽数字</b>，弱光晕衬托"全息读数"感。
+    </div>
+
+    <!-- 天梯进度 -->
+    <div class="glass-panel ladder">
+      <div class="panel-head">能力天梯 · 数据库原理与应用</div>
+      <div class="ladder-track">
+        <div class="ladder-node passed">
+          <div class="dot">✓</div>
+          <div class="ln-name">青铜 II</div>
+          <div class="ln-sub">0–399</div>
+        </div>
+        <div class="ladder-node passed">
+          <div class="dot">✓</div>
+          <div class="ln-name">白银 I</div>
+          <div class="ln-sub">400–699</div>
+        </div>
+        <div class="ladder-node current">
+          <div class="dot">III</div>
+          <div class="ln-name">黄金 III</div>
+          <div class="ln-sub">842 分</div>
+        </div>
+        <div class="ladder-node">
+          <div class="dot">IV</div>
+          <div class="ln-name">铂金 IV</div>
+          <div class="ln-sub">1000+</div>
+        </div>
+        <div class="ladder-node">
+          <div class="dot">V</div>
+          <div class="ln-name">钻石 V</div>
+          <div class="ln-sub">1300+</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ability-grid">
+      <!-- 5C 雷达图 -->
+      <div class="glass-panel radar-panel">
+        <div class="panel-head">5C 能力雷达</div>
+        <div class="radar-wrap">
+          <svg width="300" height="260" viewBox="0 0 300 260">
+            <!-- 背景网格五边形（三层） -->
+            <g fill="none" stroke="rgba(8,145,178,.18)" stroke-width="1">
+              <polygon points="150,30 264,113 220,232 80,232 36,113"/>
+              <polygon points="150,70 226,125 197,208 103,208 74,125"/>
+              <polygon points="150,110 188,138 173,185 127,185 112,138"/>
+            </g>
+            <!-- 轴线 -->
+            <g stroke="rgba(8,145,178,.22)" stroke-width="1">
+              <line x1="150" y1="130" x2="150" y2="30"/>
+              <line x1="150" y1="130" x2="264" y2="113"/>
+              <line x1="150" y1="130" x2="220" y2="232"/>
+              <line x1="150" y1="130" x2="80" y2="232"/>
+              <line x1="150" y1="130" x2="36" y2="113"/>
+            </g>
+            <!-- 能力值多边形：青色半透明填充 -->
+            <polygon points="150,48 244,119 205,216 96,205 52,119"
+                     fill="rgba(6,182,212,.22)"
+                     stroke="#0891b2" stroke-width="2"
+                     style="filter: drop-shadow(0 0 6px rgba(6,182,212,.45));"/>
+            <!-- 顶点 -->
+            <g fill="#06b6d4">
+              <circle cx="150" cy="48" r="4"/><circle cx="244" cy="119" r="4"/>
+              <circle cx="205" cy="216" r="4"/><circle cx="96" cy="205" r="4"/>
+              <circle cx="52" cy="119" r="4"/>
+            </g>
+            <!-- 维度标签 -->
+            <g font-size="11.5" fill="#47607a" font-weight="600" text-anchor="middle">
+              <text x="150" y="18">概念理解</text>
+              <text x="282" y="110">操作应用</text>
+              <text x="238" y="252">分析诊断</text>
+              <text x="62" y="252">协作表达</text>
+              <text x="18" y="110">创新迁移</text>
+            </g>
+          </svg>
+        </div>
+        <div class="radar-legend">
+          <span><i style="background:rgba(6,182,212,.5)"></i>我的能力轮廓</span>
+          <span><i style="background:rgba(125,147,168,.3)"></i>班级均值（占位）</span>
+        </div>
+      </div>
+
+      <!-- 数据面板 -->
+      <div class="glass-panel stat-panel">
+        <div class="panel-head">学情读数</div>
+        <div class="stat-grid">
+          <div class="stat-cell">
+            <div class="num">18</div>
+            <div class="lbl">完成任务</div>
+            <div class="trend up">▲ 本周 +4</div>
+          </div>
+          <div class="stat-cell">
+            <div class="num">86<small>%</small></div>
+            <div class="lbl">SQL 正确率</div>
+            <div class="trend up">▲ +2.3%</div>
+          </div>
+          <div class="stat-cell">
+            <div class="num">07<small>/45</small></div>
+            <div class="lbl">班级排名</div>
+            <div class="trend warn">▼ 距前 5 差 31 分</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5C 达成条 -->
+    <div class="glass-panel five-c">
+      <div class="panel-head">5C 达成度明细</div>
+      <div class="five-c-row"><span class="c-name">概念理解</span><span class="c-bar"><i style="width:92%"></i></span><span class="c-val">0.92</span></div>
+      <div class="five-c-row"><span class="c-name">操作应用</span><span class="c-bar"><i style="width:85%"></i></span><span class="c-val">0.85</span></div>
+      <div class="five-c-row"><span class="c-name">分析诊断</span><span class="c-bar"><i style="width:78%"></i></span><span class="c-val">0.78</span></div>
+      <div class="five-c-row"><span class="c-name">协作表达</span><span class="c-bar"><i style="width:71%"></i></span><span class="c-val">0.71</span></div>
+      <div class="five-c-row"><span class="c-name">创新迁移</span><span class="c-bar"><i class="warn" style="width:58%"></i></span><span class="c-val" style="color:var(--amber-warn)">0.58</span></div>
+    </div>
+  </section>
+
+  <div class="page-foot">方案三 · 全息学术 —— 舱外深空 / 舱内浅屏 · 与 3D 元宇宙页深浅呼应 · 1440px 评审稿</div>
+
+</div>
+</body>
+</html>

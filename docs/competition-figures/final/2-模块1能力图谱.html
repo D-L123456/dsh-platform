@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>模块1 · 能力图谱</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:"Microsoft YaHei","PingFang SC",sans-serif; }
+  body { background:#e8eef7; padding:26px 0; }
+  .board { width:1500px; margin:0 auto; background:linear-gradient(180deg,#ffffff,#f2f7ff); border:1px solid #cfdef3; border-radius:12px; padding:26px 30px 22px; }
+  .title { text-align:center; font-size:30px; font-weight:800; color:#16325c; letter-spacing:2px; }
+  .subtitle { text-align:center; font-size:15px; color:#5b76a0; margin-top:6px; }
+  .cols { display:grid; grid-template-columns:1fr 1fr 1fr; gap:22px; margin-top:22px; }
+  .col { border:1.8px solid #1e50a2; border-radius:12px; background:#ffffff; overflow:hidden; display:flex; flex-direction:column; }
+  .col-tag { background:#1e50a2; color:#ffffff; text-align:center; padding:9px 6px; }
+  .col-tag .cn { font-size:19px; font-weight:800; letter-spacing:3px; }
+  .col-tag .en { font-size:11.5px; color:#bcd4f5; letter-spacing:1px; margin-top:3px; }
+  .col-body { padding:11px 11px 13px; display:flex; flex-direction:column; gap:9px; flex:1; }
+  .mod { border:1.3px solid #b9cdee; border-radius:8px; overflow:hidden; flex:1; display:flex; flex-direction:column; }
+  .mod-head { background:#2b63b8; color:#ffffff; text-align:center; font-size:14.5px; font-weight:700; padding:6px 4px; letter-spacing:1px; }
+  .mod-cards { background:#eef4fd; padding:7px; display:flex; flex-direction:column; gap:5px; flex:1; justify-content:center; }
+  .card { background:#ffffff; border:1px solid #cfdef3; border-radius:5px; text-align:center; font-size:12.5px; color:#5b76a0; padding:5px 6px; line-height:1.5; }
+  .card b { color:#16325c; font-size:13px; display:block; margin-bottom:1px; }
+  .mod.hl .mod-head { background:#0e7d8a; }
+  .mod.hl .mod-cards { background:#eefafa; }
+  .mod.hl .card { border-color:#bcdedf; }
+  .chain { margin-top:20px; border:1.6px solid #1e50a2; border-radius:10px; background:#ffffff; padding:12px 16px 14px; }
+  .chain-title { text-align:center; font-size:15px; font-weight:800; color:#16325c; letter-spacing:2px; }
+  .chain-row { display:grid; grid-template-columns:1fr 22px 1fr 22px 1fr 22px 1fr 22px 1fr 22px 1fr; margin-top:10px; align-items:stretch; }
+  .cnode { background:#eef4fd; border:1.4px solid #b9cdee; border-radius:7px; text-align:center; padding:8px 6px; }
+  .cnode b { display:block; font-size:13.5px; color:#16325c; }
+  .cnode span { display:block; font-size:11px; color:#6b83a8; margin-top:3px; line-height:1.45; }
+  .cnode.end { background:#0e7d8a; border-color:#0e7d8a; }
+  .cnode.end b { color:#ffffff; }
+  .cnode.end span { color:#cdeae8; }
+  .carr { display:flex; align-items:center; justify-content:center; }
+  .carr i { display:block; width:14px; height:2.5px; background:#2b63b8; position:relative; }
+  .carr i::after { content:""; position:absolute; right:-5px; top:-4px; border:5px solid transparent; border-left:8px solid #2b63b8; border-right:none; }
+  .tri { margin-top:18px; border:1.6px solid #1e50a2; border-radius:10px; background:#ffffff; padding:12px 16px; display:grid; grid-template-columns:130px 1fr 1fr 1fr; gap:14px; align-items:stretch; }
+  .tri-label { display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:800; color:#16325c; letter-spacing:2px; }
+  .tri-cell { border-radius:8px; text-align:center; padding:9px 8px; font-size:16px; font-weight:800; line-height:1.4; }
+  .tri-cell small { display:block; font-size:12px; font-weight:400; margin-top:3px; }
+  .tri-cell.ok { background:#e8f6ee; color:#1d8a4e; border:1.5px solid #1d8a4e; }
+  .tri-cell.ng { background:#fdf3e7; color:#b2620a; border:1.5px solid #d98a2b; }
+  .tri-cell.na { background:#f4f6f9; color:#6b7a90; border:1.5px dashed #9aa9bd; }
+  .footer { margin-top:18px; text-align:center; font-size:25px; font-weight:800; color:#16325c; letter-spacing:3px; }
+  .footer small { display:block; font-size:13px; font-weight:400; color:#5b76a0; letter-spacing:1px; margin-top:5px; }
+</style>
+</head>
+<body>
+<div class="board">
+  <div class="title">模块 1 ｜ 能力图谱：可追溯的能力评估基础设施</div>
+  <div class="subtitle">解决「分数分不清蒙对与掌握」 ｜ AI 只提案 · 教师握权威 · 每一分能力都可追溯</div>
+
+  <div class="cols">
+    <div class="col">
+      <div class="col-tag"><div class="cn">AI 智能体端</div><div class="en">结构化提案 · 不落盘</div></div>
+      <div class="col-body">
+        <div class="mod">
+          <div class="mod-head">能力维度拆分</div>
+          <div class="mod-cards">
+            <div class="card"><b>4~10 个正交维度</b>OBE 成果导向 · 动词化可观测</div>
+            <div class="card"><b>维度说明与边界</b>每个维度有明确的可评测定义</div>
+          </div>
+        </div>
+        <div class="mod">
+          <div class="mod-head">知识挂接与权重提案</div>
+          <div class="mod-cards">
+            <div class="card"><b>能力 / 内容节点配对</b>语义识别知识点归属</div>
+            <div class="card"><b>权重分配建议</b>体现维度重要度差异</div>
+          </div>
+        </div>
+        <div class="mod hl">
+          <div class="mod-head">外部标准映射</div>
+          <div class="mod-cards">
+            <div class="card"><b>岗位 / 赛证要求 → 门槛</b>联网调研外部标准 · 联动 5C 目标</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="col-tag"><div class="cn">教 师 端</div><div class="en">逐行确认 · 最终权威</div></div>
+      <div class="col-body">
+        <div class="mod">
+          <div class="mod-head">逐行确认落盘</div>
+          <div class="mod-cards">
+            <div class="card"><b>只提案 · 不落盘</b>教师逐行确认后才对学生生效</div>
+            <div class="card"><b>支持手动改写</b>维度 · 挂接 · 权重均可调整</div>
+          </div>
+        </div>
+        <div class="mod">
+          <div class="mod-head">正交性审查</div>
+          <div class="mod-cards">
+            <div class="card"><b>防环校验 · 阈值约束</b>维度互不重叠 · 权重范围受限</div>
+          </div>
+        </div>
+        <div class="mod hl">
+          <div class="mod-head">教学优化</div>
+          <div class="mod-cards">
+            <div class="card"><b>班级难点榜</b>共性短板 · 一键生成变式题</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="col-tag"><div class="cn">学 生 端</div><div class="en">留痕 · 画像 · 行动</div></div>
+      <div class="col-body">
+        <div class="mod">
+          <div class="mod-head">逐题作答留痕</div>
+          <div class="mod-cards">
+            <div class="card"><b>对错 · 题型 · 难度 · 时间戳</b>变式同源标记 · 证据链完整</div>
+          </div>
+        </div>
+        <div class="mod">
+          <div class="mod-head">能力画像查看</div>
+          <div class="mod-cards">
+            <div class="card"><b>N 轴能力雷达</b>知识图谱三态着色 · 成长可回放</div>
+          </div>
+        </div>
+        <div class="mod hl">
+          <div class="mod-head">补齐行动</div>
+          <div class="mod-cards">
+            <div class="card"><b>差距清单 → 直达关卡</b>定位薄弱知识点 · 补齐可执行</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chain">
+    <div class="chain-title">证据溯源链 ｜ 任一能力分都能拆回具体题目</div>
+    <div class="chain-row">
+      <div class="cnode"><b>逐题作答证据</b><span>对错 · 题型 · 难度 · 时间戳</span></div>
+      <div class="carr"><i></i></div>
+      <div class="cnode"><b>蒙对率校正</b><span>判断 0.50 · 单选 0.25 · 代码 0</span></div>
+      <div class="carr"><i></i></div>
+      <div class="cnode"><b>遗忘与重做衰减</b><span>7 / 14 / 30 天分档 · 重做降权</span></div>
+      <div class="carr"><i></i></div>
+      <div class="cnode"><b>Beta 后验更新</b><span>逐题证据贝叶斯更新</span></div>
+      <div class="carr"><i></i></div>
+      <div class="cnode"><b>图谱树权重聚合</b><span>沿知识树逐层加权</span></div>
+      <div class="carr"><i></i></div>
+      <div class="cnode end"><b>能力分</b><span>过程留痕 · 评分可审计</span></div>
+    </div>
+  </div>
+
+  <div class="tri">
+    <div class="tri-label">三 态 口 径</div>
+    <div class="tri-cell ok">达 标<small>证据充分 · 后验达标</small></div>
+    <div class="tri-cell ng">未 达 标<small>有证据 · 后验不足</small></div>
+    <div class="tri-cell na">未 测 评<small>无证据 · 不计 0 分 · 不参与达标统计</small></div>
+  </div>
+
+  <div class="footer">能力图谱 —— 可追溯的能力评估基础设施<small>同一引擎 · 学科无关 ｜ 数据库 8 维 · 寄生虫学 5 维 · 算法 5 维 · 数据结构 4 维</small></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,1710 @@
+# 学科包：系统分析与设计（sad）
+# 由 DSH 学科通用平台管理；可视化编辑请使用老师后台，勿手工破坏结构。
+
+pack_version: 1
+course:
+  id: sad
+  name: 系统分析与设计
+  direction: 软件工程
+  description: 从软件过程、需求工程、结构化与面向对象建模，到架构风格、模块化设计、数据库设计，最后落到测试与交付。重点不是背概念，而是面对一个真实场景时，能判断该建什么模型、该选哪种架构、该在哪个环节拦住风险。
+  institution: 计算机学院
+  term: 大三上学期
+  theme:
+    primary: '#1E4E8C'
+    secondary: '#2F80ED'
+    accent: '#E8A317'
+    background: '#F7F9FC'
+  tags:
+  - 软件工程
+  - 需求分析
+  - UML
+  - 架构设计
+  - 系统分析
+levels:
+- lv: 1
+  title: 软件过程与生命周期
+  stars: 1
+  bg: ''
+  goal: 理解软件怎么被造出来，以及每种过程模型的代价
+  tasks:
+  - id: '1.1'
+    name: 软件生命周期与交付物
+    description: 理清每个阶段产出什么、谁负责、什么算完成
+    reward:
+      base: 100
+      bonus: 0
+    estimate_minutes: 18
+    knowledge_nodes:
+    - k-lifecycle
+    - k-process
+  - id: '1.2'
+    name: 过程模型的选型
+    description: 按项目特征选择过程模型，而不是背定义
+    reward:
+      base: 100
+      bonus: 0
+    estimate_minutes: 18
+    knowledge_nodes:
+    - k-process
+    - k-agile
+- lv: 2
+  title: 需求工程
+  stars: 2
+  bg: ''
+  goal: 把业务语言翻译成可验证、可追溯的需求
+  tasks:
+  - id: '2.1'
+    name: 需求获取与分类
+    description: 把业务方的话翻译成可验证的需求条目
+    reward:
+      base: 120
+      bonus: 0
+    estimate_minutes: 21
+    knowledge_nodes:
+    - k-req-type
+    - k-elicit
+  - id: '2.2'
+    name: 用例建模
+    description: 识别参与者与用例边界，正确使用包含/扩展
+    reward:
+      base: 120
+      bonus: 0
+    estimate_minutes: 21
+    knowledge_nodes:
+    - k-usecase
+    - k-srs
+  - id: '2.3'
+    name: 需求规格与验证
+    description: 写出可追溯、可验证的 SRS
+    reward:
+      base: 120
+      bonus: 0
+    estimate_minutes: 21
+    knowledge_nodes:
+    - k-srs
+    - k-req-type
+- lv: 3
+  title: 分析建模
+  stars: 3
+  bg: ''
+  goal: 用 DFD 与 UML 把需求变成别人看得懂的结构
+  tasks:
+  - id: '3.1'
+    name: 结构化分析：DFD 与数据字典
+    description: 分层数据流图的画法与平衡原则
+    reward:
+      base: 140
+      bonus: 0
+    estimate_minutes: 24
+    knowledge_nodes:
+    - k-dfd
+    - k-dict
+  - id: '3.2'
+    name: 面向对象分析：类图
+    description: 正确使用关联、聚合、组合与多重性
+    reward:
+      base: 140
+      bonus: 0
+    estimate_minutes: 24
+    knowledge_nodes:
+    - k-class
+  - id: '3.3'
+    name: 行为建模：时序图与状态图
+    description: 按「要不要看时间顺序」「要不要看状态迁移」选图
+    reward:
+      base: 140
+      bonus: 0
+    estimate_minutes: 24
+    knowledge_nodes:
+    - k-behavior
+- lv: 4
+  title: 设计
+  stars: 4
+  bg: ''
+  goal: 在架构、模块与数据之间做有依据的取舍
+  tasks:
+  - id: '4.1'
+    name: 架构风格与选型
+    description: 按质量属性取舍，而不是追新
+    reward:
+      base: 160
+      bonus: 0
+    estimate_minutes: 27
+    knowledge_nodes:
+    - k-arch
+    - k-layer
+  - id: '4.2'
+    name: 模块化与设计原则
+    description: 识别高内聚低耦合的违反形态
+    reward:
+      base: 160
+      bonus: 0
+    estimate_minutes: 27
+    knowledge_nodes:
+    - k-module
+    - k-solid
+  - id: '4.3'
+    name: 数据库设计：ER 到表结构
+    description: 从实体关系到满足范式的表设计
+    reward:
+      base: 160
+      bonus: 0
+    estimate_minutes: 27
+    knowledge_nodes:
+    - k-er
+    - k-normal
+- lv: 5
+  title: 测试与交付
+  stars: 5
+  bg: ''
+  goal: 在正确的层次拦住问题，并对进度与风险负责
+  tasks:
+  - id: '5.1'
+    name: 测试层次与策略
+    description: 在正确的层次拦住正确的问题
+    reward:
+      base: 180
+      bonus: 0
+    estimate_minutes: 30
+    knowledge_nodes:
+    - k-test
+    - k-quality
+  - id: '5.2'
+    name: 质量属性与设计手段
+    description: 把「要快、要稳」翻译成可设计、可度量的质量属性
+    reward:
+      base: 180
+      bonus: 0
+    estimate_minutes: 30
+    knowledge_nodes:
+    - k-quality
+  - id: '5.3'
+    name: 估算、风险与交付
+    description: 给出有依据的估算和可执行的风险应对
+    reward:
+      base: 180
+      bonus: 0
+    estimate_minutes: 30
+    knowledge_nodes:
+    - k-estimate
+ability_dims:
+- id: req
+  name: 需求建模
+  desc: 能把模糊诉求转成可验证的功能与非功能需求
+  color: '#1E4E8C'
+- id: model
+  name: 抽象建模
+  desc: 能用 DFD / UML 正确表达结构与行为
+  color: '#2F80ED'
+- id: arch
+  name: 架构权衡
+  desc: 能根据约束在多种架构风格间做取舍
+  color: '#E8A317'
+- id: doc
+  name: 文档表达
+  desc: 写出的规格与设计文档别人能照着实现
+  color: '#7C6CF6'
+- id: verify
+  name: 验证与质量
+  desc: 能设计测试策略并识别质量风险
+  color: '#059669'
+task_ability:
+  '1.1':
+    req: 0.2
+    model: 0.2
+    arch: 0.2
+    doc: 0.2
+    verify: 0.2
+  '1.2':
+    req: 0.2
+    model: 0.2
+    arch: 0.2
+    doc: 0.2
+    verify: 0.2
+  '2.1':
+    req: 0.45
+    model: 0.2
+    doc: 0.2
+    arch: 0.05
+    verify: 0.1
+  '2.2':
+    req: 0.45
+    model: 0.2
+    doc: 0.2
+    arch: 0.05
+    verify: 0.1
+  '2.3':
+    req: 0.45
+    model: 0.2
+    doc: 0.2
+    arch: 0.05
+    verify: 0.1
+  '3.1':
+    model: 0.45
+    req: 0.2
+    doc: 0.2
+    arch: 0.1
+    verify: 0.05
+  '3.2':
+    model: 0.45
+    req: 0.2
+    doc: 0.2
+    arch: 0.1
+    verify: 0.05
+  '3.3':
+    model: 0.45
+    req: 0.2
+    doc: 0.2
+    arch: 0.1
+    verify: 0.05
+  '4.1':
+    arch: 0.45
+    model: 0.2
+    doc: 0.15
+    verify: 0.1
+    req: 0.1
+  '4.2':
+    arch: 0.45
+    model: 0.2
+    doc: 0.15
+    verify: 0.1
+    req: 0.1
+  '4.3':
+    arch: 0.45
+    model: 0.2
+    doc: 0.15
+    verify: 0.1
+    req: 0.1
+  '5.1':
+    verify: 0.45
+    arch: 0.15
+    doc: 0.15
+    req: 0.1
+    model: 0.15
+  '5.2':
+    verify: 0.45
+    arch: 0.15
+    doc: 0.15
+    req: 0.1
+    model: 0.15
+  '5.3':
+    verify: 0.45
+    arch: 0.15
+    doc: 0.15
+    req: 0.1
+    model: 0.15
+outcomes:
+- id: c-1
+  category: course
+  title: 掌握系统分析与设计的主线方法
+  desc: 能从需求到设计产出一套自洽的模型与文档
+  meta: 软件工程核心课
+  requirements:
+    req: 60
+    model: 60
+  weights: {}
+- id: c-2
+  category: competition
+  title: 具备软件设计类竞赛的方案能力
+  desc: 能在限定时间内给出可辩护的架构方案与原型设计
+  meta: 软件创新大赛 / 服务外包竞赛
+  requirements:
+    arch: 60
+    doc: 55
+  weights: {}
+- id: c-3
+  category: certificate
+  title: 覆盖软考系统分析师/系统架构设计师考点
+  desc: 能应对需求分析、UML、架构风格、测试策略的客观题与案例题
+  meta: 软考 系统分析师
+  requirements:
+    req: 55
+    arch: 55
+    verify: 50
+  weights: {}
+- id: c-4
+  category: research
+  title: 理解建模方法论与设计决策的可追溯性
+  desc: 能说明某个设计决策背后的质量属性权衡依据
+  meta: 研究方法论 / 设计科学
+  requirements:
+    arch: 60
+    doc: 55
+  weights: {}
+- id: c-5
+  category: position
+  title: 满足系统分析师/产品经理岗位的能力要求
+  desc: 能把业务方的话翻译成研发能落地的需求与接口
+  meta: 系统分析师 / 产品经理
+  requirements:
+    req: 65
+    doc: 55
+  weights: {}
+categories:
+  course:
+    label: 课
+    icon: 📘
+    color: '#1E4E8C'
+    desc: 课程与学分
+    researchable: true
+  competition:
+    label: 赛
+    icon: 🏆
+    color: '#E8A317'
+    desc: 学科竞赛
+    researchable: true
+  certificate:
+    label: 证
+    icon: 🎖️
+    color: '#2F80ED'
+    desc: 职业资格
+    researchable: true
+  research:
+    label: 研
+    icon: 🔬
+    color: '#7C6CF6'
+    desc: 科研项目
+    researchable: true
+  position:
+    label: 岗
+    icon: 💼
+    color: '#059669'
+    desc: 岗位匹配
+    researchable: true
+knowledge:
+  nodes:
+  - id: k-lifecycle
+    name: 软件生命周期
+    parent: '1'
+    description: 从可行性研究到退役的全过程，以及各阶段交付物
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 1 章 软件过程与生命周期 · 软件生命周期
+      url: /api/v1/courses/sad/textbook/第-1-章-软件过程与生命周期-软件生命周期
+      description: 软件生命周期描述一个软件从想法到退役的完整过程，通常划分为可行性研究、需求分析、概要设计、详细设计、编码实现、测试、运行与维护七个阶段。每个阶段都有明确的输入、活动和交付物：可行性…
+  - id: k-process
+    name: 软件过程模型
+    parent: '1'
+    description: 瀑布、增量、螺旋、原型的适用边界与代价
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 1 章 软件过程与生命周期 · 软件过程模型
+      url: /api/v1/courses/sad/textbook/第-1-章-软件过程与生命周期-软件过程模型
+      description: 过程模型是对生命周期的具体组织方式，决定各阶段如何衔接、迭代几次、反馈如何回流。 瀑布模型按阶段顺序推进，每阶段完成并评审后才进入下一阶段。优点是文档完整、便于合同与审计；缺点是对…
+  - id: k-agile
+    name: 敏捷与迭代
+    parent: '1'
+    description: 迭代增量、用户故事、持续交付与响应变化
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 1 章 软件过程与生命周期 · 敏捷与迭代
+      url: /api/v1/courses/sad/textbook/第-1-章-软件过程与生命周期-敏捷与迭代
+      description: 敏捷不是「不写文档」，而是一组价值观：个体与交互重于流程与工具、可工作的软件重于详尽的文档、客户合作重于合同谈判、响应变化重于遵循计划。 落地形态通常是迭代增量：把整个交付切成 1…
+  - id: k-req-type
+    name: 需求分类
+    parent: '2'
+    description: 功能需求、非功能需求、约束与业务规则的区分
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 2 章 需求工程 · 需求分类
+      url: /api/v1/courses/sad/textbook/第-2-章-需求工程-需求分类
+      description: 需求通常分为三类，混在一起会导致后期扯皮。 功能需求描述系统「做什么」：用户可以下单、管理员可以导出报表、系统在支付成功后发送通知。功能需求应当有明确的触发条件、输入、处理与输出。…
+  - id: k-elicit
+    name: 需求获取
+    parent: '2'
+    description: 访谈、观察、文档分析、原型与工作坊
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 2 章 需求工程 · 需求获取
+      url: /api/v1/courses/sad/textbook/第-2-章-需求工程-需求获取
+      description: 需求获取的核心难点不是「问用户要什么」，而是用户说的往往不是他真正需要的。 常用手段各有适用面。访谈适合了解业务目标与痛点，但要避免只访谈管理层——他们说的是期望，一线人员说的才是…
+  - id: k-usecase
+    name: 用例建模
+    parent: '2'
+    description: 参与者、用例、包含/扩展/泛化关系、用例规约
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 2 章 需求工程 · 用例建模
+      url: /api/v1/courses/sad/textbook/第-2-章-需求工程-用例建模
+      description: 用例建模从参与者（Actor）的视角描述系统提供什么服务。参与者是系统边界之外、与系统交互的角色，可以是人，也可以是外部系统。 一个用例代表一段对参与者有价值的完整交互，而不是一个…
+  - id: k-srs
+    name: 需求规格说明
+    parent: '2'
+    description: SRS 的结构、可验证性、需求追踪矩阵
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 2 章 需求工程 · 需求规格说明
+      url: /api/v1/courses/sad/textbook/第-2-章-需求工程-需求规格说明
+      description: 需求规格说明书（SRS）是需求阶段的正式交付物，也是后续设计、开发、测试的共同依据。 一份合格的 SRS 应当满足：可验证——每条需求都能设计出判定其是否达成的测试；无歧义——不同…
+  - id: k-dfd
+    name: 数据流图
+    parent: '3'
+    description: 分层 DFD：外部实体、处理、数据存储、数据流与平衡原则
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 3 章 分析建模 · 数据流图
+      url: /api/v1/courses/sad/textbook/第-3-章-分析建模-数据流图
+      description: 数据流图（DFD）从数据流动的角度描述系统，与「怎么做」无关，只关心数据从哪来、经过什么处理、存到哪里、到哪去。 四种基本元素：外部实体（系统边界外的人或系统，方框）、处理（对数据…
+  - id: k-dict
+    name: 数据字典
+    parent: '3'
+    description: 对 DFD 中每个数据元素、流、存储的精确定义
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 3 章 分析建模 · 数据字典
+      url: /api/v1/courses/sad/textbook/第-3-章-分析建模-数据字典
+      description: 数据字典是对 DFD 中出现的每一个数据元素、数据流、数据存储的精确定义，是 DFD 的配套说明。 对数据流，要说明它由哪些数据项组成，例如「借书申请 = 读者编号 + 图书条码 …
+  - id: k-class
+    name: 类图与关系
+    parent: '3'
+    description: 类、属性、方法、关联/聚合/组合/继承/依赖与多重性
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 3 章 分析建模 · 类图与关系
+      url: /api/v1/courses/sad/textbook/第-3-章-分析建模-类图与关系
+      description: 类图是面向对象分析的核心，描述系统的静态结构：有哪些类、每个类有什么属性和操作、类之间是什么关系。 类之间的关系由弱到强： 依赖是最弱的临时关系，一个类仅在方法参数、局部变量或返回…
+  - id: k-behavior
+    name: 行为建模
+    parent: '3'
+    description: 时序图、活动图、状态机的分工与选用
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 3 章 分析建模 · 行为建模
+      url: /api/v1/courses/sad/textbook/第-3-章-分析建模-行为建模
+      description: 结构模型回答「系统由什么组成」，行为模型回答「系统怎么动」。UML 提供三种主要的行为图，选用取决于你要表达什么。 时序图（Sequence Diagram）按时间轴展示一次场景中…
+  - id: k-arch
+    name: 架构风格
+    parent: '4'
+    description: 分层、管道过滤、C/S、MVC、SOA、微服务、事件驱动
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 4 章 设计 · 架构风格
+      url: /api/v1/courses/sad/textbook/第-4-章-设计-架构风格
+      description: 架构风格是一组经过验证的结构范式，决定了系统的组件划分、交互方式与部署形态。 分层架构把系统横向切为表现层、应用层、领域层、基础设施层，每层只依赖下一层。优点是职责清晰、便于替换某…
+  - id: k-layer
+    name: 分层与边界
+    parent: '4'
+    description: 表现层/应用层/领域层/基础设施层的职责划分
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 4 章 设计 · 分层与边界
+      url: /api/v1/courses/sad/textbook/第-4-章-设计-分层与边界
+      description: 分层的关键不在「分几层」，而在依赖方向和边界职责。 表现层只负责协议转换与输入校验，不应包含业务规则。应用层编排用例流程，负责事务边界，但业务规则应在领域层。领域层承载业务规则与不…
+  - id: k-module
+    name: 模块化设计
+    parent: '4'
+    description: 高内聚低耦合、信息隐藏、抽象与逐步细化
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 4 章 设计 · 模块化设计
+      url: /api/v1/courses/sad/textbook/第-4-章-设计-模块化设计
+      description: 模块化的目标是高内聚、低耦合。 内聚衡量模块内部元素的相关程度。从高到低依次是：功能内聚（所有元素为同一个功能服务）、顺序内聚（输出作为下一个的输入）、通信内聚（操作同一份数据）、…
+  - id: k-solid
+    name: 面向对象设计原则
+    parent: '4'
+    description: SOLID 五原则与常见违反形态
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 4 章 设计 · 面向对象设计原则
+      url: /api/v1/courses/sad/textbook/第-4-章-设计-面向对象设计原则
+      description: SOLID 是五个面向对象设计原则的缩写。 单一职责（SRP）：一个类应当只有一个引起它变化的原因。如果一个类同时处理参数校验、库存扣减、发通知、写日志，它有四个变化原因，任何一方…
+  - id: k-er
+    name: 实体关系建模
+    parent: '4'
+    description: 实体、属性、联系、基数与 ER 图到关系模式的转换
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 4 章 设计 · 实体关系建模
+      url: /api/v1/courses/sad/textbook/第-4-章-设计-实体关系建模
+      description: ER 模型从数据角度描述业务：有哪些实体、实体有哪些属性、实体之间有什么联系、联系的基数是多少。 实体是业务中需要独立记录的对象，如学生、课程、订单。属性是实体的特征。联系表达实体…
+  - id: k-normal
+    name: 关系模式与范式
+    parent: '4'
+    description: 1NF/2NF/3NF、函数依赖与反范式权衡
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 4 章 设计 · 关系模式与范式
+      url: /api/v1/courses/sad/textbook/第-4-章-设计-关系模式与范式
+      description: 范式是减少数据冗余与更新异常的设计规则。 第一范式（1NF）：每个字段都是不可再分的原子值。一列里存「数学,语文,英语」违反 1NF。 第二范式（2NF）：在 1NF 基础上，非主…
+  - id: k-test
+    name: 测试层次与策略
+    parent: '5'
+    description: 单元/集成/系统/验收，黑盒白盒，V 模型对应关系
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 5 章 测试与交付 · 测试层次与策略
+      url: /api/v1/courses/sad/textbook/第-5-章-测试与交付-测试层次与策略
+      description: 测试按层次分为四级，每一级拦截不同类型的问题。 单元测试针对单个函数或类，验证其逻辑正确性，通常由开发者编写，运行快、定位准。它拦截的是实现级错误。 集成测试验证模块组装后接口能否…
+  - id: k-quality
+    name: 质量属性
+    parent: '5'
+    description: 性能、可用性、安全性、可维护性及其设计手段
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 5 章 测试与交付 · 质量属性
+      url: /api/v1/courses/sad/textbook/第-5-章-测试与交付-质量属性
+      description: 质量属性是系统的非功能特征，决定系统「好不好用、稳不稳、贵不贵」。 性能关注响应时间与吞吐量，度量如「P95 响应时间」「每秒事务数」。设计手段包括缓存、索引、读写分离、异步化、连…
+  - id: k-estimate
+    name: 估算与风险管理
+    parent: '5'
+    description: 三点估算、故事点、风险识别与应对
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 5 章 测试与交付 · 估算与风险管理
+      url: /api/v1/courses/sad/textbook/第-5-章-测试与交付-估算与风险管理
+      description: 估算的目标不是精确，而是给出有依据的区间。 三点估算（PERT）用乐观值 O、最可能值 M、悲观值 P 计算期望：E = (O + 4M + P) / 6。它通过加权平均降低单点估…
+  - id: '1'
+    name: 软件过程与生命周期
+    chapter: 1
+    description: 来自教材章节「第 1 章 软件过程与生命周期」
+    goal: ''
+    resources: []
+  - id: '2'
+    name: 需求工程
+    chapter: 2
+    description: 来自教材章节「第 2 章 需求工程」
+    goal: ''
+    resources: []
+  - id: '3'
+    name: 分析建模
+    chapter: 3
+    description: 来自教材章节「第 3 章 分析建模」
+    goal: ''
+    resources: []
+  - id: '4'
+    name: 设计
+    chapter: 4
+    description: 来自教材章节「第 4 章 设计」
+    goal: ''
+    resources: []
+  - id: '5'
+    name: 测试与交付
+    chapter: 5
+    description: 来自教材章节「第 5 章 测试与交付」
+    goal: ''
+    resources: []
+  edges: []
+  task_node_map:
+    '1.1':
+    - k-lifecycle
+    - k-process
+    '1.2':
+    - k-process
+    - k-agile
+    '2.1':
+    - k-req-type
+    - k-elicit
+    '2.2':
+    - k-usecase
+    - k-srs
+    '2.3':
+    - k-srs
+    - k-req-type
+    '3.1':
+    - k-dfd
+    - k-dict
+    '3.2':
+    - k-class
+    '3.3':
+    - k-behavior
+    '4.1':
+    - k-arch
+    - k-layer
+    '4.2':
+    - k-module
+    - k-solid
+    '4.3':
+    - k-er
+    - k-normal
+    '5.1':
+    - k-test
+    - k-quality
+    '5.2':
+    - k-quality
+    '5.3':
+    - k-estimate
+stages:
+  '1.1':
+  - stage: 0
+    title: 基础
+    description: ''
+    items:
+    - id: 1.1-0-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 在软件生命周期中，可行性研究的核心产出是：
+        options:
+        - 详细设计说明书
+        - 是否值得做的结论与候选方案
+        - 可运行的系统原型
+        - 完整的测试用例集
+        answer: 1
+        explain: 可行性研究回答「做不做、怎么做划算」，输出可行性分析报告与候选方案，不产出实现细节。
+      tags: []
+      draft: false
+      deleted: false
+    - id: 1.1-0-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 需求分析阶段结束时，需求规格说明一旦评审通过就不能再变更。
+        answer: false
+        explain: 需求变更是常态。要做的是变更受控（记录、评估影响、走审批），而不是禁止变更。
+      tags: []
+      draft: false
+      deleted: false
+    - id: 1.1-0-3
+      type: multi_choice
+      title: 多选题
+      points: 100
+      payload:
+        stem: 以下哪些属于「非功能需求」？
+        options:
+        - 下单接口在 200ms 内返回
+        - 用户可以按订单号查询物流
+        - 系统需支持 5000 并发在线
+        - 订单金额保留两位小数并做校验
+        - 系统年可用率不低于 99.9%
+        answers:
+        - 0
+        - 2
+        - 4
+        explain: 非功能需求描述「做得怎么样」（性能、容量、可靠性）；按订单号查物流是功能需求，金额格式更接近业务规则。
+      tags: []
+      draft: false
+      deleted: false
+  - stage: 1
+    title: 应用
+    description: ''
+    items:
+    - id: 1.1-1-1
+      type: order
+      title: 排序题
+      points: 100
+      payload:
+        stem: 把瀑布模型的主要阶段按正确顺序排列：
+        items:
+        - 可行性研究与计划
+        - 需求分析
+        - 概要设计
+        - 详细设计
+        - 编码实现
+        - 测试
+        - 运行与维护
+      tags: []
+      draft: false
+      deleted: false
+    - id: 1.1-1-2
+      type: short_answer
+      title: 简答题
+      points: 100
+      payload:
+        stem: 某教务系统需求在开发中期发生重大变更（增加「跨专业辅修」）。请说明在瀑布与迭代两种过程模型下，这个变更分别会造成什么后果，并给出你的选择理由。
+        rubric:
+        - point: 指出瀑布模型下返工成本高、前期文档需大范围修改
+          score: 30
+        - point: 指出迭代模型可通过调整待办列表吸收变更
+          score: 30
+        - point: 结合场景给出选型结论并说明前提（需求稳定性、交付节奏）
+          score: 40
+        reference: 瀑布要求阶段间强顺序，变更发生在中期会波及需求、设计与已编码模块，返工与文档修订成本高。迭代模型把变更纳入下个迭代的待办，代价被限制在单次迭代范围内。若该教务系统需求方不稳定、需尽早可用，选迭代并约定变更窗口；若为强合规、需求已冻结的项目，瀑布仍有价值。
+      tags: []
+      draft: false
+      deleted: false
+  '1.2':
+  - stage: 0
+    title: 基础
+    description: ''
+    items:
+    - id: 1.2-0-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 需求极不明确、需要边做边确认的项目，最适合的过程模型是：
+        options:
+        - 瀑布模型
+        - 原型模型
+        - V 模型
+        - 净室模型
+        answer: 1
+        explain: 原型模型通过可运行的原型逼出真实需求，适合需求模糊、用户也说不清的场景。
+      tags: []
+      draft: false
+      deleted: false
+    - id: 1.2-0-2
+      type: line_match
+      title: 连线题
+      points: 100
+      payload:
+        stem: 把过程模型与其最适用的场景连线：
+        pairs:
+        - left: 瀑布模型
+          right: 需求稳定、合同约束强的项目
+        - left: 螺旋模型
+          right: 高风险、需要逐轮评估风险的大型项目
+        - left: 敏捷迭代
+          right: 需求持续变化、需要快速交付可用增量
+        - left: V 模型
+          right: 质量与验证要求极高、测试与开发严格对应
+      tags: []
+      draft: false
+      deleted: false
+    - id: 1.2-0-3
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 敏捷开发意味着不需要文档。
+        answer: false
+        explain: 敏捷提倡「可工作的软件重于详尽的文档」，不是不要文档，而是按需产出、避免为文档而文档。
+      tags: []
+      draft: false
+      deleted: false
+  - stage: 1
+    title: 应用
+    description: ''
+    items:
+    - id: 1.2-1-1
+      type: short_answer
+      title: 简答题
+      points: 100
+      payload:
+        stem: 一个面向医院的手术排程系统，涉及医疗合规审计，需求方明确但验收极严。你会选哪种过程模型？说明理由，并指出该模型在本项目中的最大风险。
+        rubric:
+        - point: 选择 V 模型或带强验证环节的迭代模型，并说明与「合规 + 严验收」匹配
+          score: 40
+        - point: 指出该模型的风险（如前期需求冻结导致后期变更代价大 / 文档负担重）
+          score: 30
+        - point: 给出风险应对（需求基线管理、早期原型验证、自动化回归）
+          score: 30
+        reference: 推荐 V 模型：需求与验收测试严格对应，满足合规审计对可追溯性的要求。最大风险是需求一旦基线化，后期变更波及设计与测试用例，返工面积大；应对方式是建立需求追踪矩阵、关键风险点先做原型验证、把回归测试自动化。
+      tags: []
+      draft: false
+      deleted: false
+  '2.1':
+  - stage: 0
+    title: 基础
+    description: ''
+    items:
+    - id: 2.1-0-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 「系统应友好易用」这条需求最主要的问题是：
+        options:
+        - 它属于非功能需求
+        - 它不可验证
+        - 它超出了项目范围
+        - 它没有指定优先级
+        answer: 1
+        explain: 「友好易用」无法判定是否达成。要拆成可度量的指标，如「新用户 3 分钟内完成首次下单，成功率 ≥ 90%」。
+      tags: []
+      draft: false
+      deleted: false
+    - id: 2.1-0-2
+      type: multi_choice
+      title: 多选题
+      points: 100
+      payload:
+        stem: 下列哪些做法有助于获取真实需求？
+        options:
+        - 观察用户在实际岗位上的操作流程
+        - 只让部门负责人填写需求问卷
+        - 用低保真原型让用户提前试用
+        - 分析现有系统的日志与工单
+        - 直接照搬竞品功能清单
+        answers:
+        - 0
+        - 2
+        - 3
+        explain: 观察、原型、历史数据分析都能逼近真实行为；只听负责人或照搬竞品容易得到「想要」而非「需要」。
+      tags: []
+      draft: false
+      deleted: false
+    - id: 2.1-0-3
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 业务规则（如「VIP 用户免运费」）应当写在需求规格说明中，而不是埋在代码里。
+        answer: true
+        explain: 业务规则会变，且需要业务方确认。写进规格并单独维护，才能在变更时快速定位影响范围。
+      tags: []
+      draft: false
+      deleted: false
+  - stage: 1
+    title: 应用
+    description: ''
+    items:
+    - id: 2.1-1-1
+      type: short_answer
+      title: 简答题
+      points: 100
+      payload:
+        stem: 业务方原话：「我们要一个能看数据的后台，越快越好，能导出就行。」请把它拆成 3 条可验证的需求，并标注类型（功能/非功能/约束）。
+        rubric:
+        - point: 至少拆出一条功能需求，含明确的输入、操作与输出
+          score: 30
+        - point: 至少拆出一条非功能需求，且带可度量指标
+          score: 30
+        - point: 至少拆出一条约束（技术栈、合规、交付时间等）并说明来源
+          score: 25
+        - point: 指出原话中的模糊点并说明如何澄清
+          score: 15
+        reference: 功能：运营可按日期范围筛选订单，并以 CSV 导出最多 10 万行明细。非功能：万行级导出在 10 秒内完成，导出过程不阻塞前台查询。约束：需复用现有账号体系，30 天内上线首版。模糊点：「看数据」要澄清指标口径与权限范围，「越快越好」要转为具体交付节点。
+      tags: []
+      draft: false
+      deleted: false
+  '2.2':
+  - stage: 0
+    title: 基础
+    description: ''
+    items:
+    - id: 2.2-0-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 在用例图中，「include（包含）」关系表示：
+        options:
+        - 可选的附加行为
+        - 被包含用例是必被执行的一段公共行为
+        - 参与者之间的继承
+        - 用例之间的先后顺序
+        answer: 1
+        explain: include 是必选的公共步骤抽取；可选的、条件触发的才用 extend。方向别搞反：基础用例 include 被包含用例。
+      tags: []
+      draft: false
+      deleted: false
+    - id: 2.2-0-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 「用户登录」应当作为一个独立用例，被其他所有用例 include。
+        answer: false
+        explain: 登录是通用前置，把它做成每个用例的 include 会让图失控。更常见的做法是把登录视为所有用例的前置条件，或单独作为一个用例维护。
+      tags: []
+      draft: false
+      deleted: false
+    - id: 2.2-0-3
+      type: line_match
+      title: 连线题
+      points: 100
+      payload:
+        stem: 把用例之间的关系与典型场景连线：
+        pairs:
+        - left: include
+          right: 下单与支付都要校验库存，抽出「校验库存」
+        - left: extend
+          right: 仅在用户选择发票时才执行「开具发票」
+        - left: 泛化
+          right: 「支付」派生出「微信支付」与「银行卡支付」
+        - left: 参与者泛化
+          right: 「VIP 会员」继承「普通用户」的权限
+      tags: []
+      draft: false
+      deleted: false
+  - stage: 1
+    title: 应用
+    description: ''
+    items:
+    - id: 2.2-1-1
+      type: order
+      title: 排序题
+      points: 100
+      payload:
+        stem: 按用例规约的标准书写顺序排列：
+        items:
+        - 用例名称与简述
+        - 参与者与前置条件
+        - 基本事件流
+        - 异常与备选流
+        - 后置条件
+        - 业务规则与约束
+      tags: []
+      draft: false
+      deleted: false
+  '2.3':
+  - stage: 0
+    title: 基础
+    description: ''
+    items:
+    - id: 2.3-0-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 需求追踪矩阵（RTM）最主要的作用是：
+        options:
+        - 统计需求数量
+        - 建立需求与设计、代码、测试用例的双向追溯
+        - 记录需求变更历史
+        - 评估开发工作量
+        answer: 1
+        explain: RTM 的价值在于双向追溯：需求变更能定位到受影响的设计与测试，遗漏测试也能反查需求。
+      tags: []
+      draft: false
+      deleted: false
+    - id: 2.3-0-2
+      type: multi_choice
+      title: 多选题
+      points: 100
+      payload:
+        stem: 一份合格的需求规格说明应具备哪些特征？
+        options:
+        - 每条需求可验证
+        - 需求之间无冲突
+        - 使用实现细节描述（如「用 Redis 缓存」）
+        - 标明优先级
+        - 标注需求来源与提出人
+        answers:
+        - 0
+        - 1
+        - 3
+        - 4
+        explain: 规格说明描述「要什么」，不写「怎么实现」。把 Redis 写进需求属于越界的设计约束，除非客户明确提出。
+      tags: []
+      draft: false
+      deleted: false
+    - id: 2.3-0-3
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 需求评审只需要业务方参加，开发人员不必参与。
+        answer: false
+        explain: 开发参与评审能及早发现不可实现、成本过高或与现有架构冲突的需求，这是最便宜的缺陷拦截点。
+      tags: []
+      draft: false
+      deleted: false
+  - stage: 1
+    title: 应用
+    description: ''
+    items:
+    - id: 2.3-1-1
+      type: short_answer
+      title: 简答题
+      points: 100
+      payload:
+        stem: 某需求写的是：「系统应保证数据安全。」请指出问题并改写成 2 条可验证的需求。
+        rubric:
+        - point: 指出不可验证、范围过大
+          score: 35
+        - point: 改写涉及传输与存储的加密要求，并给出可检验标准
+          score: 35
+        - point: 改写涉及访问控制与审计，并给出可检验标准
+          score: 30
+        reference: 原需求不可验证。可拆为：① 用户密码与身份证号在传输层使用 TLS 1.2 以上，存储时以加盐哈希保存，任何接口不得返回明文；② 敏感数据访问需基于角色控制，且每次访问写入审计日志，日志保留不少于 180
+          天。
+      tags: []
+      draft: false
+      deleted: false
+  '3.1':
+  - stage: 0
+    title: 基础
+    description: ''
+    items:
+    - id: 3.1-0-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: DFD 中「数据存储」与「外部实体」的区别在于：
+        options:
+        - 是否由系统内部维护
+        - 是否有数据流入
+        - 是否画成矩形
+        - 是否有编号
+        answer: 0
+        explain: 外部实体是系统边界之外的人或系统（画成方框），数据存储是系统内部持久化的数据（画成开口矩形）。
+      tags: []
+      draft: false
+      deleted: false
+    - id: 3.1-0-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 父图与子图必须保持数据流平衡，即子图的输入输出要与父图中该处理的输入输出一致。
+        answer: true
+        explain: 平衡原则是分层 DFD 的核心检查项，不平衡意味着某一层丢了或多出了数据流。
+      tags: []
+      draft: false
+      deleted: false
+    - id: 3.1-0-3
+      type: line_match
+      title: 连线题
+      points: 100
+      payload:
+        stem: 把 DFD 元素与图形符号连线：
+        pairs:
+        - left: 外部实体
+          right: 方框
+        - left: 处理（加工）
+          right: 圆角矩形或圆形
+        - left: 数据存储
+          right: 开口矩形
+        - left: 数据流
+          right: 带箭头的有向线
+      tags: []
+      draft: false
+      deleted: false
+  - stage: 1
+    title: 应用
+    description: ''
+    items:
+    - id: 3.1-1-1
+      type: short_answer
+      title: 简答题
+      points: 100
+      payload:
+        stem: 某借阅系统的 0 层图中有处理「办理借书」，其输入流为「借书申请」，输出流为「借阅记录」。请说明它的 1 层子图至少应包含哪些处理和存储，并指出如何检查与父图平衡。
+        rubric:
+        - point: 列出子处理（校验读者资格、校验库存、生成借阅记录、更新库存）
+          score: 40
+        - point: 列出必要数据存储（读者表、图书表、借阅表）
+          score: 30
+        - point: 说明平衡检查方法：子图的外部输入输出必须与父图该处理的输入输出一致
+          score: 30
+        reference: 子处理：校验读者资格 → 校验库存 → 生成借阅记录 → 更新库存。存储：读者、图书、借阅记录。平衡检查：子图的输入仍是「借书申请」、输出仍是「借阅记录」，且内部新增的数据流必须在子图内闭合，不能凭空出现跨层的数据流。
+      tags: []
+      draft: false
+      deleted: false
+  '3.2':
+  - stage: 0
+    title: 基础
+    description: ''
+    items:
+    - id: 3.2-0-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 「订单」与「订单行」之间最合适的关系是：
+        options:
+        - 关联
+        - 聚合
+        - 组合
+        - 依赖
+        answer: 2
+        explain: 订单行离开订单没有独立意义，订单销毁时订单行随之销毁 —— 这是组合（强整体-部分）。
+      tags: []
+      draft: false
+      deleted: false
+    - id: 3.2-0-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 在类图中，聚合与组合的区别在于整体销毁时部分是否随之销毁。
+        answer: true
+        explain: 聚合是弱整体-部分（部分可独立存在，如课程与教师）；组合是强整体-部分（如订单与订单行）。
+      tags: []
+      draft: false
+      deleted: false
+    - id: 3.2-0-3
+      type: line_match
+      title: 连线题
+      points: 100
+      payload:
+        stem: 把 UML 关系与代码中的典型形态连线：
+        pairs:
+        - left: 关联
+          right: 成员变量长期持有对方引用
+        - left: 依赖
+          right: 仅作为方法参数或局部变量临时使用
+        - left: 继承
+          right: 子类 extends 父类并复用其行为
+        - left: 组合
+          right: 整体内部 new 出部分，生命周期绑定
+      tags: []
+      draft: false
+      deleted: false
+  - stage: 1
+    title: 应用
+    description: ''
+    items:
+    - id: 3.2-1-1
+      type: short_answer
+      title: 简答题
+      points: 100
+      payload:
+        stem: 图书馆场景：一本书有多个副本，每个副本可被多次借阅。请给出「图书—副本—借阅记录」三个类的核心属性与关系及多重性，并说明为什么不能把「是否可借」直接做成图书的属性。
+        rubric:
+        - point: 给出三个类的关键属性
+          score: 30
+        - point: 正确标注多重性（图书 1—* 副本，副本 1—* 借阅记录）
+          score: 30
+        - point: 说明可借状态属于副本而非图书（同一书目多副本，状态不同）
+          score: 40
+        reference: 图书(id, ISBN, 书名, 作者)；副本(id, 条码, 状态)；借阅记录(id, 借出时间, 应还时间, 归还时间)。图书 1—* 副本，副本 1—* 借阅记录。可借状态是副本级属性：同一本书可能同时有在馆与借出副本，放在图书上无法表达。
+      tags: []
+      draft: false
+      deleted: false
+  '3.3':
+  - stage: 0
+    title: 基础
+    description: ''
+    items:
+    - id: 3.3-0-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 想表达「一次下单请求在各对象之间的调用顺序」，应选：
+        options:
+        - 类图
+        - 时序图
+        - 状态图
+        - 用例图
+        answer: 1
+        explain: 时序图按时间轴展示对象间的消息交互，最适合表达一次场景内的调用顺序。
+      tags: []
+      draft: false
+      deleted: false
+    - id: 3.3-0-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 状态图适合描述一个对象在其生命周期内响应事件的状态迁移。
+        answer: true
+        explain: 状态图关注单对象的状态与事件驱动迁移；跨对象协作顺序则用时序图。
+      tags: []
+      draft: false
+      deleted: false
+    - id: 3.3-0-3
+      type: multi_choice
+      title: 多选题
+      points: 100
+      payload:
+        stem: 时序图中常见的元素包括：
+        options:
+        - 生命线
+        - 激活条（执行说明）
+        - 同步消息与异步消息
+        - 状态迁移箭头
+        - 组合片段（alt/loop）
+        answers:
+        - 0
+        - 1
+        - 2
+        - 4
+        explain: 状态迁移箭头属于状态图；时序图用生命线、激活条、消息与组合片段表达交互。
+      tags: []
+      draft: false
+      deleted: false
+  - stage: 1
+    title: 应用
+    description: ''
+    items:
+    - id: 3.3-1-1
+      type: order
+      title: 排序题
+      points: 100
+      payload:
+        stem: 把「用户下单」时序图中的消息按发生顺序排列：
+        items:
+        - 用户提交订单
+        - 订单服务校验库存
+        - 库存服务锁定库存
+        - 订单服务创建订单
+        - 支付服务发起扣款
+        - 订单服务返回下单结果
+      tags: []
+      draft: false
+      deleted: false
+  '4.1':
+  - stage: 0
+    title: 基础
+    description: ''
+    items:
+    - id: 4.1-0-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 团队 5 人、业务尚未验证、需要 2 个月内上线，最合适的架构起点是：
+        options:
+        - 微服务 + 服务网格
+        - 模块化单体
+        - 事件驱动 + CQRS
+        - SOA + ESB
+        answer: 1
+        explain: 模块化单体保留了清晰边界，又避免分布式带来的运维与一致性成本，适合小团队快速验证。
+      tags: []
+      draft: false
+      deleted: false
+    - id: 4.1-0-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 微服务架构天然比单体架构性能更高。
+        answer: false
+        explain: 微服务把调用从进程内变成跨网络，通常增加延迟与故障面；它的价值在独立部署与团队解耦，不在性能。
+      tags: []
+      draft: false
+      deleted: false
+    - id: 4.1-0-3
+      type: line_match
+      title: 连线题
+      points: 100
+      payload:
+        stem: 把架构风格与典型适用场景连线：
+        pairs:
+        - left: 分层架构
+          right: 业务规则与界面需要分离的企业应用
+        - left: 管道-过滤器
+          right: 编译器、日志处理等流式数据加工
+        - left: 事件驱动
+          right: 订单、告警等需要异步解耦的场景
+        - left: 微服务
+          right: 多团队独立交付、按业务域拆分的大型系统
+      tags: []
+      draft: false
+      deleted: false
+  - stage: 1
+    title: 应用
+    description: ''
+    items:
+    - id: 4.1-1-1
+      type: short_answer
+      title: 简答题
+      points: 100
+      payload:
+        stem: 某在线考试系统在考试日瞬时并发是平日的 50 倍，平时几乎无流量。请给出架构建议，并说明在成本与可用性之间如何取舍。
+        rubric:
+        - point: 识别出「潮汐流量」特征，提出弹性伸缩或预留容量的组合
+          score: 35
+        - point: 给出至少两项具体手段（无状态化、读写分离、CDN、队列削峰、按量扩容）
+          score: 35
+        - point: 说明成本取舍：常态低配 + 考试日扩容，或用云资源按量计费
+          score: 30
+        reference: 应用层无状态化以便水平扩容；数据库读写分离，考试期间读多写少可加缓存；提交答案走消息队列削峰；静态资源上 CDN。成本上采用常态小规格 + 考试日定时扩容（或云上按量），避免为峰值常年付费。
+      tags: []
+      draft: false
+      deleted: false
+  '4.2':
+  - stage: 0
+    title: 基础
+    description: ''
+    items:
+    - id: 4.2-0-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 下列哪种改动最可能说明模块耦合过高？
+        options:
+        - 修改一个类的私有方法
+        - 改一个字段名导致三个模块同时要改
+        - 新增一个测试用例
+        - 给模块补充注释
+        answer: 1
+        explain: 一处改动波及多个模块，是耦合过高的典型信号；好的边界应把变化限制在模块内部。
+      tags: []
+      draft: false
+      deleted: false
+    - id: 4.2-0-2
+      type: multi_choice
+      title: 多选题
+      points: 100
+      payload:
+        stem: 下列哪些属于 SOLID 原则？
+        options:
+        - 单一职责原则
+        - 开闭原则
+        - 依赖倒置原则
+        - 最少知识原则
+        - 接口隔离原则
+        answers:
+        - 0
+        - 1
+        - 2
+        - 4
+        explain: SOLID = 单一职责、开闭、里氏替换、接口隔离、依赖倒置。最少知识原则（迪米特法则）不属于 SOLID。
+      tags: []
+      draft: false
+      deleted: false
+    - id: 4.2-0-3
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 为了复用，应当尽量让子类继承父类的实现细节。
+        answer: false
+        explain: 继承实现细节会造成强耦合，破坏封装。优先组合；继承应表达「is-a」并可安全替换（里氏替换）。
+      tags: []
+      draft: false
+      deleted: false
+  - stage: 1
+    title: 应用
+    description: ''
+    items:
+    - id: 4.2-1-1
+      type: short_answer
+      title: 简答题
+      points: 100
+      payload:
+        stem: 一个 OrderService 里同时做了：参数校验、库存扣减、生成订单、发短信、写日志。请指出违反了哪条原则，并给出拆分方案。
+        rubric:
+        - point: 指出违反单一职责（一个类承担了多个变化原因）
+          score: 35
+        - point: 给出拆分后的职责归属（校验、库存、订单、通知、日志）
+          score: 40
+        - point: 说明拆分收益（可测试性、变更隔离）
+          score: 25
+        reference: 违反单一职责：参数校验、库存、订单、通知、日志是五类不同的变化原因。可拆为 OrderValidator、InventoryService、OrderRepository/OrderService、NotificationService，日志用切面或装饰器统一处理。收益是每类改动只影响一个模块，也便于单测打桩。
+      tags: []
+      draft: false
+      deleted: false
+  '4.3':
+  - stage: 0
+    title: 基础
+    description: ''
+    items:
+    - id: 4.3-0-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 一个「学生—课程」多对多关系，在关系数据库中通常实现为：
+        options:
+        - 在学生表加课程字段
+        - 在课程表加学生字段
+        - 新增一张选课关联表
+        - 把两表合并
+        answer: 2
+        explain: 多对多必须拆成关联表（如 enrollment(student_id, course_id)），否则会出现重复组，违反 1NF。
+      tags: []
+      draft: false
+      deleted: false
+    - id: 4.3-0-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 满足第三范式一定比反范式设计更好。
+        answer: false
+        explain: 范式减少冗余与更新异常，但会增加连接开销。报表、缓存类场景常有意反范式换取读性能。
+      tags: []
+      draft: false
+      deleted: false
+    - id: 4.3-0-3
+      type: line_match
+      title: 连线题
+      points: 100
+      payload:
+        stem: 把范式与要消除的问题连线：
+        pairs:
+        - left: 1NF
+          right: 字段中存放重复组或多值
+        - left: 2NF
+          right: 非主属性部分依赖复合主键
+        - left: 3NF
+          right: 非主属性传递依赖于主键
+        - left: 反范式
+          right: 为读性能有意保留冗余字段
+      tags: []
+      draft: false
+      deleted: false
+  - stage: 1
+    title: 应用
+    description: ''
+    items:
+    - id: 4.3-1-1
+      type: table_design
+      title: 表结构设计
+      points: 100
+      payload:
+        stem: 为「课程评价」设计一张表：学生可对已选课程提交一次评价，包含评分（1-5）与文字评论，且同一学生对同一课程只能评价一次。
+        background: 现有 students(id) 与 courses(id) 两张表；评价需支持按课程统计平均分，并保留提交时间。
+        table_name: course_review
+        expected_columns:
+        - name: id
+          type: bigint
+          pk: true
+          nullable: false
+        - name: student_id
+          type: bigint
+          nullable: false
+        - name: course_id
+          type: bigint
+          nullable: false
+        - name: rating
+          type: smallint
+          nullable: false
+          check: rating between 1 and 5
+        - name: comment
+          type: text
+          nullable: true
+        - name: created_at
+          type: timestamptz
+          nullable: false
+          default: now()
+      tags: []
+      draft: false
+      deleted: false
+  '5.1':
+  - stage: 0
+    title: 基础
+    description: ''
+    items:
+    - id: 5.1-0-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 「验证各模块组装后接口能否正确协作」属于哪类测试？
+        options:
+        - 单元测试
+        - 集成测试
+        - 系统测试
+        - 验收测试
+        answer: 1
+        explain: 集成测试关注模块间接口与协作；单元测试关注单个函数，系统测试关注整体需求，验收测试由用户确认。
+      tags: []
+      draft: false
+      deleted: false
+    - id: 5.1-0-2
+      type: multi_choice
+      title: 多选题
+      points: 100
+      payload:
+        stem: 下列哪些属于黑盒测试方法？
+        options:
+        - 等价类划分
+        - 边界值分析
+        - 语句覆盖
+        - 判定表
+        - 分支覆盖
+        answers:
+        - 0
+        - 1
+        - 3
+        explain: 等价类、边界值、判定表只看输入输出，属黑盒；语句覆盖与分支覆盖需要看代码结构，属白盒。
+      tags: []
+      draft: false
+      deleted: false
+    - id: 5.1-0-3
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 在 V 模型中，验收测试的用例应当在需求分析阶段就开始设计。
+        answer: true
+        explain: V 模型强调测试与开发阶段的对应：需求对应验收测试，概要设计对应系统测试，详细设计对应集成测试，编码对应单元测试。
+      tags: []
+      draft: false
+      deleted: false
+  - stage: 1
+    title: 应用
+    description: ''
+    items:
+    - id: 5.1-1-1
+      type: line_match
+      title: 连线题
+      points: 100
+      payload:
+        stem: 把 V 模型左侧阶段与右侧对应测试连线：
+        pairs:
+        - left: 需求分析
+          right: 验收测试
+        - left: 概要设计
+          right: 系统测试
+        - left: 详细设计
+          right: 集成测试
+        - left: 编码
+          right: 单元测试
+      tags: []
+      draft: false
+      deleted: false
+  '5.2':
+  - stage: 0
+    title: 基础
+    description: ''
+    items:
+    - id: 5.2-0-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 「系统在单节点故障时仍能提供服务」属于哪项质量属性？
+        options:
+        - 性能
+        - 可用性
+        - 可维护性
+        - 易用性
+        answer: 1
+        explain: 这是可用性（availability）的典型表述，常用冗余、故障转移、健康检查等手段实现。
+      tags: []
+      draft: false
+      deleted: false
+    - id: 5.2-0-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 质量属性之间往往互相制约，例如提高安全性可能降低易用性。
+        answer: true
+        explain: 这正是架构权衡的本质：加验证码提升安全但增加操作成本，需要按场景定优先级。
+      tags: []
+      draft: false
+      deleted: false
+    - id: 5.2-0-3
+      type: multi_choice
+      title: 多选题
+      points: 100
+      payload:
+        stem: 提升系统可维护性的常见手段包括：
+        options:
+        - 统一日志与链路追踪
+        - 把配置硬编码进代码
+        - 保持模块边界清晰
+        - 建立自动化回归测试
+        - 所有逻辑集中在一个大类中
+        answers:
+        - 0
+        - 2
+        - 3
+        explain: 可维护性来自可观测、可隔离、可回归；硬编码与上帝类会显著降低可维护性。
+      tags: []
+      draft: false
+      deleted: false
+  - stage: 1
+    title: 应用
+    description: ''
+    items:
+    - id: 5.2-1-1
+      type: short_answer
+      title: 简答题
+      points: 100
+      payload:
+        stem: 产品要求「系统必须稳定」。请把它转写为 2 条可度量的质量属性场景（含刺激、响应、度量），并各给一个设计手段。
+        rubric:
+        - point: 写出可用性场景，含故障刺激、响应行为与量化指标
+          score: 40
+        - point: 写出性能/可靠性场景，含负载条件与响应时间或错误率指标
+          score: 35
+        - point: 每条场景配一个具体设计手段（冗余、限流、降级、超时重试等）
+          score: 25
+        reference: ① 可用性：单台应用节点宕机时，负载均衡在 30 秒内摘除故障节点，服务成功率不低于 99.9%——手段：多副本 + 健康检查。② 性能：峰值 5000 并发下，核心查询接口 P95 响应时间不超过 500ms——手段：缓存热点数据
+          + 读写分离 + 限流保护。
+      tags: []
+      draft: false
+      deleted: false
+  '5.3':
+  - stage: 0
+    title: 基础
+    description: ''
+    items:
+    - id: 5.3-0-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 三点估算中，若乐观 4 天、最可能 6 天、悲观 14 天，按 (O+4M+P)/6 计算的期望工期是：
+        options:
+        - 6 天
+        - 7 天
+        - 8 天
+        - 9 天
+        answer: 1
+        explain: (4 + 4×6 + 14) / 6 = 42 / 6 = 7 天。三点估算用加权平均降低单点估计的偏差。
+      tags: []
+      draft: false
+      deleted: false
+    - id: 5.3-0-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 风险应对计划应当在风险真正发生后才制定。
+        answer: false
+        explain: 风险管理要求提前识别、评估概率与影响，并预设规避/转移/减轻/接受策略，否则就变成救火。
+      tags: []
+      draft: false
+      deleted: false
+    - id: 5.3-0-3
+      type: multi_choice
+      title: 多选题
+      points: 100
+      payload:
+        stem: 下列哪些是常见的项目风险来源？
+        options:
+        - 关键技术人员流失
+        - 第三方接口不稳定
+        - 需求频繁变更
+        - 代码注释不够多
+        - 对新技术的学习曲线估计不足
+        answers:
+        - 0
+        - 1
+        - 2
+        - 4
+        explain: 人员、外部依赖、需求、技术不确定性是典型风险源；注释多少属于代码规范，不构成项目级风险。
+      tags: []
+      draft: false
+      deleted: false
+  - stage: 1
+    title: 应用
+    description: ''
+    items:
+    - id: 5.3-1-1
+      type: short_answer
+      title: 简答题
+      points: 100
+      payload:
+        stem: 项目进行到一半，客户要求提前一个月上线，但不减范围。请给出你的应对方案（至少三条），并说明每条对应的取舍。
+        rubric:
+        - point: 范围维度：按价值排序，砍掉低优先级功能或分期上线
+          score: 30
+        - point: 资源维度：加人/外包的代价（沟通成本、布鲁克斯法则）
+          score: 25
+        - point: 质量维度：明确不可压缩的测试与验收底线
+          score: 25
+        - point: 沟通维度：把取舍显式告知客户并留书面确认
+          score: 20
+        reference: ① 范围：用 MoSCoW 重排，把次要功能放到二期，先上线核心闭环——代价是功能不完整。② 资源：增加人力或外包非核心模块——代价是沟通与集成成本上升，新人短期反而拖慢进度。③ 质量：测试与验收底线不压缩，改为自动化回归
+          + 灰度发布降低风险——代价是前期投入增加。④ 沟通：把三条取舍写成书面方案让客户确认，避免后续扯皮。
+      tags: []
+      draft: false
+      deleted: false
+env_templates: []
+agents:
+  search_providers:
+  - tavily
+  - serper
+  - offline
+  outcome_cache_days: 30
+  min_outcomes_per_category: 1
+  require_review: true
+  audience: 本科生
+  research_hints: []

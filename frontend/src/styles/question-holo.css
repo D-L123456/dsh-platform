@@ -1,0 +1,316 @@
+/* ==========================================================================
+   题目渲染层 · 深色代码板共用样式源
+   --------------------------------------------------------------------------
+   问题：学生端闯关页（PackPlayView 的 .holo-arena）和教师端编辑页
+   （LevelStudio 的 .lv-q-view）都用 question-types/getRenderer() 渲染同一道题，
+   但深色题板规则原先只写在 PackPlayView 的 scoped 样式里，前缀是
+   body[data-theme='sx'] .pack-play ... —— 教师端一条都匹配不上，
+   于是老师预览看到的是白底白框，学生看到的却是深色代码板。
+
+   办法：两端容器都挂 .q-holo，题目渲染层的规则统一放这里（全局、无 scoped）。
+   2026-11-10 全站收敛为「青阅」单一主题后，前缀从 cosmos 改为 sx：
+   深色只出现在代码板（项目既定约定），纸白界面上它是唯一的深色面板。
+   选择器用 .q-holo.q-holo.q-holo 提权，压过 theme-modern.css / theme-book.css
+   里那些带 !important 的 .qt / .qt-option 白底覆写。本文件在 main.ts 最后导入。
+   ========================================================================== */
+
+/* ---------- 容器：深色代码板本体 ---------- */
+body[data-theme='sx'] .q-holo.q-holo.q-holo {
+  padding: 10px 14px 14px !important;
+  color: #dbeafe !important;
+  /* 深色板里题型组件的 meta 变量统一翻成浅色值：
+     否则 .qt-lm-col-title / .qt-sa-foot 这类用 var(--meta-cyan, #111827)
+     的元素会拿到近黑色，压在 #1e293b 上等于不可见。 */
+  --meta-text: #e2f0f6;
+  --meta-text-dim: #94a3b8;
+  --meta-cyan: #67e8f9;
+  --meta-cyan-soft: rgba(8, 145, 178, 0.18);
+  --meta-cyan-rgb: 103, 232, 249;
+  --meta-border: rgba(148, 163, 184, 0.32);
+  --meta-gold: #d8b07a;
+  --meta-panel: rgba(255, 255, 255, 0.06);
+  --meta-bg: rgba(255, 255, 255, 0.04);
+  background:
+    repeating-linear-gradient(180deg, rgba(125, 211, 252, 0.025) 0 1px, transparent 1px 28px),
+    #1e293b !important;
+  border: 1px solid rgba(125, 211, 252, 0.18) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 0 40px rgba(8, 145, 178, 0.05) !important;
+}
+
+/* ---------- 题目根 / StageRunner：撤掉渲染器自带的白卡 ---------- */
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt,
+body[data-theme='sx'] .q-holo.q-holo.q-holo .stage-runner {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  color: #dbeafe !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-head,
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-title,
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-hint,
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-explain,
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-missing {
+  color: #94a3b8 !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-stem {
+  color: #dbeafe !important;
+  font-family: Consolas, 'Courier New', monospace !important;
+  font-size: 13px !important;
+  line-height: 1.9 !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-title {
+  color: #67e8f9 !important;
+  font-size: 13px !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-points,
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-badge {
+  color: #7dd3fc !important;
+  background: rgba(8, 145, 178, 0.16) !important;
+  border: 1px solid rgba(125, 211, 252, 0.28) !important;
+  border-radius: 5px !important;
+}
+
+/* ---------- 填空题：深色虚线空位（老师预览是 disabled，也要看得清） ---------- */
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-input.blank,
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-input.blank:disabled {
+  min-width: 92px;
+  text-align: center;
+  opacity: 1 !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: #e0f2fe !important;
+  border: 1px dashed rgba(125, 211, 252, 0.55) !important;
+  border-radius: 6px !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-input,
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-select,
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-editor {
+  opacity: 1 !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #e0f2fe !important;
+  border-color: rgba(125, 211, 252, 0.28) !important;
+}
+
+/* ---------- 选择题：白条 → 深玻璃 ---------- */
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-options { gap: 7px !important; }
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-option {
+  opacity: 1 !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+  border: 1px solid rgba(125, 211, 252, 0.17) !important;
+  border-radius: 8px !important;
+  padding: 7px 12px !important;
+  margin-bottom: 0 !important;
+  color: #dbeafe !important;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-option:hover:not(:disabled) {
+  background: rgba(8, 145, 178, 0.18) !important;
+  border-color: rgba(34, 211, 238, 0.5) !important;
+  transform: none !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-option.selected {
+  background: rgba(8, 145, 178, 0.3) !important;
+  border-color: #22d3ee !important;
+  color: #fff !important;
+  box-shadow: inset 3px 0 0 #22d3ee !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-option.ok {
+  background: rgba(16, 185, 129, 0.18) !important;
+  border-color: rgba(52, 211, 153, 0.6) !important;
+  color: #a7f3d0 !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-option.bad {
+  background: rgba(239, 68, 68, 0.16) !important;
+  border-color: rgba(248, 113, 113, 0.6) !important;
+  color: #fecaca !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-option > span:first-child,
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-option::before,
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-option .qt-tag {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(125, 211, 252, 0.25) !important;
+  border-radius: 5px !important;
+  color: #7dd3fc !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-option.selected > span:first-child,
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-option.selected::before,
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-option.selected .qt-tag {
+  background: #0891b2 !important;
+  border-color: #22d3ee !important;
+  color: #fff !important;
+}
+
+/* ---------- 代码 / 表格 / 标签 / 按钮 / 判题结果 ---------- */
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-code,
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-verdict {
+  background: rgba(8, 145, 178, 0.12) !important;
+  color: #dbeafe !important;
+  border-color: rgba(125, 211, 252, 0.2) !important;
+  border-radius: 6px !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-code-line,
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-code-text,
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-table,
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-table th,
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-table td {
+  color: #dbeafe !important;
+  border-color: rgba(125, 211, 252, 0.16) !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-chip {
+  background: rgba(8, 145, 178, 0.18) !important;
+  border-color: rgba(125, 211, 252, 0.28) !important;
+  color: #7dd3fc !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-btn,
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-btn-ghost,
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-btn-icon {
+  opacity: 1 !important;
+  background: rgba(8, 145, 178, 0.24) !important;
+  border: 1px solid rgba(125, 211, 252, 0.35) !important;
+  color: #e0f2fe !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .sr-score {
+  color: #7dd3fc !important;
+}
+
+/* ---------- 连线题：深色板适配 ----------
+   题型组件里的 .qt-lm-* 只按浅色纸底写过（边框 22% 绿、文字 #111827），
+   放到 #1e293b 上边框几乎消失、标题直接不可见。这里统一翻成深色板配色，
+   并把 linked / pending / ok / bad / missed 五个状态做成可辨的颜色。 */
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-lm-col-title {
+  color: #67e8f9 !important;
+  letter-spacing: 0.5px;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-lm-item {
+  background: rgba(255, 255, 255, 0.045) !important;
+  border: 1px solid rgba(148, 163, 184, 0.3) !important;
+  color: #dbeafe !important;
+  box-shadow: none !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-lm-item:hover:not(:disabled) {
+  border-color: rgba(34, 211, 238, 0.6) !important;
+  background: rgba(8, 145, 178, 0.14) !important;
+  box-shadow: none !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-lm-item.linked {
+  border-color: rgba(34, 211, 238, 0.55) !important;
+  background: rgba(8, 145, 178, 0.16) !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-lm-item.pending {
+  border-color: #22d3ee !important;
+  box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.2) !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-lm-item.ok {
+  border-color: rgba(52, 211, 153, 0.72) !important;
+  background: rgba(16, 185, 129, 0.18) !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-lm-item.bad {
+  border-color: #f87171 !important;
+  background: rgba(239, 68, 68, 0.16) !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-lm-item.missed {
+  border-style: dashed !important;
+  border-color: rgba(251, 191, 36, 0.62) !important;
+}
+
+/* ---------- 简答/论述题：输入区边界 ---------- */
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-editor,
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-sa-input {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(148, 163, 184, 0.32) !important;
+  color: #e2f0f6 !important;
+  border-radius: var(--r-sm, 6px) !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-editor:focus,
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-sa-input:focus {
+  border-color: #22d3ee !important;
+  box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.18) !important;
+  outline: none !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-bg {
+  color: #94a3b8 !important;
+}
+
+/* ---------- 连线题：深色板适配 ----------
+   题型组件里的 .qt-lm-* 只按浅色纸底写过（边框 22% 绿、文字 #111827），
+   放到 #1e293b 上边框几乎消失、标题直接不可见。这里统一翻成深色板配色，
+   并把 linked / pending / ok / bad / missed 五个状态做成可辨的颜色。 */
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-lm-col-title {
+  color: #67e8f9 !important;
+  letter-spacing: 0.5px;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-lm-item {
+  background: rgba(255, 255, 255, 0.045) !important;
+  border: 1px solid rgba(148, 163, 184, 0.3) !important;
+  color: #dbeafe !important;
+  box-shadow: none !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-lm-item:hover:not(:disabled) {
+  border-color: rgba(34, 211, 238, 0.6) !important;
+  background: rgba(8, 145, 178, 0.14) !important;
+  box-shadow: none !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-lm-item.linked {
+  border-color: rgba(34, 211, 238, 0.55) !important;
+  background: rgba(8, 145, 178, 0.16) !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-lm-item.pending {
+  border-color: #22d3ee !important;
+  box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.2) !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-lm-item.ok {
+  border-color: rgba(52, 211, 153, 0.72) !important;
+  background: rgba(16, 185, 129, 0.18) !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-lm-item.bad {
+  border-color: #f87171 !important;
+  background: rgba(239, 68, 68, 0.16) !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-lm-item.missed {
+  border-style: dashed !important;
+  border-color: rgba(251, 191, 36, 0.62) !important;
+}
+
+/* ---------- 简答/论述题：输入区边界 ---------- */
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-editor,
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-sa-input {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(148, 163, 184, 0.32) !important;
+  color: #e2f0f6 !important;
+  border-radius: var(--r-sm, 6px) !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-editor:focus,
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-sa-input:focus {
+  border-color: #22d3ee !important;
+  box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.18) !important;
+  outline: none !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-bg {
+  color: #94a3b8 !important;
+}
+
+/* 简答题底部字数统计：右下角有常驻账号浮标（AccountDock），
+   不留白会被压住一半（"至少 30 字"曾经被盖掉）。 */
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-sa-foot {
+  padding-right: 58px;
+  color: #94a3b8 !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-sa-foot .warn {
+  color: #fbbf24 !important;
+}
+
+/* 简答题底部字数统计：右下角有常驻账号浮标（AccountDock），
+   不留白会被压住一半（"至少 30 字"曾经被盖掉）。 */
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-sa-foot {
+  padding-right: 58px;
+  color: #94a3b8 !important;
+}
+body[data-theme='sx'] .q-holo.q-holo.q-holo .qt-sa-foot .warn {
+  color: #fbbf24 !important;
+}

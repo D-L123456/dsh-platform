@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>图3 · 能力评估引擎 BKT-lite 数据流</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:"Microsoft YaHei","PingFang SC",sans-serif; }
+  body { background:#e8eef7; padding:28px 0; }
+  .board { width:1600px; margin:0 auto; background:linear-gradient(180deg,#ffffff 0%,#f3f8ff 100%); border:1px solid #cfdef3; border-radius:14px; padding:30px 36px 26px; }
+  .title { text-align:center; font-size:34px; font-weight:800; color:#16325c; letter-spacing:2px; }
+  .subtitle { text-align:center; font-size:16px; color:#5b76a0; margin-top:8px; letter-spacing:1px; }
+  .pipe { display:grid; grid-template-columns:1fr 34px 1fr 34px 1fr 34px 1fr 34px 1fr; gap:0; margin-top:26px; align-items:stretch; }
+  .stage { border:1.8px solid #1e50a2; border-radius:12px; background:#ffffff; padding:12px; display:flex; flex-direction:column; }
+  .stage-tag { text-align:center; font-size:17px; font-weight:800; color:#ffffff; background:#1e50a2; border-radius:8px; padding:8px 4px; line-height:1.4; }
+  .stage-note { text-align:center; font-size:12px; color:#6b83a8; margin-top:6px; }
+  .mod-body { margin-top:10px; border:1.4px solid #b9cdee; border-radius:7px; background:#eef4fd; padding:8px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .sub { background:#ffffff; border:1px solid #cfdef3; border-radius:5px; text-align:center; font-size:13px; color:#28486f; padding:5px 5px; line-height:1.5; }
+  .sub b { color:#16325c; }
+  .rarr { display:flex; align-items:center; justify-content:center; }
+  .rarr i { display:block; width:22px; height:2.5px; background:#2b63b8; position:relative; }
+  .rarr i::after { content:""; position:absolute; right:-7px; top:-5px; border:6px solid transparent; border-left:9px solid #2b63b8; border-right:none; }
+  .section-tag { margin-top:24px; font-size:16px; font-weight:800; color:#16325c; letter-spacing:2px; border-left:6px solid #1e50a2; padding-left:12px; }
+  .apps { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-top:14px; }
+  .app { border:1.5px solid #b9cdee; background:#eef4fd; border-radius:9px; padding:10px 8px; text-align:center; font-size:15px; font-weight:700; color:#1e50a2; line-height:1.5; }
+  .app small { display:block; font-weight:400; font-size:12.5px; color:#5b76a0; margin-top:4px; line-height:1.45; }
+  .base { margin-top:22px; border:1.8px solid #1e50a2; border-radius:12px; background:#ffffff; padding:14px 18px; }
+  .brow { display:grid; grid-template-columns:96px 1fr; gap:14px; align-items:stretch; margin-top:12px; }
+  .brow:first-child { margin-top:0; }
+  .side { background:#1e50a2; color:#ffffff; border-radius:8px; display:flex; align-items:center; justify-content:center; text-align:center; font-size:16px; font-weight:800; letter-spacing:2px; padding:8px 6px; line-height:1.6; }
+  .cells { display:grid; gap:10px; }
+  .cell { background:#2b63b8; color:#ffffff; border-radius:7px; text-align:center; padding:9px 8px; font-size:14.5px; font-weight:700; line-height:1.5; }
+  .cell small { display:block; font-weight:400; font-size:12px; color:#d8e6fb; margin-top:3px; line-height:1.45; }
+  .cell.light { background:#eef4fd; color:#28486f; border:1.3px solid #b9cdee; font-weight:600; }
+  .cell.light small { color:#6b83a8; }
+  .cell.redtag { background:#d2362c; color:#ffffff; border:none; }
+  .cell.redtag small { color:#ffe0dc; }
+  .formula { margin-top:16px; background:#16325c; color:#eaf2ff; border-radius:10px; padding:14px 20px; text-align:center; font-size:17px; line-height:1.8; letter-spacing:.5px; }
+  .formula b { color:#ffd9a8; }
+  .footer { margin-top:20px; text-align:center; font-size:23px; font-weight:800; color:#16325c; letter-spacing:2px; }
+</style>
+</head>
+<body>
+<div class="board">
+  <div class="title">能力评估引擎 BKT-lite：从逐题证据到三态能力分</div>
+  <div class="subtitle">贝叶斯知识追踪的教育落地 ｜ 猜测校正 → 衰减加权 → Beta 后验 → 图谱聚合 → 三态输出，全程可追溯</div>
+
+  <div class="pipe">
+    <div class="stage">
+      <div class="stage-tag">① 证据采集</div>
+      <div class="stage-note">闯关作答全量留痕</div>
+      <div class="mod-body">
+        <div class="sub">逐题作答记录<br><b>对错 · 得分 · 尝试次数</b></div>
+        <div class="sub">题目元数据<br>题型 · 难度 · 所属知识点</div>
+        <div class="sub">作答时间戳<br>供遗忘衰减计算</div>
+        <div class="sub">变式题同源标记<br>同考点轮换防穷举</div>
+      </div>
+    </div>
+    <div class="rarr"><i></i></div>
+    <div class="stage">
+      <div class="stage-tag">② 证据校正</div>
+      <div class="stage-note">剥掉「蒙对」与「刷题」水分</div>
+      <div class="mod-body">
+        <div class="sub"><b>蒙对率校正</b><br>corrected = (correct − guess) / (1 − guess)</div>
+        <div class="sub">判断 0.50 · 单选 0.25 · 多选 0.10<br>连线 0.10 · 填空 0.05 · 简答 0.02 · 代码 0</div>
+        <div class="sub"><b>重做衰减</b><br>w = 1 / (1 + 0.5 × (尝试次数 − 1))</div>
+        <div class="sub"><b>遗忘系数</b><br>≤7 天 1.0 ｜ ≤14 天 0.85<br>≤30 天 0.6 ｜ &gt;30 天 0.4</div>
+      </div>
+    </div>
+    <div class="rarr"><i></i></div>
+    <div class="stage">
+      <div class="stage-tag">③ Beta 后验更新</div>
+      <div class="stage-note">知识点掌握度概率化</div>
+      <div class="mod-body">
+        <div class="sub"><b>先验</b> a₀ = 0.10 × 2<br>b₀ = (1 − 0.10) × 2</div>
+        <div class="sub">冷启动即可用<br>无证据时保持低置信</div>
+        <div class="sub">逐条证据加权累积<br>Σ wᵢ · correctedᵢ</div>
+        <div class="sub">输出知识点后验<br>0~1 掌握度估计</div>
+      </div>
+    </div>
+    <div class="rarr"><i></i></div>
+    <div class="stage">
+      <div class="stage-tag">④ 图谱树聚合</div>
+      <div class="stage-note">知识点 → 能力维度</div>
+      <div class="mod-body">
+        <div class="sub">沿 knowledge.parent 链<br><b>上溯至能力根节点</b></div>
+        <div class="sub">挂接权重逐级相乘<br>确定每节点贡献度</div>
+        <div class="sub">任务—能力权重矩阵<br>推导优先 · 存量回退</div>
+        <div class="sub">输出 N 维能力向量<br>如数据库课 8 维</div>
+      </div>
+    </div>
+    <div class="rarr"><i></i></div>
+    <div class="stage">
+      <div class="stage-tag">⑤ 三态输出</div>
+      <div class="stage-note">未测评 ≠ 0 分</div>
+      <div class="mod-body">
+        <div class="sub"><b>达标</b><br>证据充分且后验达标</div>
+        <div class="sub"><b>未达标</b><br>有证据但后验不足</div>
+        <div class="sub"><b>未测评</b><br>无证据 → value = None<br>assessed = False</div>
+        <div class="sub">携带 evidence_nodes<br>每分可拆回题目证据</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="formula">
+    后验更新：<b>post[node] = (a₀ + Σ wᵢ·correctedᵢ) / (a₀ + b₀ + Σ wᵢ)</b>　｜　证据越充分、越近期、越少重做，权重越高
+  </div>
+
+  <div class="section-tag">五 类 应 用 输 出（同一引擎 · 同一口径）</div>
+  <div class="apps">
+    <div class="app">学生能力雷达<small>N 轴雷达 · 未测评轴虚线呈现</small></div>
+    <div class="app">知识图谱三态着色<small>已掌握 / 学习中 / 未开始 · 前置未掌握金色提示</small></div>
+    <div class="app">5C 匹配与补齐清单<small>对照外部目标门槛 · 自动生成差距与路径</small></div>
+    <div class="app">班级学情看板<small>逐学生计算后取均值 · 能力均值雷达 · 难点榜</small></div>
+    <div class="app">成长序列回放<small>同源数据回放能力变化全过程</small></div>
+  </div>
+
+  <div class="base">
+    <div class="brow">
+      <div class="side">设计<br>原则</div>
+      <div class="cells" style="grid-template-columns:repeat(3,1fr);">
+        <div class="cell redtag">不给无法追溯的分数<small>任何能力分均可当场拆解：哪道题 · 哪个知识点 · 是否变式 · 证据权重</small></div>
+        <div class="cell light">蒙对不等于会<small>按题型固定蒙对率剥离猜测收益，代码题蒙对率为 0</small></div>
+        <div class="cell light">没测不等于差<small>无证据维度独立「未测评」态，不拉低均分、不误导教学</small></div>
+      </div>
+    </div>
+    <div class="brow">
+      <div class="side">工程<br>特性</div>
+      <div class="cells" style="grid-template-columns:repeat(4,1fr);">
+        <div class="cell light">冷启动可用<small>Beta 先验 + 逐题累积，新生第一天即有画像</small></div>
+        <div class="cell light">学科无关<small>数据库 / 数据结构 / 算法 / 寄生虫学共用同一引擎</small></div>
+        <div class="cell light">实时计算<small>提交即更新，无需离线批处理</small></div>
+        <div class="cell light">口径隔离<small>能力分与专家团评审分、游戏成绩互不影响</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">我们不给学生一个无法追溯的分数</div>
+</div>
+</body>
+</html>

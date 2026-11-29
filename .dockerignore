@@ -1,0 +1,47 @@
+# ---- 构建上下文瘦身：把 5.6GB 砍到 ~60MB ----
+# 镜像里只放代码；教材数据 / 课程包 / 静态资源全部走 volume 挂载。
+
+# 依赖与产物
+**/node_modules
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.vite
+
+# 前端历史构建垃圾（40+ 个临时目录）
+frontend/.tmp*
+frontend/.bcheck*
+frontend/.build-check*
+frontend/.tmptheme*
+frontend/dist
+frontend/dist-*
+frontend/tests
+
+# 已废弃的 3D 资源（Vue 端 3D 页面已进 _deprecated，仅 public/gx/*.html 旧页引用）
+frontend/public/gx
+frontend/public/textures
+
+# 运行时数据 → 由 docker-compose volume 提供
+backend/data
+backend/static
+backend/uploads
+backend/tests
+backend/.env
+
+# 课程包 → volume 提供
+packs
+
+# 仓库/文档/备份，一律不进镜像
+.git
+.shots
+_backup
+logs
+docs
+competition
+textbooks
+tools
+database
+*.md
+*.xlsx
+*.bat
+--sel

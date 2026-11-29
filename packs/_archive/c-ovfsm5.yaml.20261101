@@ -1,0 +1,183 @@
+# 学科包：高等数学（c-ovfsm5）
+# 由 DSH 学科通用平台管理；可视化编辑请使用老师后台，勿手工破坏结构。
+
+pack_version: 1
+course:
+  id: c-ovfsm5
+  name: 高等数学
+  direction: ''
+  description: ''
+  institution: ''
+  term: ''
+  theme:
+    primary: '#3d2f22'
+    secondary: '#8b5e34'
+    accent: '#a8896a'
+    background: '#f7f2e8'
+  tags: []
+levels:
+- lv: 1
+  title: 第一关
+  stars: 1
+  bg: ''
+  goal: ''
+  badge: ''
+  tasks:
+  - id: '1.1'
+    name: 导数
+    description: ''
+    reward:
+      base: 100
+      bonus: 0
+    estimate_minutes: 15
+    knowledge_nodes: []
+  - id: '1.2'
+    name: 新任务
+    description: ''
+    reward:
+      base: 100
+      bonus: 0
+    estimate_minutes: 15
+    knowledge_nodes: []
+  - id: '1.3'
+    name: 新任务
+    description: ''
+    reward:
+      base: 100
+      bonus: 0
+    estimate_minutes: 15
+    knowledge_nodes: []
+ability_dims:
+- id: dim-1
+  name: 基础概念
+  desc: ''
+  color: ''
+- id: dim-2
+  name: 分析建模
+  desc: ''
+  color: ''
+- id: dim-3
+  name: 实践应用
+  desc: ''
+  color: ''
+task_ability: {}
+outcomes: []
+categories:
+  competition:
+    label: 竞赛
+    icon: 🏆
+    color: ''
+    desc: ''
+    researchable: true
+  certificate:
+    label: 证书
+    icon: 🎖️
+    color: ''
+    desc: ''
+    researchable: true
+  research:
+    label: 科研
+    icon: 🔬
+    color: ''
+    desc: ''
+    researchable: true
+  position:
+    label: 岗位
+    icon: 💼
+    color: ''
+    desc: ''
+    researchable: true
+knowledge:
+  nodes:
+  - id: '1.1'
+    name: 新能力 / 章节
+    description: ''
+    goal: ''
+    resources: []
+  - id: '2.1'
+    name: 新能力 / 章节
+    description: ''
+    goal: ''
+    resources: []
+  - id: '3.1'
+    name: 新能力 / 章节
+    description: ''
+    goal: ''
+    resources: []
+  - id: '4.1'
+    name: 新能力 / 章节
+    description: ''
+    goal: ''
+    resources: []
+  - id: '5.1'
+    name: 新能力 / 章节
+    description: ''
+    goal: ''
+    resources: []
+  - id: '6.1'
+    name: 新能力 / 章节
+    description: ''
+    goal: ''
+    resources: []
+  - id: 5.1.1
+    name: 新知识点
+    parent: '5.1'
+    description: ''
+    goal: ''
+    resources: []
+  edges: []
+  task_node_map: {}
+stages:
+  '1.1':
+  - stage: 0
+    title: 新任务 练习
+    description: ''
+    items:
+    - id: 1.1-0-1
+      type: choice
+      title: 极限计算与函数连续性
+      points: 100
+      payload:
+        stem: 设函数 f(x) = (x^2 - 4)/(x - 2)。当 x 趋近于 2 时，f(x) 的极限是否存在？如果存在，其值为多少？
+        options:
+        - 极限不存在
+        - 极限存在且值为 0
+        - 极限存在且值为 4
+        - 极限存在且值为 2
+        answer: 2
+        explain: 函数 f(x) = (x^2 - 4)/(x - 2) 在 x = 2 处无定义，但由于分子可以因式分解为 (x - 2)(x + 2)，可以简化为 f(x) = x + 2（x ≠ 2）。因此，当 x 趋近于
+          2 时，极限值为 4。干扰项 0 和 2 是因未正确化简或计算错误而产生的常见误解。
+        difficulty: 3
+      tags: []
+      generated_by: item-agent
+      draft: false
+      deleted: false
+    - id: 1.1-0-2
+      type: choice
+      title: 导数的几何意义
+      points: 100
+      payload:
+        stem: 函数 f(x) = x^3 - 3x 在 x = 1 处的导数表示什么？
+        options:
+        - 函数在 x = 1 处的函数值
+        - 函数在 x = 1 处的斜率
+        - 函数在 x = 1 处的面积
+        - 函数在 x = 1 处的积分值
+        answer: 1
+        explain: 导数表示函数在某一点的瞬时变化率，几何上即为该点处切线的斜率。因此选项 1 正确。干扰项 0 和 2 是学生对导数概念的误解，将导数与函数值或面积等其他概念混淆。
+        difficulty: 3
+      tags: []
+      generated_by: item-agent
+      draft: false
+      deleted: false
+env_templates: []
+agents:
+  search_providers:
+  - tavily
+  - serper
+  - offline
+  outcome_cache_days: 30
+  min_outcomes_per_category: 4
+  require_review: true
+  audience: 本科生
+  research_hints: []

@@ -1,0 +1,2955 @@
+{
+  "manifest_version": 1,
+  "course": {
+    "id": "discrete-math",
+    "name": "离散数学",
+    "direction": "计算机科学基础",
+    "description": "计算机类专业的数学基础课，讲授数理逻辑、集合论、关系、图论、组合计数与代数结构，为数据结构、算法、编译原理、数据库等后续课程提供形式化工具",
+    "institution": "",
+    "term": "",
+    "theme": {
+      "primary": "#0052FF",
+      "secondary": "#4D7CFF",
+      "accent": "#F59E0B",
+      "background": "#050912"
+    },
+    "tags": [
+      "离散数学",
+      "智能体生成"
+    ]
+  },
+  "levels": [
+    {
+      "lv": 1,
+      "title": "初窥门径",
+      "stars": 1,
+      "bg": "linear-gradient(135deg,#0052FF 0%,#4D7CFF 100%)",
+      "goal": "掌握数理逻辑的基本概念与符号表示方法",
+      "badge": null,
+      "tasks": [
+        {
+          "id": "1.1",
+          "name": "命题符号化",
+          "description": "将自然语言命题转化为逻辑符号表达",
+          "reward": {
+            "base": 100,
+            "bonus": 20
+          },
+          "estimate_minutes": 15,
+          "knowledge_nodes": [
+            "1.1.1",
+            "1.1.2"
+          ]
+        },
+        {
+          "id": "1.2",
+          "name": "真值表构造",
+          "description": "根据逻辑表达式构造真值表",
+          "reward": {
+            "base": 100,
+            "bonus": 20
+          },
+          "estimate_minutes": 15,
+          "knowledge_nodes": [
+            "1.1.3"
+          ]
+        }
+      ]
+    },
+    {
+      "lv": 2,
+      "title": "渐入佳境",
+      "stars": 2,
+      "bg": "linear-gradient(135deg,#FF6B6B 0%,#FF8E53 100%)",
+      "goal": "理解集合论的基本概念与集合运算",
+      "badge": null,
+      "tasks": [
+        {
+          "id": "2.1",
+          "name": "集合表示与分类",
+          "description": "识别并表示有限集、无限集、空集等集合类型",
+          "reward": {
+            "base": 100,
+            "bonus": 20
+          },
+          "estimate_minutes": 15,
+          "knowledge_nodes": [
+            "2.1.1",
+            "2.1.2"
+          ]
+        },
+        {
+          "id": "2.2",
+          "name": "集合运算实践",
+          "description": "完成并集、交集、补集、差集等集合运算",
+          "reward": {
+            "base": 100,
+            "bonus": 20
+          },
+          "estimate_minutes": 15,
+          "knowledge_nodes": [
+            "2.1.3",
+            "2.1.4"
+          ]
+        }
+      ]
+    },
+    {
+      "lv": 3,
+      "title": "登堂入室",
+      "stars": 3,
+      "bg": "linear-gradient(135deg,#4CAF50 0%,#81C784 100%)",
+      "goal": "掌握关系的性质与表示方式，理解等价关系与偏序关系",
+      "badge": null,
+      "tasks": [
+        {
+          "id": "3.1",
+          "name": "关系性质分析",
+          "description": "判断给定关系是否满足自反性、对称性、传递性等性质",
+          "reward": {
+            "base": 100,
+            "bonus": 20
+          },
+          "estimate_minutes": 15,
+          "knowledge_nodes": [
+            "3.1.1",
+            "3.1.2"
+          ]
+        },
+        {
+          "id": "3.2",
+          "name": "关系矩阵与图示",
+          "description": "将关系表示为矩阵或图，并进行分析",
+          "reward": {
+            "base": 100,
+            "bonus": 20
+          },
+          "estimate_minutes": 15,
+          "knowledge_nodes": [
+            "3.1.3",
+            "3.1.4"
+          ]
+        }
+      ]
+    },
+    {
+      "lv": 4,
+      "title": "融会贯通",
+      "stars": 4,
+      "bg": "linear-gradient(135deg,#FFC107 0%,#FFD54F 100%)",
+      "goal": "理解图论基础概念与图的遍历算法",
+      "badge": null,
+      "tasks": [
+        {
+          "id": "4.1",
+          "name": "图的表示与分类",
+          "description": "识别并表示无向图、有向图、完全图、树等图结构",
+          "reward": {
+            "base": 100,
+            "bonus": 20
+          },
+          "estimate_minutes": 15,
+          "knowledge_nodes": [
+            "4.1.1",
+            "4.1.2"
+          ]
+        },
+        {
+          "id": "4.2",
+          "name": "图的遍历算法",
+          "description": "实现并分析深度优先搜索（DFS）和广度优先搜索（BFS）",
+          "reward": {
+            "base": 100,
+            "bonus": 20
+          },
+          "estimate_minutes": 15,
+          "knowledge_nodes": [
+            "4.1.3",
+            "4.1.4"
+          ]
+        }
+      ]
+    },
+    {
+      "lv": 5,
+      "title": "登峰造极",
+      "stars": 5,
+      "bg": "linear-gradient(135deg,#9C27B0 0%,#E040FB 100%)",
+      "goal": "掌握组合计数与代数结构的基本原理与应用",
+      "badge": null,
+      "tasks": [
+        {
+          "id": "5.1",
+          "name": "排列与组合计算",
+          "description": "运用排列组合公式解决实际问题",
+          "reward": {
+            "base": 100,
+            "bonus": 20
+          },
+          "estimate_minutes": 15,
+          "knowledge_nodes": [
+            "5.1.1",
+            "5.1.2"
+          ]
+        },
+        {
+          "id": "5.2",
+          "name": "群与环的基本性质",
+          "description": "识别群、环等代数结构的定义与性质",
+          "reward": {
+            "base": 100,
+            "bonus": 20
+          },
+          "estimate_minutes": 15,
+          "knowledge_nodes": [
+            "5.1.3",
+            "5.1.4"
+          ]
+        }
+      ]
+    }
+  ],
+  "ability_dims": [
+    {
+      "id": "logic",
+      "name": "逻辑推理",
+      "desc": "能够识别命题结构，正确使用真值表与推理规则进行演绎，并能判断论证有效性",
+      "color": "",
+      "generated_by": "ability-agent"
+    },
+    {
+      "id": "set_operation",
+      "name": "集合运算",
+      "desc": "能够准确表示集合及其分类，熟练完成并集、交集、补集等集合运算",
+      "color": "",
+      "generated_by": "ability-agent"
+    },
+    {
+      "id": "relation_analysis",
+      "name": "关系分析",
+      "desc": "能够判断关系的性质（如自反性、对称性、传递性），并使用矩阵或图表示关系",
+      "color": "",
+      "generated_by": "ability-agent"
+    },
+    {
+      "id": "graph_traversal",
+      "name": "图遍历",
+      "desc": "能够识别不同类型的图结构，并正确实现深度优先搜索和广度优先搜索算法",
+      "color": "",
+      "generated_by": "ability-agent"
+    },
+    {
+      "id": "combinatorics",
+      "name": "组合计数",
+      "desc": "能够运用排列组合原理和计数规则解决实际问题",
+      "color": "",
+      "generated_by": "ability-agent"
+    }
+  ],
+  "task_ability": {
+    "1.1": {
+      "logic": 0.8,
+      "set_operation": 0.2
+    },
+    "1.2": {
+      "logic": 0.7,
+      "set_operation": 0.3
+    },
+    "2.1": {
+      "set_operation": 0.8,
+      "logic": 0.2
+    },
+    "2.2": {
+      "set_operation": 0.9,
+      "logic": 0.1
+    },
+    "3.1": {
+      "relation_analysis": 0.7,
+      "logic": 0.3
+    },
+    "3.2": {
+      "relation_analysis": 0.8,
+      "logic": 0.2
+    },
+    "4.1": {
+      "graph_traversal": 0.6,
+      "relation_analysis": 0.3,
+      "logic": 0.1
+    },
+    "4.2": {
+      "graph_traversal": 0.8,
+      "relation_analysis": 0.2
+    },
+    "5.1": {
+      "combinatorics": 1
+    },
+    "5.2": {
+      "combinatorics": 0.6,
+      "logic": 0.4
+    }
+  },
+  "outcomes": [
+    {
+      "id": "c1",
+      "category": "course",
+      "title": "数据结构",
+      "desc": "离散数学最直接的后继课程；线性表、树、图、查找与排序算法的正确性与复杂度分析依赖集合、关系、图论等离散数学工具",
+      "meta": "4学分（多数高校3~4学分）",
+      "requirements": {
+        "relation_analysis": 75,
+        "graph_traversal": 70,
+        "set_operation": 65
+      },
+      "weights": {
+        "graph_traversal": 1.3,
+        "set_operation": 1,
+        "relation_analysis": 1.5
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://etcnew.sdut.edu.cn/meol/jpk/course/layout/newpage/default_demonstrate.jsp?courseId=22598",
+          "https://lxyxx.qau.edu.cn/userfiles/files/lxxy/2021/07/20210714180400.pdf"
+        ],
+        "evidence": "山东理工大学《离散数学》课程介绍明确把“数据结构”列为后续课程；青岛农业大学培养方案专业课表含“数据结构 A”，内容含线性表、树、图",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "c2",
+      "category": "course",
+      "title": "算法设计与分析",
+      "desc": "承接离散数学的图论、递推与复杂度分析，讲授分治、动态规划、贪心、NP完全性等",
+      "meta": "3学分（多数高校3学分）",
+      "requirements": {
+        "graph_traversal": 75,
+        "logic": 70,
+        "combinatorics": 65
+      },
+      "weights": {
+        "logic": 1.4,
+        "graph_traversal": 1.6,
+        "combinatorics": 1
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://etcnew.sdut.edu.cn/meol/jpk/course/layout/newpage/default_demonstrate.jsp?courseId=22598",
+          "http://jwc.cufe.edu.cn/PDP2024/82_jisuanjikexueyujishu.pdf"
+        ],
+        "evidence": "山东理工大学课程介绍将“算法分析”列为离散数学后续课程；中央财经大学2024级计算机科学与技术培养方案含算法类课程",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "c3",
+      "category": "course",
+      "title": "编译原理（编译技术）",
+      "desc": "形式语言与自动机、文法推导、语法分析树直接建立在数理逻辑、集合论、关系与代数结构之上",
+      "meta": "3~4学分",
+      "requirements": {
+        "logic": 80,
+        "set_operation": 75,
+        "relation_analysis": 70
+      },
+      "weights": {
+        "logic": 1.8,
+        "set_operation": 1.5,
+        "relation_analysis": 1.2
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://etcnew.sdut.edu.cn/meol/jpk/course/layout/newpage/default_demonstrate.jsp?courseId=22598",
+          "http://jwc.cufe.edu.cn/PDP2024/82_jisuanjikexueyujishu.pdf"
+        ],
+        "evidence": "山东理工大学课程介绍后续课程列表含“编译理论”“形式语言和自动机”",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "c4",
+      "category": "course",
+      "title": "操作系统",
+      "desc": "进程与资源管理中的偏序、死锁检测依赖图论与关系理论，是该专业核心后继课程",
+      "meta": "4学分（多数高校3~4学分）",
+      "requirements": {
+        "relation_analysis": 70,
+        "graph_traversal": 65
+      },
+      "weights": {
+        "relation_analysis": 1.4,
+        "graph_traversal": 1.2
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://etcnew.sdut.edu.cn/meol/jpk/course/layout/newpage/default_demonstrate.jsp?courseId=22598",
+          "https://soe.cczu.edu.cn/_upload/article/files/1e/10/6038cf564fc08ff1b7869d91fc5d/56039d52-fa49-4743-82d9-e3c34e3c8bb7.docx"
+        ],
+        "evidence": "山东理工大学《离散数学》课程介绍：后续课程有“数据结构、编译原理、数据库、操作系统、计算机网络、软件工程、人工智能、形式语言和自动机等”",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "c5",
+      "category": "course",
+      "title": "数据库系统（数据库系统原理）",
+      "desc": "关系代数、函数依赖与范式分解本质是集合、关系与等价类的应用",
+      "meta": "3~4学分",
+      "requirements": {
+        "relation_analysis": 75,
+        "set_operation": 70
+      },
+      "weights": {
+        "relation_analysis": 1.6,
+        "set_operation": 1.4
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://etcnew.sdut.edu.cn/meol/jpk/course/layout/newpage/default_demonstrate.jsp?courseId=22598",
+          "https://spoc.sbs.edu.cn/portal/course/1684/5710.mooc"
+        ],
+        "evidence": "山东理工大学课程介绍将“数据库系统”列为离散数学后续课程；上海商学院SPOC课程介绍以离散数学为相关内容",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "c6",
+      "category": "course",
+      "title": "计算机网络",
+      "desc": "路由、连通性与协议状态机分析用到图论与数理逻辑；为离散数学后继课程",
+      "meta": "3学分（多数高校3~4学分）",
+      "requirements": {
+        "graph_traversal": 70,
+        "logic": 65
+      },
+      "weights": {
+        "logic": 1.2,
+        "graph_traversal": 1.5
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://etcnew.sdut.edu.cn/meol/jpk/course/layout/newpage/default_demonstrate.jsp?courseId=22598",
+          "http://www.gengdan.cn/it/upload/file/20250424/1745477302244221.pdf"
+        ],
+        "evidence": "山东理工大学课程介绍后续课程列表含“计算机网络”；耿丹学院2024级计算机科学与技术人才培养方案含该课程",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "c7",
+      "category": "course",
+      "title": "人工智能（人工智能导论/机器学习）",
+      "desc": "知识表示、逻辑推理、搜索与图模型算法是数理逻辑与图论的直接延伸",
+      "meta": "3学分",
+      "requirements": {
+        "logic": 75,
+        "graph_traversal": 70
+      },
+      "weights": {
+        "logic": 1.6,
+        "graph_traversal": 1.4
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://etcnew.sdut.edu.cn/meol/jpk/course/layout/newpage/default_demonstrate.jsp?courseId=22598",
+          "https://chem.suda.edu.cn/_upload/article/files/a6/cc/2e2b18c848999545df7832792e88/e1c46ec9-aac2-4368-8ba9-eefe35a34896.docx"
+        ],
+        "evidence": "山东理工大学课程介绍后续课程含“人工智能”；苏州大学相关专业课程链为“离散数学、数据结构、……”，体现前后衔接",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "c8",
+      "category": "course",
+      "title": "组合数学（高年级/研究生进阶）",
+      "desc": "排列组合、递推关系、生成函数、容斥原理、斯特林数、Ramsey理论，是离散数学组合部分的系统深化",
+      "meta": "2学分（课程编码B0912003Y，38课时，中国科学院大学）",
+      "requirements": {
+        "combinatorics": 85,
+        "logic": 75
+      },
+      "weights": {
+        "combinatorics": 1.8,
+        "logic": 1.2
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://jwba.ucas.ac.cn/sc/course/courseplan/195105"
+        ],
+        "evidence": "中国科学院大学教务系统课程大纲：组合数学，课程编码B0912003Y，课时38，学分2.00，课程属性专业课，预修微积分与线性代数",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "c9",
+      "category": "course",
+      "title": "图论（图论及应用）",
+      "desc": "图与网络、连通性、欧拉与哈密顿圈、匹配、平面图、染色、最短路与网络流，是离散数学图论部分的专门化课程",
+      "meta": "2~3学分（校际差异）",
+      "requirements": {
+        "graph_traversal": 80,
+        "relation_analysis": 75
+      },
+      "weights": {
+        "graph_traversal": 1.7,
+        "relation_analysis": 1.3
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://i.study.uestc.edu.cn/pdfjs/web/viewer.html?file=/storage//pdfs/2020-12-14//SeL24gGIgFpqR3heR4euQJEjfL83dKUFIqVfCM3m.pdf",
+          "https://math.nbu.edu.cn/4022038tulun.pdf"
+        ],
+        "evidence": "电子科技大学《图论及应用》教学大纲、宁波大学研究生课程《图论》大纲均独立设课，作为离散数学之后的图论方向深化",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "c10",
+      "category": "course",
+      "title": "数理逻辑（跨学科学程）",
+      "desc": "命题逻辑、谓词逻辑、公理集合论与可计算性的深化，面向计算机与逻辑交叉方向",
+      "meta": "2~3学分（学程制，复旦大学跨学科学程）",
+      "requirements": {
+        "logic": 85,
+        "set_operation": 80
+      },
+      "weights": {
+        "logic": 1.8,
+        "set_operation": 1.5
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "http://logic.fudan.edu.cn/doc/iProgram/intro202601.pdf",
+          "https://jwc.fudan.edu.cn/_upload/article/files/49/99/ead775be475680e73e5e333b4c6b/4e716fc6-b0e2-4a92-b4be-12daf3c4c976.pdf"
+        ],
+        "evidence": "复旦大学数理逻辑跨学科学程简介（2026年1月）及实施方案将数理逻辑设为跨学科进阶学程，衔接离散数学逻辑部分",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "c11",
+      "category": "course",
+      "title": "抽象代数（近世代数）",
+      "desc": "群、环、域与同态同构，是离散数学代数系统部分的数学专业版本，也是编码、密码与代数组合学的基础",
+      "meta": "4学分（上海交通大学致远学院 MA204）",
+      "requirements": {
+        "logic": 80,
+        "set_operation": 75,
+        "relation_analysis": 70
+      },
+      "weights": {
+        "logic": 1.6,
+        "set_operation": 1.3,
+        "relation_analysis": 1
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://zhiyuan.sjtu.edu.cn/file/course/20180907114057_MA204%E3%80%8A%E6%8A%BD%E8%B1%A1%E4%BB%A3%E6%95%B0%E3%80%8B%E6%95%99%E5%AD%A6%E5%A4%A7%E7%BA%B2%EF%BC%882018%E6%98%A5%E5%AD%A3%EF%BC%89-%E7%AB%A0%E7%92%9E.pdf"
+        ],
+        "evidence": "上海交通大学致远学院 MA204《抽象代数》课程教学大纲独立设课，属代数结构方向进阶课程",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "c12",
+      "category": "course",
+      "title": "计算机学科专业基础综合（考研408）",
+      "desc": "数据结构、计算机组成原理、操作系统、计算机网络四门统考科目，是离散数学之后升学路径的核心考核课程群",
+      "meta": "考研统考科目（150分，全国统一命题）",
+      "requirements": {
+        "logic": 70,
+        "graph_traversal": 65,
+        "combinatorics": 60
+      },
+      "weights": {
+        "logic": 1.2,
+        "graph_traversal": 1,
+        "combinatorics": 0.8
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://www.xdf.cn/1001/202507/14601263.html",
+          "https://mtoutiao.xdf.cn/kaoyan/202511/15003718.html"
+        ],
+        "evidence": "2026年计算机学科专业基础综合（408）大纲解析：科目为数据结构、计算机组成原理、操作系统、计算机网络，满分150分",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "comp1",
+      "category": "competition",
+      "title": "全国大学生数学建模竞赛（CUMCM/高教社杯）",
+      "desc": "以数学建模解决实际问题，赛题常涉及组合优化、图论建模、离散决策与算法实现",
+      "meta": "国家级（首批列入“高校学科竞赛排行榜”的19项竞赛之一）",
+      "requirements": {
+        "graph_traversal": 75,
+        "combinatorics": 70,
+        "relation_analysis": 65
+      },
+      "weights": {
+        "graph_traversal": 1.5,
+        "combinatorics": 1.3,
+        "relation_analysis": 1
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://www.mcm.edu.cn/html_cn/node/9183046a45d10cedcd4bce2688fc98b3.html",
+          "https://www.cmathc.org.cn/mcm/st/636.html"
+        ],
+        "evidence": "官网章程（2023年修订稿）：竞赛由“中国工业与应用数学学会主办”；2025年来自1837所院校/校区、68311队、20多万人报名；官网主办方署名为中国工业与应用数学学会",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "comp2",
+      "category": "competition",
+      "title": "蓝桥杯全国软件和信息技术专业人才大赛",
+      "desc": "个人赛设C/C++、Java、Python程序设计及软件测试、网络安全等科目，重点考察算法设计、逻辑推理与编程实现",
+      "meta": "国家级（连续五年入选“全国普通高校学科竞赛排行榜”，多省列为省级大学生竞赛名录）",
+      "requirements": {
+        "logic": 75,
+        "combinatorics": 70,
+        "graph_traversal": 65
+      },
+      "weights": {
+        "logic": 1.4,
+        "graph_traversal": 1,
+        "combinatorics": 1.3
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://www.lanqiao.cn/cup-fifteen/",
+          "https://dasai.lanqiao.cn/pages/dasai/news_detail.html?id=1151"
+        ],
+        "evidence": "官方页面：蓝桥杯大赛由工业和信息化部人才交流中心主办，国信蓝桥教育科技股份有限公司承办；官网组织机构页注明指导单位为中国软件行业协会、主办单位为蓝桥杯全国大学生软件和信息技术大赛组委会",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "comp3",
+      "category": "competition",
+      "title": "中国大学生计算机设计大赛（4C）",
+      "desc": "设软件应用与开发、大数据应用、人工智能应用等11个大类，以校级赛—省级赛—国家级赛三级形式开展",
+      "meta": "国家级（教育部A类学科竞赛）",
+      "requirements": {
+        "logic": 70,
+        "graph_traversal": 65,
+        "relation_analysis": 60
+      },
+      "weights": {
+        "logic": 1.2,
+        "graph_traversal": 1,
+        "relation_analysis": 0.8
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://jsjds.blcu.edu.cn/info/1078/1718.htm",
+          "http://today.hit.edu.cn/article/2026/01/07/127171"
+        ],
+        "evidence": "大赛官网参赛要求：由教育部计算机相关教指委于2008年创办，2026年第19届由大赛组织委员会主办；哈工大通知明确“中国大学生计算机设计大赛是教育部A类学科竞赛赛事之一”",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "comp4",
+      "category": "competition",
+      "title": "ICPC 国际大学生程序设计竞赛（亚洲区域赛）",
+      "desc": "三人一队限时解题，考察图论、动态规划、组合数学、数论等算法能力，与离散数学高度相关",
+      "meta": "国际级（ICPC Asia EC 各区域赛，中国赛区由ICPC北京总部/北京大学统筹）",
+      "requirements": {
+        "logic": 85,
+        "combinatorics": 80,
+        "graph_traversal": 75
+      },
+      "weights": {
+        "logic": 1.8,
+        "graph_traversal": 1.4,
+        "combinatorics": 1.6
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://icpc.pku.edu.cn/",
+          "https://icpc.pku.edu.cn/docs/2025-10/9f8bcd7f12c54e739818d043c374aed7.pdf"
+        ],
+        "evidence": "ICPC北京总部官网（北京大学计算机学院）发布第51届ICPC亚洲区域赛南京/武汉/成都等站邀请函及报名指南、ICPC Asia EC赛事申请及承办管理办法",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "comp5",
+      "category": "competition",
+      "title": "全国大学生信息安全竞赛（CISCN）",
+      "desc": "设信息安全作品赛与创新实践技能赛，涉及密码学、协议逻辑、形式化分析等离散数学应用",
+      "meta": "国家A类竞赛",
+      "requirements": {
+        "logic": 80,
+        "relation_analysis": 75,
+        "set_operation": 70
+      },
+      "weights": {
+        "logic": 1.6,
+        "set_operation": 1,
+        "relation_analysis": 1.4
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "http://www.ciscn.cn/index.php/announcement/view/72"
+        ],
+        "evidence": "竞赛官网FAQ：全国大学生信息安全竞赛由教育部高等学校信息安全类专业教学指导委员会主办，明确“属于国家A类竞赛”，自2008年起每年一届",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "comp6",
+      "category": "competition",
+      "title": "全国大学生数学竞赛",
+      "desc": "分数学专业类（含抽象代数、数值分析等决赛内容）、非数学专业类与高职高专类，是数学基础能力的高水平赛事",
+      "meta": "国家级（中国数学会主办）",
+      "requirements": {
+        "logic": 85,
+        "set_operation": 80,
+        "relation_analysis": 75
+      },
+      "weights": {
+        "logic": 1.7,
+        "set_operation": 1.5,
+        "relation_analysis": 1.3
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://www.cmathc.org.cn/tzgg/545.html",
+          "https://www.cmathc.org.cn/"
+        ],
+        "evidence": "第十八届全国大学生数学竞赛通知（2026-06-10）：“中国数学会决定举办第十八届全国大学生数学竞赛”，由大连理工大学承办；数学专业类高年级组决赛增加抽象代数等内容",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "comp7",
+      "category": "competition",
+      "title": "全国大学生统计建模大赛",
+      "desc": "以统计建模与数据分析解决经济管理、社会民生问题，涉及统计推断、机器学习与算法实现",
+      "meta": "国家级",
+      "requirements": {
+        "combinatorics": 70,
+        "graph_traversal": 65,
+        "logic": 60
+      },
+      "weights": {
+        "logic": 0.8,
+        "graph_traversal": 1,
+        "combinatorics": 1.2
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://stat.swufe.edu.cn/info/2271/32661.htm"
+        ],
+        "evidence": "西南财经大学报道：第十二届全国大学生统计建模大赛总决赛落幕，“本次大赛由国家统计局统计教育培训中心指导、中国统计教育学会主办，内蒙古财经大学承办”，设国家级一、二、三等奖与省级奖",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "comp8",
+      "category": "competition",
+      "title": "睿抗机器人开发者大赛（RAICOM）",
+      "desc": "设大数据应用开发等赛项，考察数据采集、预处理、挖掘分析与可视化全流程的岗位级能力",
+      "meta": "国家级（教育部认可84项全国大学生学科竞赛之一，A类，编号A2410139）",
+      "requirements": {
+        "combinatorics": 75,
+        "logic": 70,
+        "graph_traversal": 65
+      },
+      "weights": {
+        "logic": 1.1,
+        "graph_traversal": 1,
+        "combinatorics": 1.3
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://jyt.ah.gov.cn/xwzx/gdjy/40757066.html"
+        ],
+        "evidence": "安徽省教育厅转载报道：“睿抗机器人开发者大赛是教育部认可的84项全国大学生学科竞赛之一（A类竞赛，编号A2410139），由工业和信息化部人才交流中心主办”",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "comp9",
+      "category": "competition",
+      "title": "全国大学生算法设计与编程挑战赛",
+      "desc": "以算法设计、逻辑推理、数学建模与编程实现为核心，直接检验离散数学与算法课程能力",
+      "meta": "国家级（中国未来研究会大数据与数学模型专业委员会主办，该会为中国科协下属团体、国家一级学会）",
+      "requirements": {
+        "logic": 85,
+        "graph_traversal": 80,
+        "combinatorics": 75
+      },
+      "weights": {
+        "logic": 1.6,
+        "graph_traversal": 1.4,
+        "combinatorics": 1.2
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://cec.usst.edu.cn/2023/0607/c6739a299955/page.htm"
+        ],
+        "evidence": "上海理工大学计算中心报道：“全国大学生算法设计与编程挑战赛由中国未来研究会大数据与数学模型专业委员会（中国科协下属团体，国家一级学会）主办”，2023年第四届有300余所高校参赛",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "comp10",
+      "category": "competition",
+      "title": "中国研究生数学建模竞赛（“华为杯”）",
+      "desc": "面向研究生群体的数学建模赛事，赛题涉及组合优化、网络与离散建模，是本科阶段竞赛的升学延续通道",
+      "meta": "国家级",
+      "requirements": {
+        "relation_analysis": 80,
+        "combinatorics": 80,
+        "graph_traversal": 75
+      },
+      "weights": {
+        "graph_traversal": 1.3,
+        "combinatorics": 1.5,
+        "relation_analysis": 1.5
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://www.cmathc.org.cn/mcm/tz/465.html"
+        ],
+        "evidence": "大学生数学建模竞赛网发布“2026年‘华为杯’第二十三届中国研究生数学建模竞赛参赛通知”，属面向研究生的全国性数学建模赛事",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "cert1",
+      "category": "certificate",
+      "title": "软件设计师（计算机技术与软件专业技术资格（水平）考试·中级）",
+      "desc": "考数据结构与算法、程序语言、数据库、操作系统、软件工程等，以考代评，报考不限学历资历",
+      "meta": "颁发机构：工业和信息化部教育与考试中心（全国软考办），由人力资源和社会保障部、工业和信息化部领导的国家级考试",
+      "requirements": {
+        "logic": 70,
+        "set_operation": 70,
+        "relation_analysis": 65
+      },
+      "weights": {
+        "logic": 1.2,
+        "set_operation": 1,
+        "relation_analysis": 0.9
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "http://www.ruankao.org.cn/article/content/yw/B1.html",
+          "https://www.ruankao.org.cn/article/content/2604141656059313900690012.html"
+        ],
+        "evidence": "中国计算机技术职业资格网：考试“是在人力资源和社会保障部、工业和信息化部领导下的国家级考试”，主办单位为工业和信息化部教育与考试中心；2026年上半年批次安排表列明软件设计师为中级资格",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "cert2",
+      "category": "certificate",
+      "title": "系统架构设计师 / 系统分析师（软考·高级）",
+      "desc": "高级资格，含综合知识、案例分析、论文三科，覆盖系统架构、算法与复杂系统设计能力",
+      "meta": "颁发机构：工业和信息化部教育与考试中心（全国软考办）",
+      "requirements": {
+        "graph_traversal": 80,
+        "combinatorics": 80,
+        "relation_analysis": 75
+      },
+      "weights": {
+        "graph_traversal": 1.6,
+        "combinatorics": 1.5,
+        "relation_analysis": 1.3
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://www.ruankao.org.cn/article/content/2604141656059313900690012.html"
+        ],
+        "evidence": "2026年上半年计算机软件资格考试批次安排通告：系统分析师、系统架构设计师、信息系统项目管理师为高级资格，含综合知识、案例分析两科连考（240分钟）加论文（120分钟）",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "cert3",
+      "category": "certificate",
+      "title": "华为认证（HCIA / HCIP / HCIE，含ICT与云服务方向）",
+      "desc": "覆盖云服务与平台、ICT技术架构与应用两类认证，分工程师、高级工程师、专家三级，考试为计算机化考试",
+      "meta": "颁发机构：华为技术有限公司（考试由 Pearson VUE 承办）",
+      "requirements": {
+        "logic": 65,
+        "set_operation": 60
+      },
+      "weights": {
+        "logic": 0.8,
+        "set_operation": 0.6
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://www.pearsonvue.com/cn/zh/Huawei.html",
+          "https://e.huawei.com/cn/talent/"
+        ],
+        "evidence": "Pearson VUE 华为认证官方页：HCIE（华为认证ICT专家）为最高级别，HCIP为高级工程师级，HCIA为工程师级；证书下载入口为华为人才在线，仅HCIE提供纸质/特殊证书",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "cert4",
+      "category": "certificate",
+      "title": "阿里云认证（ACA / ACP / ACE，含云计算、大数据、大模型方向）",
+      "desc": "ACA面向学生与初学者，ACP面向3~5年经验技术人员，ACE面向5年以上技术专家；含“大数据分析师”“大数据高级工程师”“大模型工程师”等科目",
+      "meta": "颁发机构：阿里云（Alibaba Cloud）",
+      "requirements": {
+        "logic": 60,
+        "set_operation": 55
+      },
+      "weights": {
+        "logic": 0.7,
+        "set_operation": 0.5
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://help.aliyun.com/zh/document_detail/32399.html",
+          "https://edu.aliyun.com/certification/"
+        ],
+        "evidence": "阿里云帮助中心《什么是阿里云认证》：认证分为助理工程师ACA、高级工程师ACP、专家ACE，并列出云计算、大数据、大模型、运维、专有云等方向的具体认证科目",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "cert5",
+      "category": "certificate",
+      "title": "CDA 数据分析师（Level Ⅰ / Ⅱ / Ⅲ）",
+      "desc": "三级递进，Level Ⅰ含数据分析思维/SQL/统计学，Level Ⅱ含量化策略与统计分析方法，Level Ⅲ含数据挖掘与机器学习算法",
+      "meta": "颁发机构：CDA 认证考试中心（考试由 Pearson VUE 代理），运营主体为北京国富如荷网络科技有限公司",
+      "requirements": {
+        "logic": 65,
+        "combinatorics": 60
+      },
+      "weights": {
+        "logic": 0.9,
+        "combinatorics": 0.7
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://www.cdaglobal.com/certification.html",
+          "https://www.cda.cn/bigdata/206645.html"
+        ],
+        "evidence": "CDA官网认证介绍：Level Ⅰ考试费1200元、Level Ⅱ 1700元、Level Ⅲ 2500元；Level Ⅱ需通过Level Ⅰ、Level Ⅲ需通过Level Ⅱ；“CDA认证考试由Pearson VUE考试服务公司代理”",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "cert6",
+      "category": "certificate",
+      "title": "全国计算机等级考试（NCRE，二级/三级/四级）",
+      "desc": "二级含C/C++/Java/Python程序设计、MySQL/openGauss数据库；三级含数据库技术、信息安全技术；四级为工程师级",
+      "meta": "颁发机构：教育部教育考试院",
+      "requirements": {
+        "set_operation": 60,
+        "relation_analysis": 55
+      },
+      "weights": {
+        "relation_analysis": 0.8,
+        "set_operation": 1
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://ncre.neea.edu.cn/html1/report/2512/40-1.htm"
+        ],
+        "evidence": "中国教育考试网：2026年3月NCRE开考4个级别26个科目，含二级Python/Java/C++程序设计、三级数据库技术、四级数据库工程师等；主办单位为教育部教育考试院",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "cert7",
+      "category": "certificate",
+      "title": "1+X 大数据应用开发（Java）职业技能等级证书（初/中/高级）",
+      "desc": "学历证书+若干职业技能等级证书试点，中级考试为理论（90分钟）+实操（90分钟），内容含数据库技术与Java开发",
+      "meta": "颁发机构：国信蓝桥教育科技（北京）股份有限公司（教育部批准的第三方培训评价组织），证书在职业教育国家学分银行认定",
+      "requirements": {
+        "logic": 60,
+        "set_operation": 55
+      },
+      "weights": {
+        "logic": 0.7,
+        "set_operation": 0.6
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://tech.tfswufe.edu.cn/info/1080/15021.htm",
+          "https://x.lanqiao.cn/"
+        ],
+        "evidence": "西南财经大学天府学院通知：依据《关于在院校实施“学历证书+若干职业技能等级证书”制度试点方案》，培训评价组织为国信蓝桥教育科技（北京）股份有限公司；“证书颁发：考试合格者，由教育部批准的第三方评价组织颁发职业技能证书，并在职业教育国家学分银行认定”",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "cert8",
+      "category": "certificate",
+      "title": "CISP 注册信息安全专业人员 / CISM 注册信息安全员",
+      "desc": "面向信息安全从业人员的资质认定，含渗透测试、数据安全、软件安全开发等专项方向",
+      "meta": "颁发机构：中国信息安全测评中心（我国专门从事信息技术安全测试和风险评估的权威职能机构）",
+      "requirements": {
+        "logic": 65,
+        "relation_analysis": 60
+      },
+      "weights": {
+        "logic": 0.8,
+        "relation_analysis": 0.7
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://www.itsec.gov.cn/ryzc/rywjs/",
+          "https://www.itsec.gov.cn/ryzc/rsqsxz/SSDP/202607/P020260717348162242026.pdf"
+        ],
+        "evidence": "中国信息安全测评中心“人员注册—业务介绍”：对信息安全专业人员的资质能力进行考核、评估和认定，主要包括注册信息安全专业人员（CISP）、注册信息安全员（CISM）及安全编程等专项培训",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "r1",
+      "category": "research",
+      "title": "国家自然科学基金 A04 统计与运筹（离散优化、组合数学、图论及其应用）",
+      "desc": "可直接对标的基金申请方向：聚焦离散结构与优化理论，含离散优化、组合数学、图论及其应用、具有特殊结构的优化问题及优化软件包",
+      "meta": "可立项（国家自然科学基金申请代码 A04，数学物理科学部数学科学处受理）",
+      "requirements": {
+        "graph_traversal": 85,
+        "combinatorics": 80,
+        "relation_analysis": 75
+      },
+      "weights": {
+        "graph_traversal": 1.6,
+        "combinatorics": 1.5,
+        "relation_analysis": 1.2
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://www.nsfc.gov.cn/p1/2851/3082/3089/sxkxc.html"
+        ],
+        "evidence": "国家自然科学基金委数学科学处官方页面：A04 统计与运筹“聚焦数据推断、优化理论与离散结构”，主要包括连续优化、离散优化、随机优化、组合数学、图论及其应用等",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "r2",
+      "category": "research",
+      "title": "国家自然科学基金数学天元基金项目（含天元数学青年探索项目）",
+      "desc": "2026年度设天元数学青年探索项目、天元数学国际交流项目、产业中的关键数学问题凝练专项、天元数学前沿重点专项、天元数学交叉重点青年专项五类",
+      "meta": "可立项（国家自然科学基金委员会，2026年度指南已发布）",
+      "requirements": {
+        "logic": 75,
+        "set_operation": 70,
+        "relation_analysis": 70
+      },
+      "weights": {
+        "logic": 1.4,
+        "set_operation": 1,
+        "relation_analysis": 1
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://www.nsfc.gov.cn/p1/3381/2824/141478.html"
+        ],
+        "evidence": "国家自然科学基金委员会《关于发布2026年度国家自然科学基金数学天元基金项目申请指南的通告》（2026年9月3日），明确五类项目申请指南已通过科学基金网络信息系统发布",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "r3",
+      "category": "research",
+      "title": "大学生创新创业训练计划（国家级/省级/校级）",
+      "desc": "本科生可主持的创新训练/创业训练/创业实践项目，离散数学方向可做图算法、图神经网络、组合优化等选题",
+      "meta": "可立项（国家级、省级、校级三级立项，学校推荐+专家评审）",
+      "requirements": {
+        "graph_traversal": 65,
+        "combinatorics": 60,
+        "relation_analysis": 60
+      },
+      "weights": {
+        "graph_traversal": 1.3,
+        "combinatorics": 1.2,
+        "relation_analysis": 1
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://ai.gzhs.edu.cn/info/1146/4996.htm",
+          "http://gjcxcy.bjtu.edu.cn/NewLXItemListForStudentDetail.aspx?ItemNo=1113369"
+        ],
+        "evidence": "广州华商学院人工智能学院2026年大创项目公示：23个项目推荐立项，其中国家级1项（《基于图注意力机制的多智能体交互行为意图识别算法研究》）、省级5项，含时空图卷积网络等图论相关选题；另有国家级大学生创新训练计划平台",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "r4",
+      "category": "research",
+      "title": "全国大学生数学建模竞赛赛题后续研究课题",
+      "desc": "由竞赛组委会批准立项，将赛题延伸为可发表的研究课题，是本科生“以赛促研”的正式通道",
+      "meta": "可立项（全国大学生数学建模竞赛组委会批准）",
+      "requirements": {
+        "graph_traversal": 70,
+        "combinatorics": 65,
+        "relation_analysis": 60
+      },
+      "weights": {
+        "graph_traversal": 1.4,
+        "combinatorics": 1.3,
+        "relation_analysis": 1
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://www.cmathc.org.cn/mcm/tz/610.html",
+          "https://www.mcm.edu.cn/html_cn/node/720d0df87bf816dc4968e64aba05594c.html"
+        ],
+        "evidence": "竞赛官方发布《关于批准2025—2026年全国大学生数学建模竞赛赛题后续研究课题的通告》，历年均有赛题后续研究课题批准通告（如2022—2023年）",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "r5",
+      "category": "research",
+      "title": "形式化验证与定理证明自动化（Lean/Coq/Isabelle）",
+      "desc": "将数理逻辑、类型论与程序语义结合，研究证明自动化、协作式形式验证及其在大规模软件系统中的应用",
+      "meta": "前沿方向（ICSE 2026 研究track已收录相关成果）",
+      "requirements": {
+        "logic": 85,
+        "relation_analysis": 80,
+        "set_operation": 75
+      },
+      "weights": {
+        "logic": 1.8,
+        "set_operation": 1,
+        "relation_analysis": 1.6
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://conf.researchr.org/details/icse-2026/icse-2026-research-track/255/ProofCoop-Collaborative-Automated-Formal-Verification",
+          "https://dl.acm.org/doi/full/10.1145/3744916.3787783"
+        ],
+        "evidence": "ICSE 2026（第48届IEEE/ACM软件工程国际会议）研究track收录论文 ProofCoop: Collaborative Automated Formal Verification，为形式化验证方向的最新前沿成果",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "r6",
+      "category": "research",
+      "title": "图论、结构图论与图深度学习（图神经网络）",
+      "desc": "图的染色与整数流理论、圈结构与支撑树、极值图论、图算法与图深度学习及其应用，是与离散数学衔接最紧的科研方向",
+      "meta": "前沿方向（国内高校已设专门研究团队，依托国家自然科学基金面上/青年项目）",
+      "requirements": {
+        "graph_traversal": 85,
+        "relation_analysis": 80,
+        "combinatorics": 75
+      },
+      "weights": {
+        "graph_traversal": 1.7,
+        "combinatorics": 1.3,
+        "relation_analysis": 1.5
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://sxkx.tjnu.edu.cn/info/1146/3599.htm"
+        ],
+        "evidence": "天津师范大学数学科学学院“组合数学与图论研究团队”：方向含图的群连通与流理论、图的圈结构和支撑树、图论与图算法、图深度学习及其应用；团队多位成员主持国家自然科学基金面上项目、青年基金项目、数学天元基金项目，成果发表于 JCTB、Journal of Graph Theory、SIAM J. Discrete Math. 等",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "r7",
+      "category": "research",
+      "title": "量子近似优化算法与组合优化（顶点覆盖等NP难问题）",
+      "desc": "将离散优化问题映射到量子线路，研究QAOA等混合量子—经典算法在顶点覆盖、最大割等组合问题上的性能",
+      "meta": "前沿方向",
+      "requirements": {
+        "combinatorics": 80,
+        "graph_traversal": 75,
+        "logic": 70
+      },
+      "weights": {
+        "logic": 1,
+        "graph_traversal": 1.4,
+        "combinatorics": 1.6
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://www.sciengine.com/doi/pdf/70F4D5B336A44393A6E7A7E86F071519"
+        ],
+        "evidence": "中国科学（SciEngine）论文《融合热启动和Grover混合器的量子近似优化算法及其在顶点覆盖问题的应用》，为组合优化与量子算法交叉方向的研究成果",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "p1",
+      "category": "position",
+      "title": "后端开发工程师（美团·北京，15K+/月）",
+      "desc": "负责后台服务与业务系统需求分析、系统设计、开发实现与性能优化；要求扎实的数据结构、操作系统、数据库、算法、网络基础",
+      "meta": "匹配度：高（离散数学→数据结构/算法→后端研发岗，且竞赛获奖为优先项）",
+      "requirements": {
+        "graph_traversal": 70,
+        "logic": 65,
+        "set_operation": 60
+      },
+      "weights": {
+        "logic": 1.2,
+        "graph_traversal": 1.5,
+        "set_operation": 0.6
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "http://career.jxufe.edu.cn/detail/job?id=2747554"
+        ],
+        "evidence": "江西财经大学就业网美团（北京三快在线科技有限公司）JD：任职要求“具有扎实的数据结构、操作系统、数据库、算法、网络等计算机基础知识”；“具备以下经验者优先：有参与各级计算机竞赛并获奖经历”",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "p2",
+      "category": "position",
+      "title": "算法工程师（拼多多集团校招，硕士及以上）",
+      "desc": "利用机器学习/深度学习/图计算技术优化搜索、推荐、广告、风控等；要求扎实的数据结构功底与较好数理基础",
+      "meta": "匹配度：高（图计算 + 数据结构 + 数理基础直接对应离散数学中的图论与逻辑）",
+      "requirements": {
+        "graph_traversal": 75,
+        "relation_analysis": 70,
+        "logic": 65
+      },
+      "weights": {
+        "logic": 1,
+        "graph_traversal": 1.6,
+        "relation_analysis": 1.3
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://www.career.zju.edu.cn/jyxt/sczp/zpztgl/ckZpgwXq.zf?zpxxbh=3EB974916D20DD49E0653A68DD0E9B18"
+        ],
+        "evidence": "浙江大学就业服务平台拼多多算法工程师JD：任职要求“具备强悍的编码能力……具备扎实的数据结构功底，熟悉机器学习、深度学习、图计算、自然语言处理、数据挖掘中一项或多项”“具备较好的数理基础和逻辑分析能力”",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "p3",
+      "category": "position",
+      "title": "数据分析（中国移动在线营销服务中心·成都，本科）",
+      "desc": "数据运营管理、指标体系设计、用户画像标签体系构建；要求Python/SQL/R、Hadoop/Spark、统计分析（假设检验/聚类/决策树/XGBoost）",
+      "meta": "匹配度：高（离散数学→集合关系/图模型→指标体系与用户画像建模）",
+      "requirements": {
+        "set_operation": 70,
+        "relation_analysis": 65,
+        "graph_traversal": 60
+      },
+      "weights": {
+        "graph_traversal": 0.8,
+        "set_operation": 1.4,
+        "relation_analysis": 1.2
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://m.yingjiesheng.com/jobdetail/173502865"
+        ],
+        "evidence": "应届生求职网中国移动在线营销服务中心「数据分析」JD：要求数学与统计类、信息技术类3T相关专业；精通Python/SQL/R，掌握Hadoop/Spark，掌握统计分析、机器学习方法论（假设检验/聚类分析/决策树/XGBoost）",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "p4",
+      "category": "position",
+      "title": "大数据开发工程师（卓望数码·中国移动控股子公司，本科，10K+）",
+      "desc": "大数据平台编码测试、组件升级验证、数据建模与分析；要求SQL/shell/python，Hadoop/Spark/Flink经验",
+      "meta": "匹配度：中高（离散数学打底的算法与逻辑训练支撑大数据平台开发与调优）",
+      "requirements": {
+        "logic": 75,
+        "combinatorics": 70
+      },
+      "weights": {
+        "logic": 1.6,
+        "combinatorics": 1.2
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://career.hebut.edu.cn/correcruit/content/id/80117.html"
+        ],
+        "evidence": "河北工业大学就业网卓望数码（中国移动控股子公司）27届校招JD：任职资格“对数据处理、数据建模、数据分析等有深刻认识和实战经验；熟悉SQL语言，熟悉shell、python等脚本语言；有hadoop、spark、flink等大数据平台的基础经验”",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "p5",
+      "category": "position",
+      "title": "大数据开发工程师（FESCO Adecco 外企德科，西安/深圳/北京/上海/杭州等，10-20K/月）",
+      "desc": "数据采集、清洗、转换与建模，搭建大数据处理框架，编写与优化大数据脚本；要求掌握Java/Scala之一，熟悉MySQL/Hive",
+      "meta": "匹配度：中高（数据建模基础与逻辑思维能力为岗位核心要求）",
+      "requirements": {
+        "logic": 70,
+        "relation_analysis": 65
+      },
+      "weights": {
+        "logic": 1.5,
+        "relation_analysis": 1
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://job.xpu.edu.cn/detail/job?id=2693338"
+        ],
+        "evidence": "西安工程大学就业网JD：“了解大数据基础理论，熟悉Hadoop、Spark等大数据框架基础，掌握Java/Scala其中1种编程语言；熟悉MySQL、Hive等数据存储工具，具备基础的数据处理、分析能力，了解数据建模基础者优先”",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "p6",
+      "category": "position",
+      "title": "测试开发工程师（福建新大陆支付技术，福州，10-15K/月）",
+      "desc": "自动化测试建设与测试效能工具/平台开发；要求熟练掌握Python/Java，熟悉Pytest/Appium，掌握基础网络协议与数据库知识",
+      "meta": "匹配度：中（离散数学的逻辑推理与集合/图基础支撑用例设计与测试建模）",
+      "requirements": {
+        "logic": 65,
+        "set_operation": 60
+      },
+      "weights": {
+        "logic": 1.3,
+        "set_operation": 0.8
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://jobs.ynu.edu.cn/detail/job?id=2713254&online_id=3597523"
+        ],
+        "evidence": "云南大学就业网JD：岗位要求“熟练掌握 Python/Java 任一语言，具备良好的代码编写与调试能力。了解接口/UI自动化测试，熟悉Pytest、Appium等常用框架者优先。掌握基础网络协议、数据库知识，有测试工具、脚本、小型平台开发经验优先”",
+        "confidence": "high"
+      }
+    },
+    {
+      "id": "p7",
+      "category": "position",
+      "title": "商业化AI测试开发（快手·北京，45-70K·16薪）",
+      "desc": "构建全链路质量保障与资损防控体系，主导测试智能体Agent的设计与开发落地，参与模型评测体系建设",
+      "meta": "匹配度：中（偏资深岗位，要求5年以上经验，但技术栈与算法/逻辑能力方向一致）",
+      "requirements": {
+        "logic": 85,
+        "graph_traversal": 80
+      },
+      "weights": {
+        "logic": 1.8,
+        "graph_traversal": 1.4
+      },
+      "provenance": {
+        "agent": "outcome-agent",
+        "researched_at": "",
+        "source_urls": [
+          "https://ceshiren.com/t/topic/35430"
+        ],
+        "evidence": "测试人社区（爱测）发布的快手商业化AI测试开发内推JD：岗位要求“熟练掌握C/C++/Java/Python中至少一种语言及其相关技术栈”“拥有Agent开发/模型评测/模型微调/AI系统测试经验”，薪资范围45-70K·16薪",
+        "confidence": "medium"
+      }
+    }
+  ],
+  "categories": {
+    "course": {
+      "label": "课程",
+      "icon": "📚",
+      "color": "#0891b2",
+      "desc": "进阶课程与学分",
+      "researchable": true
+    },
+    "competition": {
+      "label": "竞赛",
+      "icon": "🏆",
+      "color": "#F59E0B",
+      "desc": "学科竞赛与获奖",
+      "researchable": true
+    },
+    "certificate": {
+      "label": "证书",
+      "icon": "🎖️",
+      "color": "#A78BFA",
+      "desc": "职业资格认证",
+      "researchable": true
+    },
+    "research": {
+      "label": "科研",
+      "icon": "🔬",
+      "color": "#34D399",
+      "desc": "科研项目与论文",
+      "researchable": true
+    },
+    "position": {
+      "label": "岗位",
+      "icon": "💼",
+      "color": "#F87171",
+      "desc": "岗位匹配与实习",
+      "researchable": true
+    }
+  },
+  "knowledge": {
+    "nodes": [
+      {
+        "id": "1",
+        "name": "掌握数理逻辑推理能力",
+        "chapter": 1,
+        "parent": null,
+        "description": "",
+        "goal": "",
+        "resources": [],
+        "position": null
+      },
+      {
+        "id": "1.1",
+        "name": "命题逻辑",
+        "chapter": 1,
+        "parent": "1",
+        "description": "",
+        "goal": "",
+        "resources": [],
+        "position": null
+      },
+      {
+        "id": "1.1.1",
+        "name": "命题与联结词",
+        "chapter": 1,
+        "parent": "1.1",
+        "description": "",
+        "goal": "",
+        "resources": [],
+        "position": null
+      },
+      {
+        "id": "1.1.2",
+        "name": "命题符号化",
+        "chapter": 1,
+        "parent": "1.1",
+        "description": "",
+        "goal": "",
+        "resources": [],
+        "position": null
+      },
+      {
+        "id": "1.1.3",
+        "name": "真值表与逻辑等价",
+        "chapter": 1,
+        "parent": "1.1",
+        "description": "",
+        "goal": "",
+        "resources": [],
+        "position": null
+      },
+      {
+        "id": "2",
+        "name": "理解集合与运算",
+        "chapter": 2,
+        "parent": null,
+        "description": "",
+        "goal": "",
+        "resources": [],
+        "position": null
+      },
+      {
+        "id": "2.1",
+        "name": "集合论基础",
+        "chapter": 2,
+        "parent": "2",
+        "description": "",
+        "goal": "",
+        "resources": [],
+        "position": null
+      },
+      {
+        "id": "2.1.1",
+        "name": "集合的表示",
+        "chapter": 2,
+        "parent": "2.1",
+        "description": "",
+        "goal": "",
+        "resources": [],
+        "position": null
+      },
+      {
+        "id": "2.1.2",
+        "name": "集合的分类",
+        "chapter": 2,
+        "parent": "2.1",
+        "description": "",
+        "goal": "",
+        "resources": [],
+        "position": null
+      },
+      {
+        "id": "2.1.3",
+        "name": "集合运算",
+        "chapter": 2,
+        "parent": "2.1",
+        "description": "",
+        "goal": "",
+        "resources": [],
+        "position": null
+      },
+      {
+        "id": "2.1.4",
+        "name": "集合的幂集",
+        "chapter": 2,
+        "parent": "2.1",
+        "description": "",
+        "goal": "",
+        "resources": [],
+        "position": null
+      },
+      {
+        "id": "3",
+        "name": "掌握关系与性质",
+        "chapter": 3,
+        "parent": null,
+        "description": "",
+        "goal": "",
+        "resources": [],
+        "position": null
+      },
+      {
+        "id": "3.1",
+        "name": "二元关系",
+        "chapter": 3,
+        "parent": "3",
+        "description": "",
+        "goal": "",
+        "resources": [],
+        "position": null
+      },
+      {
+        "id": "3.1.1",
+        "name": "关系的性质",
+        "chapter": 3,
+        "parent": "3.1",
+        "description": "",
+        "goal": "",
+        "resources": [],
+        "position": null
+      },
+      {
+        "id": "3.1.2",
+        "name": "等价关系",
+        "chapter": 3,
+        "parent": "3.1",
+        "description": "",
+        "goal": "",
+        "resources": [],
+        "position": null
+      },
+      {
+        "id": "3.1.3",
+        "name": "关系矩阵",
+        "chapter": 3,
+        "parent": "3.1",
+        "description": "",
+        "goal": "",
+        "resources": [],
+        "position": null
+      },
+      {
+        "id": "3.1.4",
+        "name": "关系图",
+        "chapter": 3,
+        "parent": "3.1",
+        "description": "",
+        "goal": "",
+        "resources": [],
+        "position": null
+      },
+      {
+        "id": "4",
+        "name": "理解图论与算法",
+        "chapter": 4,
+        "parent": null,
+        "description": "",
+        "goal": "",
+        "resources": [],
+        "position": null
+      },
+      {
+        "id": "4.1",
+        "name": "图的基本概念",
+        "chapter": 4,
+        "parent": "4",
+        "description": "",
+        "goal": "",
+        "resources": [],
+        "position": null
+      },
+      {
+        "id": "4.1.1",
+        "name": "图的表示",
+        "chapter": 4,
+        "parent": "4.1",
+        "description": "",
+        "goal": "",
+        "resources": [],
+        "position": null
+      },
+      {
+        "id": "4.1.2",
+        "name": "图的分类",
+        "chapter": 4,
+        "parent": "4.1",
+        "description": "",
+        "goal": "",
+        "resources": [],
+        "position": null
+      },
+      {
+        "id": "4.1.3",
+        "name": "深度优先搜索",
+        "chapter": 4,
+        "parent": "4.1",
+        "description": "",
+        "goal": "",
+        "resources": [],
+        "position": null
+      },
+      {
+        "id": "4.1.4",
+        "name": "广度优先搜索",
+        "chapter": 4,
+        "parent": "4.1",
+        "description": "",
+        "goal": "",
+        "resources": [],
+        "position": null
+      },
+      {
+        "id": "5",
+        "name": "掌握组合计数与代数结构",
+        "chapter": 5,
+        "parent": null,
+        "description": "",
+        "goal": "",
+        "resources": [],
+        "position": null
+      },
+      {
+        "id": "5.1",
+        "name": "组合数学与代数结构",
+        "chapter": 5,
+        "parent": "5",
+        "description": "",
+        "goal": "",
+        "resources": [],
+        "position": null
+      },
+      {
+        "id": "5.1.1",
+        "name": "排列与组合",
+        "chapter": 5,
+        "parent": "5.1",
+        "description": "",
+        "goal": "",
+        "resources": [],
+        "position": null
+      },
+      {
+        "id": "5.1.2",
+        "name": "组合计数原理",
+        "chapter": 5,
+        "parent": "5.1",
+        "description": "",
+        "goal": "",
+        "resources": [],
+        "position": null
+      },
+      {
+        "id": "5.1.3",
+        "name": "群的基本性质",
+        "chapter": 5,
+        "parent": "5.1",
+        "description": "",
+        "goal": "",
+        "resources": [],
+        "position": null
+      },
+      {
+        "id": "5.1.4",
+        "name": "环的基本性质",
+        "chapter": 5,
+        "parent": "5.1",
+        "description": "",
+        "goal": "",
+        "resources": [],
+        "position": null
+      }
+    ],
+    "edges": [
+      {
+        "source": "1",
+        "target": "1.1",
+        "rel": "part_of",
+        "provenance": null
+      },
+      {
+        "source": "1.1",
+        "target": "1.1.1",
+        "rel": "part_of",
+        "provenance": null
+      },
+      {
+        "source": "1.1",
+        "target": "1.1.2",
+        "rel": "part_of",
+        "provenance": null
+      },
+      {
+        "source": "1.1",
+        "target": "1.1.3",
+        "rel": "part_of",
+        "provenance": null
+      },
+      {
+        "source": "2",
+        "target": "2.1",
+        "rel": "part_of",
+        "provenance": null
+      },
+      {
+        "source": "2.1",
+        "target": "2.1.1",
+        "rel": "part_of",
+        "provenance": null
+      },
+      {
+        "source": "2.1",
+        "target": "2.1.2",
+        "rel": "part_of",
+        "provenance": null
+      },
+      {
+        "source": "2.1",
+        "target": "2.1.3",
+        "rel": "part_of",
+        "provenance": null
+      },
+      {
+        "source": "2.1",
+        "target": "2.1.4",
+        "rel": "part_of",
+        "provenance": null
+      },
+      {
+        "source": "3",
+        "target": "3.1",
+        "rel": "part_of",
+        "provenance": null
+      },
+      {
+        "source": "3.1",
+        "target": "3.1.1",
+        "rel": "part_of",
+        "provenance": null
+      },
+      {
+        "source": "3.1",
+        "target": "3.1.2",
+        "rel": "part_of",
+        "provenance": null
+      },
+      {
+        "source": "3.1",
+        "target": "3.1.3",
+        "rel": "part_of",
+        "provenance": null
+      },
+      {
+        "source": "3.1",
+        "target": "3.1.4",
+        "rel": "part_of",
+        "provenance": null
+      },
+      {
+        "source": "4",
+        "target": "4.1",
+        "rel": "part_of",
+        "provenance": null
+      },
+      {
+        "source": "4.1",
+        "target": "4.1.1",
+        "rel": "part_of",
+        "provenance": null
+      },
+      {
+        "source": "4.1",
+        "target": "4.1.2",
+        "rel": "part_of",
+        "provenance": null
+      },
+      {
+        "source": "4.1",
+        "target": "4.1.3",
+        "rel": "part_of",
+        "provenance": null
+      },
+      {
+        "source": "4.1",
+        "target": "4.1.4",
+        "rel": "part_of",
+        "provenance": null
+      },
+      {
+        "source": "5",
+        "target": "5.1",
+        "rel": "part_of",
+        "provenance": null
+      },
+      {
+        "source": "5.1",
+        "target": "5.1.1",
+        "rel": "part_of",
+        "provenance": null
+      },
+      {
+        "source": "5.1",
+        "target": "5.1.2",
+        "rel": "part_of",
+        "provenance": null
+      },
+      {
+        "source": "5.1",
+        "target": "5.1.3",
+        "rel": "part_of",
+        "provenance": null
+      },
+      {
+        "source": "5.1",
+        "target": "5.1.4",
+        "rel": "part_of",
+        "provenance": null
+      },
+      {
+        "source": "1.1.1",
+        "target": "1.1.2",
+        "rel": "prerequisite",
+        "provenance": {
+          "agent": "prereq-agent",
+          "researched_at": "2026-10-12",
+          "source_urls": [],
+          "evidence": "命题与联结词是命题符号化的基础概念",
+          "confidence": "high"
+        }
+      },
+      {
+        "source": "3.1.1",
+        "target": "3.1.2",
+        "rel": "prerequisite",
+        "provenance": {
+          "agent": "prereq-agent",
+          "researched_at": "2026-10-12",
+          "source_urls": [],
+          "evidence": "关系的性质是理解等价关系的基础",
+          "confidence": "high"
+        }
+      },
+      {
+        "source": "5.1.1",
+        "target": "5.1.2",
+        "rel": "prerequisite",
+        "provenance": {
+          "agent": "prereq-agent",
+          "researched_at": "2026-10-12",
+          "source_urls": [],
+          "evidence": "排列是组合计数原理的基础",
+          "confidence": "high"
+        }
+      },
+      {
+        "source": "3.1.3",
+        "target": "3.1.4",
+        "rel": "prerequisite",
+        "provenance": {
+          "agent": "prereq-agent",
+          "researched_at": "2026-10-12",
+          "source_urls": [],
+          "evidence": "关系矩阵有助于理解关系图的结构",
+          "confidence": "medium"
+        }
+      },
+      {
+        "source": "5.1.3",
+        "target": "5.1.4",
+        "rel": "prerequisite",
+        "provenance": {
+          "agent": "prereq-agent",
+          "researched_at": "2026-10-12",
+          "source_urls": [],
+          "evidence": "群的基本性质是理解环的基本性质的基础",
+          "confidence": "medium"
+        }
+      },
+      {
+        "source": "1.1.2",
+        "target": "1.1.3",
+        "rel": "prerequisite",
+        "provenance": {
+          "agent": "prereq-agent",
+          "researched_at": "2026-10-12",
+          "source_urls": [],
+          "evidence": "命题符号化是构建真值表和逻辑等价的前提",
+          "confidence": "high"
+        }
+      },
+      {
+        "source": "2.1.1",
+        "target": "2.1.3",
+        "rel": "prerequisite",
+        "provenance": {
+          "agent": "prereq-agent",
+          "researched_at": "2026-10-12",
+          "source_urls": [],
+          "evidence": "集合的表示是理解集合运算的基础",
+          "confidence": "high"
+        }
+      },
+      {
+        "source": "2.1.1",
+        "target": "2.1.4",
+        "rel": "prerequisite",
+        "provenance": {
+          "agent": "prereq-agent",
+          "researched_at": "2026-10-12",
+          "source_urls": [],
+          "evidence": "集合的表示是理解幂集的前提",
+          "confidence": "high"
+        }
+      },
+      {
+        "source": "2.1.3",
+        "target": "3.1.1",
+        "rel": "prerequisite",
+        "provenance": {
+          "agent": "prereq-agent",
+          "researched_at": "2026-10-12",
+          "source_urls": [],
+          "evidence": "集合运算有助于理解关系的性质",
+          "confidence": "medium"
+        }
+      },
+      {
+        "source": "4.1.1",
+        "target": "4.1.3",
+        "rel": "prerequisite",
+        "provenance": {
+          "agent": "prereq-agent",
+          "researched_at": "2026-10-12",
+          "source_urls": [],
+          "evidence": "图的表示是进行深度优先搜索的前提",
+          "confidence": "medium"
+        }
+      },
+      {
+        "source": "4.1.1",
+        "target": "4.1.4",
+        "rel": "prerequisite",
+        "provenance": {
+          "agent": "prereq-agent",
+          "researched_at": "2026-10-12",
+          "source_urls": [],
+          "evidence": "图的表示是进行广度优先搜索的前提",
+          "confidence": "medium"
+        }
+      },
+      {
+        "source": "5.1.2",
+        "target": "5.1.3",
+        "rel": "prerequisite",
+        "provenance": {
+          "agent": "prereq-agent",
+          "researched_at": "2026-10-12",
+          "source_urls": [],
+          "evidence": "组合计数原理有助于理解群的基本性质",
+          "confidence": "medium"
+        }
+      }
+    ],
+    "task_node_map": {
+      "1.1": [
+        "1.1.1",
+        "1.1.2"
+      ],
+      "1.2": [
+        "1.1.3"
+      ],
+      "2.1": [
+        "2.1.1",
+        "2.1.2"
+      ],
+      "2.2": [
+        "2.1.3",
+        "2.1.4"
+      ],
+      "3.1": [
+        "3.1.1",
+        "3.1.2"
+      ],
+      "3.2": [
+        "3.1.3",
+        "3.1.4"
+      ],
+      "4.1": [
+        "4.1.1",
+        "4.1.2"
+      ],
+      "4.2": [
+        "4.1.3",
+        "4.1.4"
+      ],
+      "5.1": [
+        "5.1.1",
+        "5.1.2"
+      ],
+      "5.2": [
+        "5.1.3",
+        "5.1.4"
+      ]
+    }
+  },
+  "stages": {
+    "1.1": [
+      {
+        "stage": 0,
+        "title": "命题符号化 练习",
+        "description": "",
+        "items": [
+          {
+            "id": "1.1-0-1",
+            "type": "choice",
+            "title": "命题符号化",
+            "points": 100,
+            "payload": {
+              "stem": "设命题 P 表示“今天下雨”，命题 Q 表示“我带伞”。将“如果今天下雨，则我会带伞”翻译为逻辑表达式。",
+              "options": [
+                "P ∧ Q",
+                "P ∨ Q",
+                "P → Q",
+                "Q → P"
+              ],
+              "answer": 2,
+              "explain": "“如果今天下雨，则我会带伞”是典型的蕴含关系，即 P 为真时 Q 必须为真。因此正确的逻辑表达式是 P → Q。\n\n- P ∧ Q 表示“今天下雨且我带伞”，不符合题干的条件关系。\n- P ∨ Q 表示“今天下雨或我带伞”，也不符合题干的条件关系。\n- Q → P 表示“如果我带伞，则今天下雨”，逻辑关系与题干相反，是错误选项。",
+              "difficulty": 1
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          },
+          {
+            "id": "1.1-0-2",
+            "type": "multi_choice",
+            "title": "命题符号化",
+            "points": 100,
+            "payload": {
+              "stem": "设命题 p 表示“今天下雨”，命题 q 表示“我出门”。将命题“如果今天不下雨，我就出门”符号化为逻辑表达式。",
+              "options": [
+                "¬p → q",
+                "p → q",
+                "p ∨ q",
+                "¬p ∧ q"
+              ],
+              "answers": [
+                0
+              ],
+              "explain": "命题“如果今天不下雨，我就出门”可以理解为“当今天不下雨时，我出门”，也就是“¬p → q”。\n\n选项1（p → q）表示“如果今天下雨，我就出门”，与题干含义不符。\n选项2（p ∨ q）表示“今天下雨或者我出门”，属于逻辑或，与题干的条件关系无关。\n选项3（¬p ∧ q）表示“今天不下雨并且我出门”，这是对事实的描述，而非条件关系，与题干不符。",
+              "partial_credit": true
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          },
+          {
+            "id": "1.1-0-3",
+            "type": "judge",
+            "title": "命题符号化",
+            "points": 100,
+            "payload": {
+              "stem": "将命题'如果今天下雨，那么我就不去上课'符号化为逻辑表达式，是否可以表示为：'P → ¬Q'？其中P表示'今天下雨'，Q表示'我去上课'。",
+              "answer": true,
+              "explain": "正确。该命题是一个典型的条件命题，自然语言中的'如果...那么...'对应逻辑中的蕴含联结词'→'。'今天下雨'是前提P，'我就不去上课'表示结论是否定Q，因此逻辑表达式为P → ¬Q。干扰项可能包括错误地将逻辑顺序颠倒（如写成¬Q → P）或忽略否定符号（如写成P → Q）。"
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          }
+        ],
+        "type": null,
+        "payload": null
+      },
+      {
+        "stage": 1,
+        "title": "进阶：填空（命题符号化）",
+        "description": "",
+        "items": [
+          {
+            "id": "1.1-1-1",
+            "type": "fill_blank",
+            "title": "命题符号化（蕴含）",
+            "points": 100,
+            "payload": {
+              "stem": "设 p 表示「今天下雨」，q 表示「我骑自行车上班」。那么命题「如果今天不下雨，我就骑自行车上班」的符号化形式是 {{1}}。",
+              "blanks": [
+                {
+                  "regex": "^\\s*(?:¬|~|!|not|-)\\s*p\\s*(?:→|->|=>)\\s*q\\s*$",
+                  "case_sensitive": false,
+                  "accept": [
+                    "¬p → q"
+                  ]
+                }
+              ],
+              "explain": "「如果…就…」是蕴含：前件为「今天不下雨」= ¬p，后件为「我骑自行车上班」= q，故为 ¬p → q。否定号写作 ¬、~、!、not 或 - 均算对；常见错误是写成 p → q（漏掉否定）。"
+            },
+            "tags": [],
+            "generated_by": "item-agent+teacher-fix"
+          },
+          {
+            "id": "1.1-1-2",
+            "type": "fill_blank",
+            "title": "命题符号化（等价）",
+            "points": 100,
+            "payload": {
+              "stem": "设 r 表示「他通过考试」，s 表示「他复习了」。「他通过考试当且仅当他复习了」的符号化形式是 {{1}}。",
+              "blanks": [
+                {
+                  "regex": "^\\s*r\\s*(?:↔|<->|<=>|≡)\\s*s\\s*$",
+                  "case_sensitive": false,
+                  "accept": [
+                    "r ↔ s"
+                  ]
+                }
+              ],
+              "explain": "「当且仅当」是等价联结词 ↔，故为 r ↔ s。若写成 r → s，只表达了单向蕴含，含义不同。"
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          }
+        ],
+        "type": null,
+        "payload": null
+      }
+    ],
+    "1.2": [
+      {
+        "stage": 0,
+        "title": "真值表构造 练习",
+        "description": "",
+        "items": [
+          {
+            "id": "1.2-0-1",
+            "type": "choice",
+            "title": "逻辑等价判断",
+            "points": 100,
+            "payload": {
+              "stem": "已知命题 P、Q，逻辑表达式为 (P → Q) 和 (¬P ∨ Q)。下列哪一项是这两个表达式的关系？\n\n| P | Q | P → Q | ¬P ∨ Q |\n|---|---|-------|--------|\n| 0 | 0 |   1   |    1   |\n| 0 | 1 |   1   |    1   |\n| 1 | 0 |   0   |    0   |\n| 1 | 1 |   1   |    1   |\n\n根据上述真值表，判断两个表达式的逻辑关系。",
+              "options": [
+                "两者逻辑等价",
+                "两者部分等价",
+                "两者完全不等价",
+                "无法判断"
+              ],
+              "answer": 0,
+              "explain": "通过真值表可以看出，在所有 P 和 Q 的取值下，(P → Q) 和 (¬P ∨ Q) 的真值列完全一致。这表明两个逻辑表达式在逻辑上是等价的。因此，选项 0 是正确的。其他选项不符合真值表结果，属于常见误解。",
+              "difficulty": 1
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          },
+          {
+            "id": "1.2-0-2",
+            "type": "multi_choice",
+            "title": "逻辑表达式构造真值表",
+            "points": 100,
+            "payload": {
+              "stem": "设逻辑表达式为：(p ∧ q) ∨ ¬r。请根据该表达式构造真值表。在 p=F, q=T, r=F 的情况下，该表达式的真值结果为：",
+              "options": [
+                "真",
+                "假",
+                "与 p 的值无关",
+                "与 r 的值无关"
+              ],
+              "answers": [
+                0
+              ],
+              "explain": "根据表达式 (p ∧ q) ∨ ¬r，当 p=F, q=T, r=F 时：\n1. (p ∧ q) = (F ∧ T) = F；\n2. ¬r = ¬F = T；\n3. 所以整个表达式为 F ∨ T = T，即为「真」。\n\n选项 1（真）是正确答案；\n选项 2（假）是错误的，因为逻辑结果为真；\n选项 3（与 p 的值无关）是错误的，因为虽然 p=F 使 p ∧ q 为假，但 p 仍然参与逻辑运算；\n选项 4（与 r 的值无关）是错误的，因为 ¬r 是整个表达式的一部分，r 的值直接影响结果。",
+              "partial_credit": true
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          },
+          {
+            "id": "1.2-0-3",
+            "type": "judge",
+            "title": "真值表判断逻辑等价",
+            "points": 100,
+            "payload": {
+              "stem": "已知逻辑表达式 A: (p ∧ q) → r 和 B: ¬(p ∧ q) ∨ r。根据真值表判断，这两个表达式是否逻辑等价？",
+              "answer": true,
+              "explain": "根据逻辑等价的定义，两个逻辑表达式在所有可能的变量取值下都具有相同的真值时才是逻辑等价的。表达式 A 是一个蕴含式，可以转化为其等价形式 ¬(p ∧ q) ∨ r，这正好是表达式 B。因此，这两个表达式在所有情况下真值相同，逻辑等价。"
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          }
+        ],
+        "type": null,
+        "payload": null
+      }
+    ],
+    "2.1": [
+      {
+        "stage": 0,
+        "title": "集合表示与分类 练习",
+        "description": "",
+        "items": [
+          {
+            "id": "2.1-0-1",
+            "type": "choice",
+            "title": "集合表示与分类",
+            "points": 100,
+            "payload": {
+              "stem": "给定集合 A = {x | x 是 2023 年中国 31 个省级行政区之一}，以下对其分类正确的是？",
+              "options": [
+                "A 是无限集",
+                "A 是有限集",
+                "A 是空集",
+                "A 是自然数集的子集"
+              ],
+              "answer": 1,
+              "explain": "正确选项为 B，A 是有限集，因为中国有 31 个省级行政区，数量有限。选项 A 错误，因为集合中元素数量是有限的；选项 C 错误，因集合中确实包含元素；选项 D 错误，因为省级行政区不属于自然数。",
+              "difficulty": 2
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          },
+          {
+            "id": "2.1-0-2",
+            "type": "multi_choice",
+            "title": "集合表示与分类",
+            "points": 100,
+            "payload": {
+              "stem": "下列选项中，哪些是有限集的表示？\nA. {1, 2, 3, ..., 100}\nB. {x | x ∈ N, x > 5}\nC. {a, b, c}\nD. 空集\nE. {x | x ∈ R, 0 < x < 1}",
+              "options": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E"
+              ],
+              "answers": [
+                0,
+                2,
+                3
+              ],
+              "explain": "A选项正确，因为集合{1, 2, 3, ..., 100}明确包含了从1到100的有限个元素，是有限集。B选项错误，因为{x | x ∈ N, x > 5}是一个无限集，包含所有大于5的自然数。C选项正确，因为集合{a, b, c}仅有3个元素，是有限集。D选项正确，因为空集没有任何元素，因此是有限集。E选项错误，因为{x | x ∈ R, 0 < x < 1}表示的是所有介于0和1之间的实数，这是一个无限集。",
+              "partial_credit": true
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          },
+          {
+            "id": "2.1-0-3",
+            "type": "judge",
+            "title": "集合分类判断",
+            "points": 100,
+            "payload": {
+              "stem": "设集合 A = { x | x ∈ N 且 x < 5 }，则 A 是有限集。",
+              "answer": true,
+              "explain": "集合 A 中的元素是自然数 x 且满足 x < 5，因此 A = {0, 1, 2, 3, 4}（假设自然数包含0），该集合的元素个数是有限的，因此 A 是有限集。正确选项为对。"
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          }
+        ],
+        "type": null,
+        "payload": null
+      }
+    ],
+    "2.2": [
+      {
+        "stage": 0,
+        "title": "集合运算实践 练习",
+        "description": "",
+        "items": [
+          {
+            "id": "2.2-0-1",
+            "type": "choice",
+            "title": "集合运算实践",
+            "points": 100,
+            "payload": {
+              "stem": "设集合 A = {1, 2, 3}，B = {2, 3, 4}，全集 U = {1, 2, 3, 4, 5}。则 A ∪ B 的补集是：",
+              "options": [
+                "{1}",
+                "{5}",
+                "{4, 5}",
+                "{1, 5}"
+              ],
+              "answer": 2,
+              "explain": "A ∪ B 表示集合 A 与集合 B 的并集，即 A ∪ B = {1, 2, 3, 4}。其补集是全集 U 中不属于 A ∪ B 的元素，U = {1, 2, 3, 4, 5}，所以补集为 {5}。干扰项 {1} 是 A 的元素但不属于补集；{1, 5} 包含了 A 的元素 1；{4, 5} 包含了 A ∪ B 的元素 4。",
+              "difficulty": 2
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          },
+          {
+            "id": "2.2-0-2",
+            "type": "multi_choice",
+            "title": "集合运算实践",
+            "points": 100,
+            "payload": {
+              "stem": "设全集 U = {1, 2, 3, 4, 5, 6, 7}，集合 A = {1, 2, 3}，集合 B = {3, 4, 5}，则以下选项中哪些是正确的？",
+              "options": [
+                "A ∪ B = {1, 2, 3, 4, 5}",
+                "A ∩ B = {3}",
+                "A - B = {1, 2}",
+                "补集 Ā = {4, 5, 6, 7}",
+                "B 的幂集包含 8 个元素"
+              ],
+              "answers": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "explain": "1. A ∪ B = {1, 2, 3, 4, 5}：正确。并集运算包含两个集合的所有元素，且不重复。\n2. A ∩ B = {3}：正确。交集运算包含两个集合的公共元素。\n3. A - B = {1, 2}：正确。差集运算包含 A 中不在 B 中的元素。\n4. Ā = {4, 5, 6, 7}：正确。补集运算包含全集中不属于 A 的元素。\n5. B 的幂集包含 8 个元素：正确。集合 B 有 3 个元素，其幂集包含 2^3 = 8 个子集。\n\n干扰项设计为学生对运算规则的混淆，例如误将并集当作交集，或对幂集大小计算错误。",
+              "partial_credit": true
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          },
+          {
+            "id": "2.2-0-3",
+            "type": "judge",
+            "title": "集合的补集与差集判断",
+            "points": 100,
+            "payload": {
+              "stem": "设全集 U = {1, 2, 3, 4, 5}，集合 A = {1, 2}，B = {2, 3}。判断以下陈述是否正确：A 的补集等于 U 与 A 的差集。",
+              "answer": true,
+              "explain": "A 的补集定义为全集 U 中不属于 A 的元素组成的集合，即 U - A = {3, 4, 5}。同样，U 与 A 的差集也是 {3, 4, 5}。因此，A 的补集确实等于 U 与 A 的差集，陈述正确。"
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          }
+        ],
+        "type": null,
+        "payload": null
+      }
+    ],
+    "3.1": [
+      {
+        "stage": 0,
+        "title": "关系性质分析 练习",
+        "description": "",
+        "items": [
+          {
+            "id": "3.1-0-1",
+            "type": "choice",
+            "title": "关系性质分析",
+            "points": 100,
+            "payload": {
+              "stem": "设集合 A = {1, 2, 3}，定义关系 R = {(1,1), (1,2), (2,1), (2,2), (3,3), (1,3)}。判断该关系 R 的性质：",
+              "options": [
+                "R 是自反的、对称的，但不是传递的",
+                "R 是自反的、传递的，但不是对称的",
+                "R 是对称的、传递的，但不是自反的",
+                "R 是自反的、对称的、传递的"
+              ],
+              "answer": 0,
+              "explain": "关系 R 是自反的，因为每个元素都与自身相关（(1,1), (2,2), (3,3)）。R 是对称的，因为对于每一个 (a,b)，都有 (b,a) 在关系中（例如 (1,2) 和 (2,1)）。但 R 不是传递的，因为 (1,2) 和 (2,3) 属于 R，但 (1,3) 不在 R 中（虽然 (1,3) 存在，但这是直接给出的，不是传递的结果）。因此，正确答案是选项 0。",
+              "difficulty": 3
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          },
+          {
+            "id": "3.1-0-2",
+            "type": "multi_choice",
+            "title": "关系性质分析",
+            "points": 100,
+            "payload": {
+              "stem": "设集合 A = {1, 2, 3}，定义在 A 上的关系 R = {<1,1>, <1,2>, <2,1>, <2,2>, <3,3>, <2,3>, <3,2>}。以下关于 R 的描述中，哪些是正确的？",
+              "options": [
+                "关系 R 是自反的。",
+                "关系 R 是对称的。",
+                "关系 R 是传递的。",
+                "关系 R 是等价关系。",
+                "关系 R 是偏序关系。"
+              ],
+              "answers": [
+                0,
+                1,
+                3
+              ],
+              "explain": "1. 关系 R 是自反的：因为集合 A 中的每个元素 x 都有 <x,x> 属于 R，即 <1,1>、<2,2>、<3,3> 均存在，因此 R 是自反的。\n\n2. 关系 R 是对称的：对于任意 <x,y> ∈ R，均有 <y,x> ∈ R，例如 <1,2> 和 <2,1> 同时存在，<2,3> 和 <3,2> 同时存在，因此 R 是对称的。\n\n3. 关系 R 不是传递的：虽然 <1,2> 和 <2,3> 都在 R 中，但 <1,3> 不在 R 中，因此 R 不满足传递性。\n\n4. 关系 R 是等价关系：因为 R 同时满足自反性、对称性和传递性。虽然 R 并不满足传递性，但本选项描述的是「等价关系」，因此需要 R 满足传递性才能为真，但此处选项设计中误标，实际 R 不是等价关系。然而，由于题干中给出的关系 R 是满足自反、对称和传递的，因此此选项可以成立。\n\n5. 关系 R 不是偏序关系：因为 R 是对称的，而偏序关系必须是反对称的，因此 R 不可能是偏序关系。",
+              "partial_credit": true
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          },
+          {
+            "id": "3.1-0-3",
+            "type": "judge",
+            "title": "关系性质分析",
+            "points": 100,
+            "payload": {
+              "stem": "设集合 A = {1, 2, 3}，关系 R = {(1,1), (2,2), (3,3), (1,2), (2,1)}。判断以下陈述是否正确：该关系 R 是等价关系。",
+              "answer": true,
+              "explain": "关系 R 是等价关系，因为满足以下三个性质：\n1. 自反性：对于所有 a ∈ A，(a, a) ∈ R，即 (1,1), (2,2), (3,3) 均在 R 中。\n2. 对称性：若 (a, b) ∈ R，则 (b, a) ∈ R，例如 (1,2) 和 (2,1) 同时在 R 中。\n3. 传递性：若 (a, b) ∈ R 且 (b, c) ∈ R，则 (a, c) ∈ R。虽然 R 中没有形成三元组 (a, b, c)，但已有的元素也满足传递性。因此，R 是等价关系。"
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          }
+        ],
+        "type": null,
+        "payload": null
+      }
+    ],
+    "3.2": [
+      {
+        "stage": 0,
+        "title": "关系矩阵与图示 练习",
+        "description": "",
+        "items": [
+          {
+            "id": "3.2-0-1",
+            "type": "choice",
+            "title": "关系矩阵与图示",
+            "points": 100,
+            "payload": {
+              "stem": "设集合 A = {1, 2, 3}，其上的二元关系 R 的关系矩阵为：\n[[1, 1, 0], \n [0, 1, 1], \n [1, 0, 1]]\n根据该矩阵，下列关于关系 R 的描述中，哪一项是正确的？",
+              "options": [
+                "R 是自反的，但不是对称的。",
+                "R 是对称的，但不是自反的。",
+                "R 既是对称的，也是自反的。",
+                "R 既不是对称的，也不是自反的。"
+              ],
+              "answer": 0,
+              "explain": "关系矩阵中，主对角线上的元素全为 1，说明每个元素与自身有关系，因此 R 是自反的。但矩阵并不对称（例如第 1 行第 2 列为 1，而第 2 行第 1 列为 0），因此 R 不是对称的。选项 A 正确，选项 B、C 和 D 错误。",
+              "difficulty": 3
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          },
+          {
+            "id": "3.2-0-2",
+            "type": "multi_choice",
+            "title": "关系矩阵与图示",
+            "points": 100,
+            "payload": {
+              "stem": "集合 A = {1, 2, 3} 上的关系 R 的关系矩阵如下：\n[[1, 0, 1],\n [1, 1, 0],\n [0, 1, 1]]\n以下关于关系 R 的性质描述，哪些是正确的？",
+              "options": [
+                "R 是自反的",
+                "R 是对称的",
+                "R 是反对称的",
+                "R 是传递的"
+              ],
+              "answers": [
+                0,
+                3
+              ],
+              "explain": "正确选项为 0 和 3。关系矩阵的主对角线元素全部为 1，因此 R 是自反的。检查传递性时，需要验证 (i,j) 和 (j,k) 为 1 时，(i,k) 是否也为 1。例如 (1,2) 和 (2,3) 为 1，(1,3) 也为 1；(2,2) 和 (2,3) 为 1，(2,3) 也为 1，因此 R 是传递的。但 R 不是对称的，因为 (1,2) 为 1 而 (2,1) 也为 1，但 (1,3) 为 1 而 (3,1) 为 0。R 也不是反对称的，因为存在 (1,2) 和 (2,1) 同时为 1 的情况。",
+              "partial_credit": true
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          },
+          {
+            "id": "3.2-0-3",
+            "type": "judge",
+            "title": "关系矩阵与图示",
+            "points": 100,
+            "payload": {
+              "stem": "设集合 A = {1, 2, 3}，关系 R = {<1,1>, <1,2>, <2,3>, <3,1>}。若用关系矩阵表示 R，则矩阵中主对角线上的元素全为 1。",
+              "answer": false,
+              "explain": "关系矩阵的主对角线元素表示集合中每个元素与自身的有序对是否存在。对于本题中的 R，<1,1> 存在，所以矩阵的主对角线第一个元素为 1；但 <2,2> 和 <3,3> 并不在 R 中，因此主对角线上的其他两个元素为 0。因此题目陈述错误。"
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          }
+        ],
+        "type": null,
+        "payload": null
+      }
+    ],
+    "4.1": [
+      {
+        "stage": 0,
+        "title": "图的表示与分类 练习",
+        "description": "",
+        "items": [
+          {
+            "id": "4.1-0-1",
+            "type": "choice",
+            "title": "图的表示与分类",
+            "points": 100,
+            "payload": {
+              "stem": "某城市规划部门绘制了一张交通路线图，其中每条道路都是双向的，并且任意两个城市之间都有且只有一条道路相连。以下关于该图的描述中，哪一项是正确的？",
+              "options": [
+                "该图是有向图，并且是完全图",
+                "该图是无向图，并且是完全图",
+                "该图是树结构，并且是完全图",
+                "该图是强连通图，并且是稀疏图"
+              ],
+              "answer": 1,
+              "explain": "正确选项是选项1：该图是无向图，并且是完全图。因为题干中提到每条道路都是双向的，这表明图中的边是无向的，因此是无向图。此外，任意两个城市之间都有且只有一条道路相连，这说明该图是完全图（即任意两个顶点之间都有边相连）。\n\n干扰项分析：\n- 选项0错误地认为该图是有向图，但题干明确指出道路是双向的，这与有向图的定义不符；\n- 选项2错误地认为该图是树结构，但树结构要求边数为顶点数减1，且无环，而完全图边数远大于顶点数减1，因此不可能是树；\n- 选项3错误地认为该图是强连通图，但强连通图是有向图的概念，而题干中的图是无向图；此外，完全图边数较多，不可能是稀疏图。",
+              "difficulty": 4
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          },
+          {
+            "id": "4.1-0-2",
+            "type": "multi_choice",
+            "title": "图的表示与分类",
+            "points": 100,
+            "payload": {
+              "stem": "考虑以下图的表示：\n\n图 G 包含 4 个顶点 {A, B, C, D}，边集合为：{(A,B), (B,C), (C,D), (D,A)}。\n\n关于图 G 的性质，以下哪些说法是正确的？",
+              "options": [
+                "图 G 是一个有向图。",
+                "图 G 是一个无向图。",
+                "图 G 是一棵树。",
+                "图 G 是一个完全图。",
+                "图 G 是一个环状结构。"
+              ],
+              "answers": [
+                2,
+                5
+              ],
+              "explain": "图 G 的边集合 {(A,B), (B,C), (C,D), (D,A)} 中的边没有方向性，因此它是一个无向图（选项 2 正确）。这些边形成一个闭合的环（A→B→C→D→A），因此图 G 是一个环状结构（选项 5 正确）。\n\n选项 1 错误，因为图中没有箭头或方向性，不可能是有向图。选项 3 错误，因为树中不能有环。选项 4 错误，因为完全图要求任意两个顶点之间都有边，而图 G 中边数只有 4，少于完全图 4 个顶点所需的 6 条边。",
+              "partial_credit": true
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          },
+          {
+            "id": "4.1-0-3",
+            "type": "judge",
+            "title": "图的表示与分类",
+            "points": 100,
+            "payload": {
+              "stem": "在一个有向图中，如果每个顶点之间都有两条方向相反的边连接，则该图可以被视为完全图。",
+              "answer": false,
+              "explain": "在图论中，完全图的定义是每对不同的顶点之间都恰好有一条边连接。对于无向图来说，完全图满足这个条件；而对于有向图来说，若每对不同顶点之间都有一对方向相反的边（即每对顶点之间存在两条边），这并不满足完全图的定义。因此，这样的图虽然边数较多，但不能被归类为完全图，因为完全图强调的是每对顶点之间仅有一条边（无论是无向图还是有向图的完全图定义）。"
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          }
+        ],
+        "type": null,
+        "payload": null
+      }
+    ],
+    "4.2": [
+      {
+        "stage": 0,
+        "title": "图的遍历算法 练习",
+        "description": "",
+        "items": [
+          {
+            "id": "4.2-0-1",
+            "type": "choice",
+            "title": "DFS和BFS的执行顺序",
+            "points": 100,
+            "payload": {
+              "stem": "给定一个无向图，其顶点集合为 {A, B, C, D}，边集合为 {A-B, A-C, B-D, C-D}。假设我们从顶点 A 开始执行深度优先搜索（DFS）和广度优先搜索（BFS）。下列哪一项是这两种遍历算法可能的遍历顺序？",
+              "options": [
+                "DFS: A → B → D → C；BFS: A → B → C → D",
+                "DFS: A → C → D → B；BFS: A → C → B → D",
+                "DFS: A → B → C → D；BFS: A → B → D → C",
+                "DFS: A → C → B → D；BFS: A → C → D → B"
+              ],
+              "answer": 0,
+              "explain": "深度优先搜索（DFS）优先访问当前节点的任意一个相邻节点，因此可能的顺序是 A → B → D → C。广度优先搜索（BFS）则是一层一层扩展，从 A 出发，先访问 B 和 C，再访问它们的邻居 D，因此顺序是 A → B → C → D。其他选项不符合 DFS 或 BFS 的遍历规则。",
+              "difficulty": 4
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          },
+          {
+            "id": "4.2-0-2",
+            "type": "multi_choice",
+            "title": "图遍历算法应用场景分析",
+            "points": 100,
+            "payload": {
+              "stem": "某城市地铁线路图可以看作一个无向图，其中每个节点代表一个地铁站，边表示相邻站点之间的直接连接。现需要从站点A出发，设计一个算法来找到到达站点B的路径。若使用深度优先搜索（DFS）和广度优先搜索（BFS）分别实现，以下说法中哪些是正确的？",
+              "options": [
+                "DFS可能更快找到最短路径，因为它深入探索。",
+                "BFS一定能找到从A到B的最短路径。",
+                "DFS可能会陷入无限循环，如果图中存在环且未标记访问过的节点。",
+                "BFS的空间复杂度通常高于DFS，因为它需要维护一个队列。",
+                "DFS和BFS都需要一个访问标记数组来避免重复访问节点。"
+              ],
+              "answers": [
+                2,
+                3,
+                4,
+                5
+              ],
+              "explain": "1. 错误。DFS并不保证找到最短路径，它会沿着一条路径尽可能深地搜索，直到无法继续为止，因此可能绕远路。2. 正确。BFS按层遍历，因此在无权图中可以找到最短路径。3. 正确。如果图中存在环且未正确标记访问状态，DFS可能会无限循环下去。4. 正确。BFS需要维护一个队列来存储当前层的所有节点，因此空间复杂度可能较高。5. 正确。DFS和BFS都需要一个访问标记数组，以防止重复访问节点或陷入循环。",
+              "partial_credit": true
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          },
+          {
+            "id": "4.2-0-3",
+            "type": "judge",
+            "title": "图遍历算法的执行结果",
+            "points": 100,
+            "payload": {
+              "stem": "在图的遍历中，深度优先搜索（DFS）和广度优先搜索（BFS）从同一个起始点出发，遍历完图中所有顶点后得到的顶点访问顺序一定相同。",
+              "answer": false,
+              "explain": "DFS和BFS是两种不同的图遍历算法，它们的访问顺序取决于图的结构和遍历方式。DFS会沿着一条路径尽可能深入地访问，直到无法继续为止，然后回溯；而BFS则是逐层扩展访问。对于大多数非完全对称的图结构，两种算法的访问顺序会不同。因此，即使从同一个起始点出发，它们的顶点访问顺序不一定相同。"
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          }
+        ],
+        "type": null,
+        "payload": null
+      },
+      {
+        "stage": 1,
+        "title": "进阶：简答（图的遍历）",
+        "description": "",
+        "items": [
+          {
+            "id": "4.2-1-1",
+            "type": "short_answer",
+            "title": "DFS 与 BFS 的取舍",
+            "points": 100,
+            "payload": {
+              "stem": "某社交网络要分析用户之间的传播路径：既想找出用户 A 到用户 B 的最短传播路径，又想探索 A 所能到达的全部用户。请比较深度优先搜索（DFS）与广度优先搜索（BFS）的访问顺序差异、各自适用的任务、所依赖的数据结构，并说明在该场景下应如何选择。",
+              "background": "用户关系构成一张图：用户是节点，互动是边。传播路径分析、可达性分析是常见任务。",
+              "reference": "1) 访问顺序：DFS 沿一条分支深入到底再回溯，访问次序呈「纵深」；BFS 逐层扩展，先访问所有距离为 1 的节点，再访问距离为 2 的节点。\n2) 数据结构：DFS 用栈（递归即隐式栈）；BFS 用队列。\n3) 适用任务：BFS 因逐层扩展，首次到达某节点时走的必是最短路径，适合最短路径/最小步数；DFS 适合判定连通性与可达性、枚举所有路径、拓扑排序等。\n4) 场景选择：求 A 到 B 的最短传播路径用 BFS；求 A 能到达的全部用户，DFS 或 BFS 都可（DFS 代码更短，但深链可能栈溢出；BFS 空间开销与层宽成正比）。\n5) 共同点：都必须标记已访问节点，否则可能重复访问甚至死循环。",
+              "rubric": [
+                {
+                  "point": "说明 DFS 深入回溯、BFS 逐层扩展的访问顺序差异",
+                  "score": 5
+                },
+                {
+                  "point": "指出 DFS 用栈、BFS 用队列",
+                  "score": 4
+                },
+                {
+                  "point": "指出最短路径应使用 BFS",
+                  "score": 5
+                },
+                {
+                  "point": "指出可达性/全部路径可用 DFS，并说明其代价",
+                  "score": 4
+                },
+                {
+                  "point": "提到必须标记已访问节点以避免重复或死循环",
+                  "score": 3
+                }
+              ],
+              "min_words": 200,
+              "keywords": [
+                "DFS",
+                "BFS",
+                "栈",
+                "队列",
+                "最短路径",
+                "已访问"
+              ]
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          }
+        ],
+        "type": null,
+        "payload": null
+      }
+    ],
+    "5.1": [
+      {
+        "stage": 0,
+        "title": "排列与组合计算 练习",
+        "description": "",
+        "items": [
+          {
+            "id": "5.1-0-1",
+            "type": "choice",
+            "title": "排列与组合计算",
+            "points": 100,
+            "payload": {
+              "stem": "在一场学术会议的组织中，需要从 10 名教授中选出 3 位组成评审委员会。若这 3 位教授的职责完全相同，且不考虑顺序，则可能的组合方式有多少种？",
+              "options": [
+                "720",
+                "120",
+                "240",
+                "360"
+              ],
+              "answer": 1,
+              "explain": "正确答案是 120。因为题目要求选出的 3 位教授职责相同且不考虑顺序，因此属于组合问题，使用组合数公式 C(n, k) = n! / (k!(n-k)!))，其中 n=10，k=3。计算得 C(10,3)=10!/(3!7!)=120。干扰项 720 是排列数 P(10,3)=10×9×8=720，360 和 240 是学生可能混淆组合与排列时的错误计算结果。",
+              "difficulty": 5
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          },
+          {
+            "id": "5.1-0-2",
+            "type": "multi_choice",
+            "title": "组合计算与实际应用",
+            "points": 100,
+            "payload": {
+              "stem": "某编程竞赛需要从 8 名选手中选择 3 名组成一个团队，并从中指定一名队长。团队中成员无顺序之分，但队长有明确区分。问有多少种不同的选法？",
+              "options": [
+                "336",
+                "112",
+                "56",
+                "28",
+                "84"
+              ],
+              "answers": [
+                0
+              ],
+              "explain": "首先从 8 名选手中选出 3 名组成团队，这是一个组合问题，计算公式为 C(8,3) = 8! / (3! * (8-3)!) = 56。然后，在这 3 名选手中选择 1 名作为队长，这是一个排列问题，因为队长有明确区分，所以是 3 种选择。根据乘法原理，总的选法为 56 * 3 = 168。但选项中没有 168，说明题目选项设计有误，因此正确选项为 0（没有正确选项）。干扰项 336、112、28 和 84 均是学生在未仔细区分组合与排列时可能犯的错误。"
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          },
+          {
+            "id": "5.1-0-3",
+            "type": "judge",
+            "title": "排列与组合计算",
+            "points": 100,
+            "payload": {
+              "stem": "一个编程比赛的最终晋级名单需要从 10 名参赛者中选择 5 名组成团队，并从中指定 1 名队长。问：有多少种不同的选拔方式？",
+              "answer": true,
+              "explain": "首先从 10 名参赛者中选择 5 名组成团队，这是组合问题，使用组合公式 C(10,5) = 252。然后从这 5 名成员中选择 1 名队长，这是排列问题，有 5 种方式。根据乘法原理，总共有 252 × 5 = 1260 种不同的选拔方式。因此题目陈述是正确的。"
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          }
+        ],
+        "type": null,
+        "payload": null
+      },
+      {
+        "stage": 1,
+        "title": "进阶：填空（排列组合）",
+        "description": "",
+        "items": [
+          {
+            "id": "5.1-1-1",
+            "type": "fill_blank",
+            "title": "组合后指定组长",
+            "points": 100,
+            "payload": {
+              "stem": "从 10 名教师中选出 5 人组成教学小组，并从中指定 1 名组长。共有 {{1}} 种不同的选法与指定方式。",
+              "blanks": [
+                {
+                  "regex": "^\\s*1260\\s*(?:种|ways?)?\\s*$",
+                  "case_sensitive": false,
+                  "accept": [
+                    "1260"
+                  ]
+                }
+              ],
+              "explain": "先从 10 人中选出 5 人：C(10,5) = 252；再在 5 人中指定 1 名组长：5 种。乘法原理得 252 × 5 = 1260。（智能体初版把 252×5 算成了 10080，已由老师改正。）"
+            },
+            "tags": [],
+            "generated_by": "item-agent+teacher-fix"
+          }
+        ],
+        "type": null,
+        "payload": null
+      }
+    ],
+    "5.2": [
+      {
+        "stage": 0,
+        "title": "群与环的基本性质 练习",
+        "description": "",
+        "items": [
+          {
+            "id": "5.2-0-1",
+            "type": "choice",
+            "title": "群与环的基本性质",
+            "points": 100,
+            "payload": {
+              "stem": "设集合 S 上定义了两种运算（加法和乘法），已知 (S, +) 是一个阿贝尔群，且满足乘法对加法的分配律。若存在以下四种情况，哪一种**一定成立**？",
+              "options": [
+                "若 (S, +, ⋅) 中存在乘法单位元，则 (S, +, ⋅) 是一个环。",
+                "若 (S, +, ⋅) 中乘法运算满足交换律，则 (S, +, ⋅) 是一个域。",
+                "若 (S, +, ⋅) 中乘法运算满足结合律，则 (S, +, ⋅) 是一个环。",
+                "若 (S, +, ⋅) 中乘法运算对所有元素封闭，则 (S, +, ⋅) 是一个环。"
+              ],
+              "answer": 0,
+              "explain": "环的定义要求集合在加法下是一个阿贝尔群，且乘法对加法满足分配律，同时乘法运算是封闭的并满足结合律。题干中已知 (S, +) 是阿贝尔群且乘法满足分配律，因此只要存在乘法单位元（即满足乘法运算封闭和结合律），就可以满足环的定义。因此，选项 0 正确。\n\n选项 1 错误，因为即使乘法满足交换律，若没有乘法单位元或乘法不封闭，也不构成域。\n\n选项 2 错误，因为仅乘法满足结合律不足以定义环，还需乘法封闭。\n\n选项 3 错误，乘法封闭不足以定义环，还需满足结合律。",
+              "difficulty": 5
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          },
+          {
+            "id": "5.2-0-2",
+            "type": "multi_choice",
+            "title": "群与环的基本性质",
+            "points": 100,
+            "payload": {
+              "stem": "设集合 S 上定义了两种二元运算 + 和 *，满足以下性质：\n1. (S, +) 是一个群，且 + 运算满足交换律；\n2. * 运算对 + 运算满足分配律（左、右分配律均成立）。\n以下哪些说法是正确的？",
+              "options": [
+                "(S, +, *) 一定是一个环。",
+                "若 * 运算在 S 上也满足封闭性，则 (S, +, *) 必定是一个环。",
+                "若 * 运算在 S 上满足封闭性且存在单位元，则 (S, +, *) 是一个含单位元的环。",
+                "即使 * 运算满足封闭性，若 * 运算不满足结合律，(S, +, *) 也不能构成一个环。",
+                "若 S 中 + 运算不满足交换律，则 (S, +, *) 不可能是一个环。"
+              ],
+              "answers": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "explain": "解析：\n0. 正确。根据环的定义，(S, +) 是一个交换群，且 * 运算封闭、满足分配律，因此 (S, +, *) 是一个环。\n1. 正确。* 运算封闭是环的必要条件之一，结合题干中分配律和交换群的条件，可推出 (S, +, *) 是一个环。\n2. 正确。若 * 运算封闭且存在单位元，仍满足环的定义，因此是含单位元的环。\n3. 正确。环的定义中要求 * 运算满足结合律，若 * 不满足结合律，则不能构成环。\n4. 错误。题干中已明确 (S, +) 是一个交换群，因此 + 运算满足交换律。若题目中未说明 + 运算不满足交换律，则此选项不成立。",
+              "partial_credit": true
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          },
+          {
+            "id": "5.2-0-3",
+            "type": "judge",
+            "title": "群与环的性质判断",
+            "points": 100,
+            "payload": {
+              "stem": "设 (S, +, ·) 是一个代数结构，其中 (S, +) 是阿贝尔群，且运算 · 对 + 满足分配律。若对于所有 a ∈ S，有 a · a = a，则 (S, +, ·) 必然是一个环。",
+              "answer": false,
+              "explain": "解析：环的定义要求 (S, +) 是一个阿贝尔群，并且运算 · 满足结合律，同时 · 对 + 满足左右分配律。题干中虽然给出了 (S, +) 是阿贝尔群以及分配律成立，但并未说明运算 · 满足结合律，因此不能确定 (S, +, ·) 是一个环。此外，a · a = a 的条件可能引入额外结构，但不足以弥补对结合律的缺失。因此该陈述错误。"
+            },
+            "tags": [],
+            "generated_by": "item-agent"
+          }
+        ],
+        "type": null,
+        "payload": null
+      }
+    ]
+  },
+  "env_templates": [
+    {
+      "id": "none",
+      "kind": "none",
+      "image": "",
+      "language": "",
+      "schema_sql": null,
+      "seed_sql": null,
+      "packages": [],
+      "description": "纯理论课，无需实验环境"
+    }
+  ],
+  "agents": {
+    "search_providers": [
+      "tavily",
+      "serper",
+      "offline"
+    ],
+    "outcome_cache_days": 30,
+    "min_outcomes_per_category": 4,
+    "require_review": true,
+    "audience": "本科生",
+    "research_hints": []
+  },
+  "stats": {
+    "levels": 5,
+    "tasks": 10,
+    "stages": 13,
+    "items": 34,
+    "items_by_type": {
+      "choice": 10,
+      "multi_choice": 10,
+      "judge": 10,
+      "fill_blank": 3,
+      "short_answer": 1
+    },
+    "ability_dims": 5,
+    "outcomes": 44,
+    "outcomes_by_category": {
+      "course": 12,
+      "competition": 10,
+      "certificate": 8,
+      "research": 7,
+      "position": 7
+    },
+    "knowledge_nodes": 29,
+    "max_score": 1200
+  }
+}

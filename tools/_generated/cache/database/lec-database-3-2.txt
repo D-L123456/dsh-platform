@@ -1,0 +1,38 @@
+<<<CONTENT>>>
+## 本节要解决的问题
+本节将学习如何使用SQL创建数据表，重点掌握常用数据类型的特性与选择依据，以及如何通过约束条件保证数据的完整性。我们将通过一个可重复执行的建表示例，演示主键、非空、默认值和自增等关键约束的实际应用。
+
+## 常用数据类型详解
+SQL支持多种数据类型以适应不同数据存储需求。数值类型包括INT（整数）、DECIMAL（精确小数）和FLOAT（近似小数）；字符类型主要有VARCHAR（变长字符串）和CHAR（定长字符串）；日期类型如DATE（年月日）和TIMESTAMP（含时分秒）；布尔类型BOOLEAN存储真/假值；JSON类型专门用于存储结构化JSON数据。选择类型时需考虑数据特征和存储效率，例如VARCHAR适合长度不定的文本，而CHAR适合长度固定的编码。
+
+## 完整性约束关键要素
+建表时可通过约束保证数据质量：PRIMARY KEY定义唯一标识每条记录的主键；NOT NULL确保字段必有值；DEFAULT为字段提供缺省值；AUTO_INCREMENT实现整数主键的自动递增。这些约束共同维护数据的正确性和一致性，例如主键防止重复记录，非空约束避免空值异常。
+
+## 可重复执行的建表语句
+实际应用中常需多次执行建表脚本而不报错，可通过"DROP TABLE IF EXISTS"语句先删除可能存在的表，再执行"CREATE TABLE"创建新表。这种模式保证了脚本的幂等性，特别适用于数据库初始化或测试环境重建。
+
+## 建表示例与解析
+```sql
+DROP TABLE IF EXISTS employees;
+CREATE TABLE employees (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    salary DECIMAL(10,2) DEFAULT 0.00,
+    active BOOLEAN DEFAULT TRUE,
+    profile JSON,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+此代码创建员工表：id为自增主键；name为必填变长字符串；salary默认为0的精确小数；active默认为真值的布尔字段；profile存储JSON数据；created_at自动记录时间戳。DROP/CREATE组合确保重复执行不冲突。
+
+## 易错点
+1. 混淆VARCHAR与CHAR：VARCHAR按实际长度存储，CHAR始终占用定义长度
+2. 自增字段必须为整数类型且通常设为主键
+3. JSON类型虽方便但查询效率低于结构化字段
+
+## 本节小结
+掌握建表语句结构和数据类型选择是数据库设计的基础，完整性约束是保证数据质量的关键手段，可重复执行脚本体现了工程实践中的可靠性设计。
+
+<<<QUIZ>>>
+Q|choice|以下哪种数据类型最适合存储用户昵称？|INT|VARCHAR(50)|BOOLEAN|DECIMAL(5,2)|1|VARCHAR适合变长字符串，昵称长度不固定
+Q|judge|建表语句中使用AUTO_INCREMENT的字段必须被定义为主键|false|自增字段通常作为主键，但并非语法强制要求

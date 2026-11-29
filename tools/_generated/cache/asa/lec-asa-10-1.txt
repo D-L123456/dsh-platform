@@ -1,0 +1,72 @@
+<<<CONTENT>>>
+## 什么是 LRU 缓存
+LRU（Least Recently Used）缓存是一种常用的缓存淘汰策略，其核心思想是当缓存空间不足时，优先淘汰最久未被使用的数据。在实际应用中，我们需要设计一个数据结构，能够高效地支持数据的快速访问和更新，同时保证在容量限制下自动淘汰最不常用的数据。
+
+## 为什么需要哈希表+双链表
+单纯使用哈希表虽然可以在 O(1) 时间内定位元素，但无法维护访问顺序；而单纯使用链表虽然可以维护顺序，但查找效率为 O(n)。因此，结合哈希表的快速查找和双链表的快速插入删除特性，我们可以在 O(1) 时间内完成 get 和 put 操作。哈希表存储键到链表节点的映射，双链表维护数据的访问顺序：最近访问的节点放在头部，最久未访问的节点放在尾部。
+
+## get 和 put 操作的实现
+get 操作首先通过哈希表检查键是否存在，若存在则将对应节点移动到链表头部并返回值；若不存在则返回 -1。put 操作需处理两种情况：如果键已存在，更新值并移动节点到头部；如果键不存在，创建新节点并添加到头部。若超出容量，则删除链表尾部节点，并在哈希表中移除对应键。
+
+## 代码示例
+```python
+class LRUCache:
+    class Node:
+        def __init__(self, key, val):
+            self.key = key
+            self.val = val
+            self.prev = None
+            self.next = None
+
+    def __init__(self, capacity):
+        self.cap = capacity
+        self.cache = {}
+        self.head = self.Node(0, 0)
+        self.tail = self.Node(0, 0)
+        self.head.next = self.tail
+        self.tail.prev = self.head
+
+    def get(self, key):
+        if key in self.cache:
+            node = self.cache[key]
+            self._remove(node)
+            self._add(node)
+            return node.val
+        return -1
+
+    def put(self, key, value):
+        if key in self.cache:
+            self._remove(self.cache[key])
+        node = self.Node(key, value)
+        self._add(node)
+        self.cache[key] = node
+        if len(self.cache) > self.cap:
+            lru = self.tail.prev
+            self._remove(lru)
+            del self.cache[lru.key]
+
+    def _remove(self, node):
+        p, n = node.prev, node.next
+        p.next, n.prev = n, p
+
+    def _add(self, node):
+        n = self.head.next
+        self.head.next = node
+        node.prev = self.head
+        node.next = n
+        n.prev = node
+```
+
+代码中，`_remove` 和 `_add` 方法负责维护双链表的顺序，确保最近访问的节点始终在头部。哈希表 `cache` 存储键与节点的映射，使得我们能够快速定位节点。
+
+## 易错点
+1. 在 put 操作中，如果键已存在，需要先移除旧节点再添加新节点，否则会导致链表节点重复。
+2. 删除节点时，除了从链表中移除，还必须同步删除哈希表中的对应键，否则会造成内存泄漏和数据不一致。
+3. 双链表的头尾哨兵节点可以简化边界条件的处理，避免空指针异常。
+
+## 本节小结
+LRU 缓存通过结合哈希表和双链表，实现了 O(1) 时间复杂度的 get 和 put 操作。哈希表用于快速查找，双链表用于维护访问顺序。当缓存达到容量上限时，自动淘汰最久未使用的数据。这种结构组合充分发挥了两种数据结构的优势，是工程实践中常见的高效设计。
+
+<<<QUIZ>>>
+Q|choice|LRU 缓存中，为什么需要同时使用哈希表和双链表？|哈希表用于存储键值对|双链表用于维护访问顺序|单独使用任一种结构无法同时实现 O(1) 的查找和顺序维护|哈希表用于快速查找，双链表用于快速插入删除|2|单独使用哈希表无法维护顺序，单独使用链表查找效率低。
+Q|judge|在 LRU 缓存中，当执行 put 操作且键已存在时，需要先移除旧节点再添加新节点到链表头部。|true|如果键已存在，直接更新值会导致链表节点重复，必须重新调整顺序。

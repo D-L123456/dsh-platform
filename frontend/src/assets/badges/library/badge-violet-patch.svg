@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C4B5FD"/><stop offset="1" stop-color="#6D28D9"/>
+    </linearGradient>
+    <radialGradient id="h" cx="0.34" cy="0.26" r="0.8">
+      <stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="ds" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".24"/>
+    </filter>
+  </defs>
+  <circle cx="64" cy="64" r="59" fill="url(#g)"/>
+  <circle cx="64" cy="64" r="59" fill="url(#h)"/>
+  <circle cx="64" cy="64" r="59" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3"/>
+  <circle cx="64" cy="64" r="49" fill="none" stroke="#fff" stroke-opacity=".26" stroke-width="1.5" stroke-dasharray="3 7"/>
+  <g transform="translate(64,64) scale(4.2) translate(-8,-8)" fill="#fff" filter="url(#ds)">
+    <path d="M10.067.87a2.89 2.89 0 0 0-4.134 0l-.622.638-.89-.011a2.89 2.89 0 0 0-2.924 2.924l.01.89-.636.622a2.89 2.89 0 0 0 0 4.134l.637.622-.011.89a2.89 2.89 0 0 0 2.924 2.924l.89-.01.622.636a2.89 2.89 0 0 0 4.134 0l.622-.637.89.011a2.89 2.89 0 0 0 2.924-2.924l-.01-.89.636-.622a2.89 2.89 0 0 0 0-4.134l-.637-.622.011-.89a2.89 2.89 0 0 0-2.924-2.924l-.89.01zm.287 5.984-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7 8.793l2.646-2.647a.5.5 0 0 1 .708.708"/>
+  </g>
+</svg>

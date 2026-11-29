@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>图2 · 能力图谱：三端协同构建与评估闭环</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:"Microsoft YaHei","PingFang SC",sans-serif; }
+  body { background:#e8eef7; padding:28px 0; }
+  .board { width:1600px; margin:0 auto; background:linear-gradient(180deg,#ffffff 0%,#f3f8ff 100%); border:1px solid #cfdef3; border-radius:14px; padding:30px 36px 26px; }
+  .title { text-align:center; font-size:34px; font-weight:800; color:#16325c; letter-spacing:2px; }
+  .subtitle { text-align:center; font-size:16px; color:#5b76a0; margin-top:8px; letter-spacing:1px; }
+  .cols { display:grid; grid-template-columns:1fr 1fr 1fr; gap:44px; margin-top:26px; }
+  .col { border:1.8px solid #1e50a2; border-radius:12px; background:#ffffff; padding:14px 14px 16px; }
+  .col.dashed { border-style:dashed; border-color:#2470c7; background:#f8fcff; }
+  .col-tag { text-align:center; font-size:21px; font-weight:800; color:#ffffff; background:#1e50a2; border-radius:8px; padding:9px 0; letter-spacing:3px; }
+  .col.dashed .col-tag { background:#2470c7; }
+  .col-note { text-align:center; font-size:12.5px; color:#6b83a8; margin-top:6px; }
+  .mod { margin-top:14px; }
+  .mod-head { background:#2b63b8; color:#ffffff; text-align:center; font-size:17px; font-weight:700; padding:7px 6px; border-radius:7px 7px 0 0; letter-spacing:1px; }
+  .mod-body { border:1.4px solid #b9cdee; border-top:none; border-radius:0 0 7px 7px; background:#eef4fd; padding:8px 10px; display:flex; flex-direction:column; gap:6px; }
+  .sub { background:#ffffff; border:1px solid #cfdef3; border-radius:5px; text-align:center; font-size:13.5px; color:#28486f; padding:5px 6px; line-height:1.45; }
+  .arr { width:2px; height:16px; background:#2b63b8; margin:8px auto 0; position:relative; }
+  .arr::after { content:""; position:absolute; left:-5px; bottom:-1px; border:6px solid transparent; border-top:8px solid #2b63b8; border-bottom:none; }
+  .loops { margin-top:24px; border:1.5px dashed #a9bedd; border-radius:10px; padding:12px 16px; background:#fbfdff; }
+  .loops-title { font-size:15px; font-weight:800; color:#16325c; letter-spacing:2px; margin-bottom:10px; }
+  .loop { display:flex; align-items:center; gap:12px; border-radius:8px; padding:8px 14px; margin-top:8px; border:1.6px solid; background:#ffffff; }
+  .loop .num { flex:none; width:28px; height:28px; border-radius:50%; color:#ffffff; font-size:17px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .loop .lname { flex:none; font-size:15.5px; font-weight:800; letter-spacing:1px; }
+  .loop .chain { font-size:14px; color:#33455f; line-height:1.5; }
+  .loop.red { border-color:#d2362c; } .loop.red .num { background:#d2362c; } .loop.red .lname { color:#d2362c; }
+  .loop.blue { border-color:#2470c7; } .loop.blue .num { background:#2470c7; } .loop.blue .lname { color:#2470c7; }
+  .loop.green { border-color:#1d8a4e; } .loop.green .num { background:#1d8a4e; } .loop.green .lname { color:#1d8a4e; }
+  .base { margin-top:22px; border:1.8px solid #1e50a2; border-radius:12px; background:#ffffff; padding:14px 18px; }
+  .brow { display:grid; grid-template-columns:96px 1fr; gap:14px; align-items:stretch; margin-top:12px; }
+  .brow:first-child { margin-top:0; }
+  .side { background:#1e50a2; color:#ffffff; border-radius:8px; display:flex; align-items:center; justify-content:center; text-align:center; font-size:16px; font-weight:800; letter-spacing:2px; padding:8px 6px; line-height:1.6; }
+  .cells { display:grid; gap:10px; }
+  .cell { background:#2b63b8; color:#ffffff; border-radius:7px; text-align:center; padding:9px 8px; font-size:14.5px; font-weight:700; line-height:1.5; }
+  .cell small { display:block; font-weight:400; font-size:12px; color:#d8e6fb; margin-top:3px; line-height:1.45; }
+  .cell.light { background:#eef4fd; color:#28486f; border:1.3px solid #b9cdee; font-weight:600; }
+  .cell.light small { color:#6b83a8; }
+  .cell.redtag { background:#d2362c; color:#ffffff; border:none; }
+  .cell.redtag small { color:#ffe0dc; }
+  .footer { margin-top:20px; text-align:center; font-size:23px; font-weight:800; color:#16325c; letter-spacing:2px; }
+</style>
+</head>
+<body>
+<div class="board">
+  <div class="title">能力图谱：三端协同构建与评估闭环</div>
+  <div class="subtitle">教师端定义能力 ｜ AI 智能体端提供提案 ｜ 学生端产出证据 —— 教师在每一个落盘环节握有最终权威</div>
+
+  <div class="cols">
+    <div class="col">
+      <div class="col-tag">教 师 端</div>
+      <div class="col-note">能力定义与教学调整的权威方</div>
+      <div class="mod">
+        <div class="mod-head">能力维度规划</div>
+        <div class="mod-body">
+          <div class="sub">4~10 个彼此正交的能力维度</div>
+          <div class="sub">动词化命名 · 可观测可测量</div>
+          <div class="sub">OBE 成果导向课程设计</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">挂接与权重确认</div>
+        <div class="mod-body">
+          <div class="sub">AI 挂接提案逐行确认</div>
+          <div class="sub">知识点—能力权重（0~1）</div>
+          <div class="sub">手动改挂 · 防环校验</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">教学调整优化</div>
+        <div class="mod-body">
+          <div class="sub">班级能力均值雷达 · 难点题排行</div>
+          <div class="sub">难点题一键生成变式</div>
+          <div class="sub">按班内容投放策略调整</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="col-tag">学 生 端</div>
+      <div class="col-note">证据产出与自主提升</div>
+      <div class="mod">
+        <div class="mod-head">闯关作答留痕</div>
+        <div class="mod-body">
+          <div class="sub">逐题作答证据采集</div>
+          <div class="sub">题型 · 难度 · 知识点 · 时间戳</div>
+          <div class="sub">SQL 实验题真实沙箱作答</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">能力画像认知</div>
+        <div class="mod-body">
+          <div class="sub">N 轴能力雷达（根须生长动画）</div>
+          <div class="sub">达标 / 未达标 / 未测评 三态呈现</div>
+          <div class="sub">知识图谱三态着色 · 成长回放</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">对标补齐学习</div>
+        <div class="mod-body">
+          <div class="sub">5C 目标匹配度查看</div>
+          <div class="sub">能力差距清单</div>
+          <div class="sub">补齐路径学习 → 再测验证</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col dashed">
+      <div class="col-tag">AI 智能体端</div>
+      <div class="col-note">只提案 · 不落盘 · 不越权</div>
+      <div class="mod">
+        <div class="mod-head">能力维度拆分</div>
+        <div class="mod-body">
+          <div class="sub">AbilityAgent 按课程内容拆分</div>
+          <div class="sub">正交性校验（杜绝维度包含关系）</div>
+          <div class="sub">输出维度描述与配色提案</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">语义挂接提案</div>
+        <div class="mod-body">
+          <div class="sub">识别「能力节点 vs 内容节点」</div>
+          <div class="sub">按节点语义给出挂接与权重理由</div>
+          <div class="sub">只提案不落盘 · 教师最终确认</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">5C 门槛映射</div>
+        <div class="mod-body">
+          <div class="sub">外部标准量化为能力门槛</div>
+          <div class="sub">门槛区间 40~92 · 权重 0.2~2.0</div>
+          <div class="sub">可达性校验（防不可达目标）</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="loops">
+    <div class="loops-title">三 大 闭 环</div>
+    <div class="loop red">
+      <div class="num">①</div><div class="lname">标准引入闭环</div>
+      <div class="chain">AI 端将 5C 外部标准映射为能力门槛 → 教师确认对齐课程目标 → 学生按外部标准而非「做完题」衡量达标</div>
+    </div>
+    <div class="loop blue">
+      <div class="num">②</div><div class="lname">画像反馈闭环</div>
+      <div class="chain">学生能力画像 → 目标调整 → 学习计划调整 → 补齐作答产生新证据 → 画像再次刷新</div>
+    </div>
+    <div class="loop green">
+      <div class="num">③</div><div class="lname">教学优化闭环</div>
+      <div class="chain">班级学情与难点榜 → 教师调整教学与投放 → 修订挂接与权重 → 能力图谱随教学实践持续校准</div>
+    </div>
+  </div>
+
+  <div class="base">
+    <div class="brow">
+      <div class="side">核心<br>模型</div>
+      <div class="cells" style="grid-template-columns:repeat(4,1fr);">
+        <div class="cell">猜测校正<small>蒙对率按题型固定：判断 0.50 · 单选 0.25 · 多选 0.10 · 代码 0</small></div>
+        <div class="cell">遗忘与重做衰减<small>遗忘系数 7/14/30 天分档 · 重做权重 1/(1+0.5(n−1))</small></div>
+        <div class="cell">Beta 后验更新<small>BKT-lite · 先验 0.10×2 · 逐题证据加权累积</small></div>
+        <div class="cell">图谱树权重聚合<small>沿 parent 链上溯能力根 · 权重逐级相乘</small></div>
+      </div>
+    </div>
+    <div class="brow">
+      <div class="side">关键<br>口径</div>
+      <div class="cells" style="grid-template-columns:repeat(3,1fr);">
+        <div class="cell redtag">三态判定：未测评 ≠ 0 分<small>无证据维度显示「未测评」，不参与达标统计</small></div>
+        <div class="cell light">逐题证据可追溯<small>每一分可拆到题目 · 知识点 · 变式来源</small></div>
+        <div class="cell light">任务—能力权重矩阵<small>知识点推导优先 · 存量矩阵回退</small></div>
+      </div>
+    </div>
+    <div class="brow">
+      <div class="side">课程<br>基座</div>
+      <div class="cells" style="grid-template-columns:repeat(4,1fr);">
+        <div class="cell light">数据库原理与应用 · 8 维<small>环境搭建 / 数据建模 / SQL操作 / 查询优化 / 业务封装 / 安全特性 / 性能调优 / 社区贡献</small></div>
+        <div class="cell light">兽医寄生虫学 · 5 维<small>寄生学基础 / 流行与免疫 / 人兽共患防控 / 病原鉴定 / 综合防治</small></div>
+        <div class="cell light">算法设计与分析 · 5 维<small>算法分析 / 问题求解 / 代码实现 / 排序技术 / 复杂度比较</small></div>
+        <div class="cell light">数据结构 · 4 维<small>线性结构 / 树形结构 / 图结构建模 / 高效结构设计与性能分析</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">能 力 图 谱 —— 可追溯的能力评估基础设施</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,131 @@
+/* DSH 通用数据动效层
+ *
+ * 动效语言参考「演示总入口 · 单文件」的两个标准样板：
+ *   claude-standards/chart     → bar-in（条从基线长出）、ln-in（描边画线）、fade-in（标注最后落）
+ *   claude-standards/component → anat-in（轻微缩放淡入）、calc(var(--i) * 70ms) 错峰
+ *   外壳层                     → comet / sweep / turn（流光与旋转）
+ * 这里只提炼「动效语言」，不搬任何页面内容、不引入第三方库。
+ *
+ * 约定：
+ * - 所有类名以 fx- 开头，keyframes 也加前缀，避免与各主题里的同名动画冲突。
+ * - 动效只在元素挂载时播放一次；列表用 v-for + :key 时已有元素不会重播。
+ * - 条形用 transform: scaleX 而非 width，避免和内联 width 绑定互相覆盖。
+ * - prefers-reduced-motion 下全部关闭；数字滚动由 FxNumber.vue 自行降级。
+ */
+
+:root {
+  --fx-ease: cubic-bezier(.2, .7, .1, 1);
+  --fx-dur: .5s;
+  --fx-stagger: 70ms;
+}
+
+@keyframes fx-fade { from { opacity: 0; } }
+@keyframes fx-rise { from { opacity: 0; transform: translateY(8px) scale(.985); } }
+@keyframes fx-pop { from { opacity: 0; transform: scale(.72); } }
+@keyframes fx-bar { from { transform: scaleX(0); } }
+@keyframes fx-ring { from { stroke-dashoffset: 1; } to { stroke-dashoffset: var(--fx-to, 0); } }
+/* 树根/枝条生长：path 需带 pathLength="1"，从起点向终点描边长出 */
+@keyframes fx-grow { from { stroke-dashoffset: 1; opacity: 0; } 25% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes fx-spin { to { transform: rotate(360deg); } }
+@keyframes fx-sweep { from { transform: translateX(-120%); } to { transform: translateX(320%); } }
+/* 智能体协作：来自 claude-standards/agent 的 ag-march / ag-pulse 语言。
+   path 均带 pathLength="1"，dash 周期也是 1，offset 一个周期＝沿整条线走一趟。 */
+/* dash 周期必须 > 线长（1），否则 offset 转一圈回到原点、看不出"飞过去"。
+   offset .1 → -1：短划线从起点前进入，沿整条线滑到终点外。 */
+@keyframes fx-march { from { stroke-dashoffset: .1; } to { stroke-dashoffset: -1; } }
+@keyframes fx-packet {
+  from { stroke-dashoffset: .12; opacity: 0; }
+  14% { opacity: 1; }
+  86% { opacity: 1; }
+  to { stroke-dashoffset: -1; opacity: 0; }
+}
+@keyframes fx-halo {
+  0% { transform: scale(.78); opacity: .6; }
+  70%, 100% { transform: scale(1.38); opacity: 0; }
+}
+
+/* 错峰入场：--fx-i 是序号，--fx-delay 是额外基准延迟 */
+.fx-fade,
+.fx-rise,
+.fx-pop {
+  animation: fx-fade var(--fx-dur) var(--fx-ease) both;
+  animation-delay: calc(var(--fx-i, 0) * var(--fx-stagger) + var(--fx-delay, 0ms));
+}
+.fx-rise { animation-name: fx-rise; }
+.fx-pop { animation-name: fx-pop; animation-duration: .42s; }
+
+/* 条形生长：挂在有确定宽度的进度条内层 */
+.fx-bar {
+  transform-origin: left center;
+  animation: fx-bar .8s var(--fx-ease) both;
+  animation-delay: calc(var(--fx-i, 0) * var(--fx-stagger) + var(--fx-delay, 120ms));
+}
+
+/* SVG 环形描边：circle 需带 pathLength="1"，--fx-to 为 1 - 比例 */
+.fx-ring {
+  stroke-dasharray: 1;
+  animation: fx-ring 1.1s var(--fx-ease) both;
+  animation-delay: var(--fx-delay, 180ms);
+}
+
+/* 树根描边生长：path 需带 pathLength="1"；--fx-i 错峰模拟先后长出 */
+.fx-grow {
+  stroke-dasharray: 1;
+  animation: fx-grow .65s var(--fx-ease) both;
+  animation-delay: calc(var(--fx-i, 0) * var(--fx-stagger, 70ms) + var(--fx-delay, 0ms));
+}
+
+.fx-spin { animation: fx-spin 9s linear infinite; }
+
+/* 连线上持续行进的短划线＝「这条通道正在传消息」 */
+.fx-march {
+  stroke-dasharray: .1 1;
+  animation: fx-march 1.15s linear infinite;
+}
+/* 单条消息飞点：短划线从起点滑到终点，:key 变化即可重播 */
+.fx-packet {
+  stroke-dasharray: .12 1;
+  animation: fx-packet .9s var(--fx-ease) both;
+}
+/* 节点活跃光环：SVG circle 需 transform-box: fill-box */
+.fx-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fx-halo 1.9s var(--fx-ease) infinite;
+}
+
+/* 进度条流光：宿主需可溢出隐藏；伪元素不占布局、不拦事件 */
+.fx-sweep { position: relative; overflow: hidden; }
+.fx-sweep::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; left: 0; width: 34%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .62), transparent);
+  animation: fx-sweep 1.6s linear infinite;
+  pointer-events: none;
+}
+
+/* 数字滚动：等宽数字避免逐帧宽度跳动 */
+.fx-num { font-variant-numeric: tabular-nums; }
+
+/* 全站开关：localStorage.dsh_motion = 'off' 时由 main.ts 给 html 加 data-fx="off" */
+html[data-fx='off'] .fx-fade,
+html[data-fx='off'] .fx-rise,
+html[data-fx='off'] .fx-pop,
+html[data-fx='off'] .fx-bar,
+html[data-fx='off'] .fx-ring,
+html[data-fx='off'] .fx-grow,
+html[data-fx='off'] .fx-spin,
+html[data-fx='off'] .fx-march,
+html[data-fx='off'] .fx-packet,
+html[data-fx='off'] .fx-halo { animation: none !important; }
+html[data-fx='off'] .fx-sweep::after { animation: none !important; display: none; }
+/* 关停时消息飞点不该留在半路：直接隐藏动态层，静态连线仍在 */
+html[data-fx='off'] .fx-packet { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-fade, .fx-rise, .fx-pop, .fx-bar, .fx-ring, .fx-grow, .fx-spin,
+  .fx-march, .fx-packet, .fx-halo { animation: none !important; }
+  .fx-sweep::after { animation: none !important; display: none; }
+  .fx-packet { display: none; }
+}

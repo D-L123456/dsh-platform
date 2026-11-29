@@ -1,0 +1,52 @@
+<<<CONTENT>>>
+## 二叉排序树的基本特性
+二叉排序树（BST）是一种特殊的二叉树结构，其核心特性是"左小右大"：对于任意节点，其左子树所有节点值均小于该节点值，右子树所有节点值均大于该节点值。这一特性使得BST的中序遍历结果必然是一个有序序列，这为高效查找提供了基础。通过比较目标值与当前节点值，我们可以快速决定搜索路径，实现平均时间复杂度为O(log n)的查找操作。
+
+## 插入删除操作与退化风险
+BST的插入操作遵循查找逻辑，找到合适位置后新建节点；删除操作则需区分三种情况：无子节点直接删除，有单子节点用子节点替代，有双子节点用后继节点替代。然而，当插入序列有序时（如连续插入1,2,3,4），BST会退化成链表结构，此时查找时间复杂度恶化至O(n)，完全丧失其效率优势。
+
+## AVL树的平衡机制
+为解决退化问题，AVL树通过平衡因子（左子树高度减右子树高度）维护平衡，要求每个节点的平衡因子绝对值不超过1。当插入或删除破坏平衡时，通过四种旋转操作调整：左旋（处理右右失衡）、右旋（处理左左失衡）、先右后左旋（处理右左失衡）、先左后右旋（处理左右失衡）。旋转操作能保证树高度始终维持在O(log n)级别。
+
+## 代码示例：BST插入与中序遍历
+```python
+class TreeNode:
+    def __init__(self, val):
+        self.val = val
+        self.left = None
+        self.right = None
+
+def insert_bst(root, val):
+    if not root:
+        return TreeNode(val)
+    if val < root.val:
+        root.left = insert_bst(root.left, val)
+    else:
+        root.right = insert_bst(root.right, val)
+    return root
+
+def inorder_traversal(root):
+    if root:
+        inorder_traversal(root.left)
+        print(root.val, end=' ')
+        inorder_traversal(root.right)
+
+# 测试代码
+root = None
+for num in [5, 3, 7, 1, 4]:
+    root = insert_bst(root, num)
+inorder_traversal(root)  # 输出：1 3 4 5 7
+```
+关键点说明：插入操作通过递归比较值大小选择左右子树路径，中序遍历通过左-根-右顺序输出，验证了BST的有序性。
+
+## 易错点
+1. 删除节点时未正确处理双子节点情况，导致树结构破坏
+2. 忽略AVL旋转后需要递归更新祖先节点平衡因子
+3. 误认为BST的查找效率总是O(log n)，未考虑退化情况
+
+## 本节小结
+BST通过左小右大规则实现有序存储和高效查找，但存在退化风险；AVL树通过平衡因子和旋转操作维持平衡，保证最坏情况下仍具对数级时间复杂度。两者是构建高效查找结构的重要基础。
+
+<<<QUIZ>>>
+Q|choice|二叉排序树的中序遍历结果具有什么特性？|完全无序|降序排列|升序排列|随机排列|2|BST的左小右大特性保证中序遍历结果为升序序列
+Q|judge|当向AVL树插入新节点后，所有节点的平衡因子绝对值必须不超过1|true|AVL树通过平衡因子约束和旋转操作维持平衡

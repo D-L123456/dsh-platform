@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>图6 · 岗位胜任力模型全景</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:"Microsoft YaHei","PingFang SC",sans-serif; }
+  body { background:#e8eef7; padding:28px 0; }
+  .board { width:1600px; margin:0 auto; background:linear-gradient(180deg,#ffffff 0%,#f3f8ff 100%); border:1px solid #cfdef3; border-radius:14px; padding:30px 36px 26px; }
+  .title { text-align:center; font-size:34px; font-weight:800; color:#16325c; letter-spacing:2px; }
+  .subtitle { text-align:center; font-size:16px; color:#5b76a0; margin-top:8px; letter-spacing:1px; }
+
+  .banner-row { display:flex; align-items:stretch; gap:12px; margin-top:22px; }
+  .loopnote { flex:none; width:34px; border-radius:9px; display:flex; align-items:center; justify-content:center; padding:10px 0; }
+  .loopnote span { writing-mode:vertical-rl; font-size:13.5px; font-weight:800; letter-spacing:4px; line-height:1; }
+  .loopnote small { display:block; writing-mode:vertical-rl; font-size:10.5px; letter-spacing:2px; margin-top:6px; line-height:1; }
+  .loopnote.l { border:1.6px solid #1d8a4e; background:#f2fbf5; }
+  .loopnote.l span { color:#1d8a4e; } .loopnote.l small { color:#57a97c; }
+  .loopnote.r { border:1.6px solid #d2362c; background:#fff8f7; }
+  .loopnote.r span { color:#d2362c; } .loopnote.r small { color:#e08a83; }
+  .banner { flex:1; background:linear-gradient(180deg,#1e50a2 0%,#2b63b8 100%); border-radius:12px; color:#ffffff; text-align:center; padding:16px 20px 14px; }
+  .banner .b1 { font-size:27px; font-weight:800; letter-spacing:6px; }
+  .banner .b2 { font-size:14px; color:#d8e6fb; margin-top:7px; letter-spacing:1px; }
+  .banner .b2 b { color:#ffffff; }
+
+  .legend { display:flex; justify-content:center; gap:26px; margin-top:14px; font-size:13px; color:#5b76a0; }
+  .legend b { font-weight:800; }
+  .legend .g { color:#1d8a4e; } .legend .r { color:#d2362c; } .legend .bl { color:#2470c7; }
+
+  .cols { display:grid; grid-template-columns:1fr 34px 1fr 34px 1fr 34px 1fr 34px 1fr; gap:6px; margin-top:16px; }
+  .col { border:1.8px solid #1e50a2; border-radius:12px; background:#ffffff; padding:10px 10px 12px; display:flex; flex-direction:column; }
+  .col-tag { text-align:center; font-size:16.5px; font-weight:800; color:#ffffff; background:#1e50a2; border-radius:8px; padding:8px 0; letter-spacing:2px; }
+  .col-tag small { display:block; font-size:11px; font-weight:400; color:#d8e6fb; letter-spacing:0; margin-top:3px; }
+  .mod { margin-top:10px; flex:1; }
+  .mod-head { background:#2b63b8; color:#ffffff; text-align:center; font-size:14px; font-weight:700; padding:6px 4px; border-radius:7px 7px 0 0; letter-spacing:1px; }
+  .mod-body { border:1.4px solid #b9cdee; border-top:none; border-radius:0 0 7px 7px; background:#eef4fd; padding:6px 7px; display:flex; flex-direction:column; gap:5px; }
+  .sub { background:#ffffff; border:1px solid #cfdef3; border-radius:5px; text-align:center; font-size:12px; color:#28486f; padding:4px 4px; line-height:1.45; }
+  .sub b { color:#16325c; }
+  .arr { width:2px; height:13px; background:#2b63b8; margin:7px auto 0; position:relative; }
+  .arr::after { content:""; position:absolute; left:-5px; bottom:-1px; border:6px solid transparent; border-top:8px solid #2b63b8; border-bottom:none; }
+  .down { margin-top:10px; text-align:center; }
+  .down i { display:inline-block; width:2px; height:14px; background:#2470c7; position:relative; }
+  .down i::after { content:""; position:absolute; left:-5px; bottom:-1px; border:6px solid transparent; border-top:8px solid #2470c7; border-bottom:none; }
+  .down small { display:block; font-size:10.5px; color:#2470c7; margin-top:2px; font-weight:700; }
+
+  .cross { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding-top:34px; }
+  .cross .garr { position:relative; width:22px; height:2.5px; background:#1d8a4e; }
+  .cross .garr::after { content:""; position:absolute; right:-7px; top:-5px; border:6px solid transparent; border-left:9px solid #1d8a4e; border-right:none; }
+  .cross .rboth { position:relative; width:22px; height:2.5px; background:#d2362c; }
+  .cross .rboth::before { content:""; position:absolute; left:-7px; top:-5px; border:6px solid transparent; border-right:9px solid #d2362c; border-left:none; }
+  .cross .rboth::after { content:""; position:absolute; right:-7px; top:-5px; border:6px solid transparent; border-left:9px solid #d2362c; border-right:none; }
+
+  .teams { margin-top:22px; border:1.8px dashed #2470c7; border-radius:12px; background:#f8fcff; padding:12px 16px 14px; }
+  .teams-head { display:flex; align-items:center; justify-content:space-between; }
+  .teams-head .t1 { font-size:17px; font-weight:800; color:#16325c; letter-spacing:2px; }
+  .teams-head .t2 { font-size:13px; color:#5b76a0; }
+  .teams-head .t2 b { color:#d2362c; }
+  .teamrow { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:10px; }
+  .team { border:1.6px solid #1e50a2; border-radius:9px; background:#ffffff; padding:8px 10px; }
+  .team .tn { text-align:center; background:#2b63b8; color:#ffffff; font-size:14.5px; font-weight:800; border-radius:6px; padding:6px 0; letter-spacing:2px; }
+  .team .tn small { font-weight:400; font-size:10.5px; color:#d8e6fb; letter-spacing:1px; margin-left:6px; }
+  .team .ts { margin-top:7px; text-align:center; font-size:11.5px; color:#28486f; line-height:1.6; }
+  .team .ts b { color:#16325c; }
+
+  .base { margin-top:16px; border:1.8px solid #1e50a2; border-radius:12px; background:#ffffff; padding:12px 16px 14px; }
+  .base-head { display:flex; align-items:center; justify-content:space-between; }
+  .base-head .t1 { font-size:17px; font-weight:800; color:#16325c; letter-spacing:2px; }
+  .base-head .t2 { font-size:13px; color:#5b76a0; }
+  .base-head .t2 b { color:#d2362c; }
+  .baserow { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-top:10px; }
+  .cell { background:#eef4fd; border:1.3px solid #b9cdee; border-radius:7px; text-align:center; padding:9px 8px; font-size:14px; font-weight:700; color:#28486f; line-height:1.5; }
+  .cell small { display:block; font-weight:400; font-size:11.5px; color:#6b83a8; margin-top:4px; line-height:1.5; }
+
+  .footer { margin-top:20px; text-align:center; font-size:23px; font-weight:800; color:#16325c; letter-spacing:2px; }
+</style>
+</head>
+<body>
+<div class="board">
+  <div class="title">岗位胜任力模型全景</div>
+  <div class="subtitle">一个模型管到底 ｜ 课 · 赛 · 证 · 研 · 岗五域同构联动，4 专家团 20 席位协作，三态口径全站唯一</div>
+
+  <div class="banner-row">
+    <div class="loopnote l"><span>教学提醒与优化</span><small>学情 → 教师调整</small></div>
+    <div class="banner">
+      <div class="b1">能力图谱（岗位胜任力模型）</div>
+      <div class="b2"><b>能力维度 · 权重 · 达成度口径</b> —— 全站唯一评分底座：BKT-lite 贝叶斯评估 · 三态口径 · 逐分可追溯</div>
+    </div>
+    <div class="loopnote r"><span>能力证据回填</span><small>作答 → 校准模型</small></div>
+  </div>
+
+  <div class="legend">
+    <span class="g">→ 能力点复用（五域共用同一套能力维度）</span>
+    <span class="r">↔ 证据互适（评审证据与学情证据双向校准）</span>
+    <span class="bl">▼ 目标驱动（外部目标 → 专家团 / 课程基座）</span>
+  </div>
+
+  <div class="cols">
+    <div class="col">
+      <div class="col-tag">课 · 课程域<small>平台主线 · 闯关 + 能力图谱承担</small></div>
+      <div class="mod">
+        <div class="mod-head">① 课程包构建</div>
+        <div class="mod-body">
+          <div class="sub">教材导入（md / docx / pdf）</div>
+          <div class="sub">OCR 分章抽节 · 章节知识点树</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">② 关卡任务配置</div>
+        <div class="mod-body">
+          <div class="sub">AI 按知识点出题 · 12 种题型插件</div>
+          <div class="sub">SQL 真实沙箱 · 教师审核放行</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">③ 闯关学情测评</div>
+        <div class="mod-body">
+          <div class="sub">蛇形关卡 · 逐题作答留痕</div>
+          <div class="sub">答错自动轮换同考点变式题</div>
+          <div class="sub"><b>BKT-lite 唯一评估引擎</b></div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">④ 课程目标达成</div>
+        <div class="mod-body">
+          <div class="sub">三态口径能力分 · 逐分可追溯</div>
+          <div class="sub">班级达标看板 · 难点榜</div>
+        </div>
+      </div>
+      <div class="down"><i></i><small>课程基座直接支撑</small></div>
+    </div>
+
+    <div class="cross">
+      <div class="garr"></div>
+      <div class="rboth"></div>
+    </div>
+
+    <div class="col">
+      <div class="col-tag">赛 · 竞赛域<small>竞赛专家团 5 席位</small></div>
+      <div class="mod">
+        <div class="mod-head">① 赛制情报</div>
+        <div class="mod-body">
+          <div class="sub">Scout 联网探查赛程 · 赛题</div>
+          <div class="sub"><b>每条结论必附来源 URL</b></div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">② 赛题拆解</div>
+        <div class="mod-body">
+          <div class="sub">能力点映射 · 任务权限挂接</div>
+          <div class="sub">对标门槛：OceanBase 85 / 80 / 75</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">③ 模拟演练</div>
+        <div class="mod-body">
+          <div class="sub">Examiner 组卷 · 逐题评分</div>
+          <div class="sub">Analyst 只读学情出差距</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">④ 竞赛目标达成</div>
+        <div class="mod-body">
+          <div class="sub">Judge 证据链评审 · 潜力评估</div>
+          <div class="sub"><b>评分独立口径 · 不出能力分</b></div>
+        </div>
+      </div>
+      <div class="down"><i></i><small>目标驱动 · 专家团会诊</small></div>
+    </div>
+
+    <div class="cross">
+      <div class="garr"></div>
+      <div class="rboth"></div>
+    </div>
+
+    <div class="col">
+      <div class="col-tag">证 · 认证域<small>认证专家团 5 席位</small></div>
+      <div class="mod">
+        <div class="mod-head">① 考纲情报</div>
+        <div class="mod-body">
+          <div class="sub">认证考务顾问联网探查</div>
+          <div class="sub">官方考纲直采 · 置信度分级</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">② 备考路径</div>
+        <div class="mod-body">
+          <div class="sub">考纲 → 本课能力维度映射</div>
+          <div class="sub">门槛 40~92 · 权重 0.2~2.0</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">③ 备考演练</div>
+        <div class="mod-body">
+          <div class="sub">口试主考官组卷 · 逐题评分</div>
+          <div class="sub">未测评维度显式标注不充数</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">④ 认证就绪度</div>
+        <div class="mod-body">
+          <div class="sub">就绪度评审 · 四项量规</div>
+          <div class="sub"><b>后端重算总分 · 独立口径</b></div>
+        </div>
+      </div>
+      <div class="down"><i></i><small>目标驱动 · 专家团会诊</small></div>
+    </div>
+
+    <div class="cross">
+      <div class="garr"></div>
+      <div class="rboth"></div>
+    </div>
+
+    <div class="col">
+      <div class="col-tag">研 · 科研域<small>科研专家团 5 席位</small></div>
+      <div class="mod">
+        <div class="mod-head">① 文献情报</div>
+        <div class="mod-body">
+          <div class="sub">文献课题 Scout 联网探查</div>
+          <div class="sub">文献动态 · 前沿方向</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">② 课题拆解</div>
+        <div class="mod-body">
+          <div class="sub">能力点映射 · 研究路径规划</div>
+          <div class="sub"><b>逐条带 source_urls</b></div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">③ 研究产出</div>
+        <div class="mod-body">
+          <div class="sub">开题主考官评审 · 证据链</div>
+          <div class="sub">会诊过程全落库可回放</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">④ 科研目标达成</div>
+        <div class="mod-body">
+          <div class="sub">科研潜质评审官出报告</div>
+          <div class="sub"><b>来源可溯 · 口径分标</b></div>
+        </div>
+      </div>
+      <div class="down"><i></i><small>目标驱动 · 专家团会诊</small></div>
+    </div>
+
+    <div class="cross">
+      <div class="garr"></div>
+      <div class="rboth"></div>
+    </div>
+
+    <div class="col">
+      <div class="col-tag">岗 · 岗位域<small>岗位专家团 5 席位</small></div>
+      <div class="mod">
+        <div class="mod-head">① 岗位情报</div>
+        <div class="mod-body">
+          <div class="sub">岗位 HR 联网探查</div>
+          <div class="sub">招聘任职要求采集</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">② 能力匹配</div>
+        <div class="mod-body">
+          <div class="sub">匹配度按维度权重加权</div>
+          <div class="sub">差距清单定位薄弱知识点</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">③ 模拟面试</div>
+        <div class="mod-body">
+          <div class="sub">五维度逐题评分</div>
+          <div class="sub">岗位认知 / 专业基础 / 实操情境</div>
+          <div class="sub">短板应对 / 职业规划</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">④ 胜任力评审</div>
+        <div class="mod-body">
+          <div class="sub">四项量规 · 总分后端重算</div>
+          <div class="sub"><b>提前锁定 · 提前培养</b></div>
+        </div>
+      </div>
+      <div class="down"><i></i><small>目标驱动 · 专家团会诊</small></div>
+    </div>
+  </div>
+
+  <div class="teams">
+    <div class="teams-head">
+      <div class="t1">5C 专家团（集群协作）</div>
+      <div class="t2"><b>1 Lead + 4 子智能体 × 4 团 = 20 席位</b> ｜ 课 · 由闯关与能力图谱直接承担，不设课程团</div>
+    </div>
+    <div class="teamrow">
+      <div class="team">
+        <div class="tn">竞赛团<small>COMPETITION</small></div>
+        <div class="ts"><b>Lead</b> 备赛教练 ｜ <b>Scout</b> 情报官 ｜ <b>Analyst</b> 学情分析 ｜ <b>Examiner</b> 答辩主考 ｜ <b>Judge</b> 潜力评审</div>
+      </div>
+      <div class="team">
+        <div class="tn">认证团<small>CERTIFICATE</small></div>
+        <div class="ts"><b>Lead</b> 备考规划 ｜ <b>Scout</b> 考务顾问 ｜ <b>Analyst</b> 就绪度分析 ｜ <b>Examiner</b> 口试主考 ｜ <b>Judge</b> 就绪度评审</div>
+      </div>
+      <div class="team">
+        <div class="tn">科研团<small>RESEARCH</small></div>
+        <div class="ts"><b>Lead</b> 科研导师 ｜ <b>Scout</b> 文献探查 ｜ <b>Analyst</b> 方向匹配 ｜ <b>Examiner</b> 开题主考 ｜ <b>Judge</b> 潜质评审</div>
+      </div>
+      <div class="team">
+        <div class="tn">岗位团<small>POSITION</small></div>
+        <div class="ts"><b>Lead</b> 职业导师 ｜ <b>Scout</b> 岗位 HR ｜ <b>Analyst</b> 能力匹配 ｜ <b>Examiner</b> 面试主考 ｜ <b>Judge</b> 胜任力评审</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="base">
+    <div class="base-head">
+      <div class="t1">课程基座（5C 目标库 · 资源包）</div>
+      <div class="t2">来源可溯目标 <b>36 + 65 条</b>（数据库课 / 兽医寄生虫学）· 每条带 provenance 来源 URL 与置信度</div>
+    </div>
+    <div class="baserow">
+      <div class="cell">课程包 COURSE<small>数据库原理与应用 · 数据结构 · 算法设计与分析 · 兽医寄生虫学</small></div>
+      <div class="cell">竞赛题包 COMPETITION<small>OceanBase 大赛 · 蓝桥杯 · ACM 入门 · 官方赛题直采</small></div>
+      <div class="cell">证书考纲 CERTIFICATE<small>官方考纲直采 · 门槛与权重映射能力维度</small></div>
+      <div class="cell">科研课题 RESEARCH<small>文献前沿 · 课题路径 · 逐条带来源</small></div>
+      <div class="cell">岗位画像 POSITION<small>招聘任职要求 · 胜任力门槛画像</small></div>
+    </div>
+  </div>
+
+  <div class="footer">同一个胜任力模型管到底 ｜ 课程分 · 目标门槛 · 专家团评审共用同一套能力维度与证据链</div>
+</div>
+</body>
+</html>

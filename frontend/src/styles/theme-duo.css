@@ -1,0 +1,1647 @@
+/**
+ * 游戏闯关主题：多邻国风（duo）。
+ *
+ * 不是换色，是整套设计语言切换：
+ *   1. 3D 立体按钮 —— 底部 4px 深色边，按压时下沉 2px 收边，模拟实体键程
+ *   2. 大圆角体系 —— 卡片 16px、按钮 12px、模态框 20px，全面圆润
+ *   3. 饱满进度条 —— 12px 高轨道，填充带顶部高光渐变
+ *   4. 撞色徽章 —— soft 实底 + deep 粗字，取消描线与印章形制
+ *   5. 白底画布 —— 页面纯白，组件用 2px 灰边分层，hover 才浮起
+ *
+ * 架构（与 book/journey 相同的两段式）：
+ *   第 1 段 变量层 —— 全套 token 覆写在 body[data-theme='duo']，
+ *         变量名与 book 对齐，旧别名（--paper-* / --pp-*）指向新 token，存量引用不断。
+ *   第 2 段 通用组件规则层 —— body[data-theme='duo'] 前缀（0,2,1）压过 scoped（0,2,0）。
+ *   第 3 段 闯关页深度定制 —— book 主题对 .pack-play.theme-book 的叠类规则（0,3,0）
+ *         在任何主题下都生效，本段用 body[data-theme='duo'] 叠加（0,4,1）压过。
+ *   第 4 段 各页面接管 —— 能力页 / 选课 / 排行榜 / 教师端 / 门户。
+ *
+ * 触发：body[data-theme='duo']
+ * 切换：localStorage.setItem('dsh_theme', 'duo') 后刷新（默认主题即 duo）
+ * 回退：localStorage.setItem('dsh_theme', 'book') 后刷新，本书不改动 book 一行
+ */
+
+/* ============================================================
+   第 1 段 · 变量层（duo 主题默认值）
+   ============================================================ */
+body[data-theme='duo'] {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  background: #ffffff !important;
+  color: var(--ink-900);
+  font-family: var(--font-sans);
+
+  /* ---- 底阶（白灰阶，多邻国画布） ---- */
+  --paper-50: #ffffff;
+  --paper-100: #fafafa;
+  --paper-200: #ffffff;
+  --paper-300: #f0f0f0;
+  --paper-400: #e5e5e5;   /* 招牌 2px 边框灰 */
+  --paper-500: #afafaf;
+  /* ---- 墨阶（暖灰，字重偏粗） ---- */
+  --ink-900: #3c3c3c;
+  --ink-700: #4b4b4b;
+  --ink-500: #777777;
+  --ink-400: #afafaf;
+  --ink-300: #e5e5e5;
+  /* ---- 品牌色：多邻国蓝（知识 / 选中 / 链接） ---- */
+  --brand: #1cb0f6;
+  --brand-soft: #ddf4ff;
+  --brand-deep: #1899d6;
+  --brand-rgb: 28, 176, 246;
+  /* ---- 行动色：多邻国绿（提交 / 正确 / 主按钮） ---- */
+  --seal: #58cc02;
+  --seal-deep: #58a700;
+  --seal-soft: #d7ffb8;
+  --seal-rgb: 88, 204, 2;
+  /* ---- 语义色 ---- */
+  --ok: #58cc02;
+  --ok-soft: #d7ffb8;
+  --warn: #ff9600;
+  --warn-soft: #fff0e0;
+  --danger: #ff4b4b;
+  --danger-soft: #ffdfe0;
+  --info: #1cb0f6;
+  --info-soft: #ddf4ff;
+  /* ---- 游戏化装饰色 ---- */
+  --gold: #ffc800;          /* 金币 / 经验 */
+  --gold-soft: #fff5cc;
+  --gold-rgb: 255, 200, 0;
+  --flame: #ff9600;         /* 连击火焰 */
+  --violet: #ce82ff;        /* 次要装饰 */
+  /* ---- rgba 通道 ---- */
+  --ok-rgb: 88, 204, 2;
+  --warn-rgb: 255, 150, 0;
+  --danger-rgb: 255, 75, 75;
+  --ink-rgb: 60, 60, 60;
+  /* ---- 圆角阶梯（全面放大） ---- */
+  --r-seal: 10px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 20px;
+  --r-pill: 999px;
+  /* ---- 阴影阶（默认极轻贴背景，hover 才浮起） ---- */
+  --shadow-1: 0 1px 2px rgba(60, 60, 60, 0.05);
+  --shadow-2: 0 6px 16px rgba(60, 60, 60, 0.08);
+  --shadow-3: 0 12px 32px rgba(60, 60, 60, 0.12);
+  --shadow-modal: 0 24px 60px rgba(60, 60, 60, 0.22);
+  --ring-focus: 0 0 0 3px rgba(var(--brand-rgb), 0.25);
+  --ring-seal: 0 0 0 3px rgba(var(--seal-rgb), 0.3);
+  /* ---- 3D 按钮键程 ---- */
+  --btn-depth: 4px;
+  --btn-depth-press: 2px;
+  /* ---- 间距 ---- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-12: 48px;
+  /* ---- 动效（弹性签名） ---- */
+  --dur-1: 120ms;
+  --dur-2: 180ms;
+  --dur-3: 300ms;
+  --dur-4: 600ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-std: ease;
+  /* ---- 字体栈（圆润无衬线，无外部字体依赖） ---- */
+  --font-sans: "Nunito", "Varela Round", -apple-system, BlinkMacSystemFont,
+    "PingFang SC", "Microsoft YaHei UI", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --font-serif: var(--font-sans);  /* 多邻国无衬线，衬线别名指向圆体 */
+
+  /* ---- 旧变量别名（存量引用不断） ---- */
+  --paper: var(--paper-200);
+  --paper-card: var(--paper-50);
+  --paper-line: var(--paper-400);
+  --paper-line-soft: var(--paper-300);
+  --paper-ink: var(--ink-900);
+  --paper-ink-2: var(--ink-700);
+  --paper-ink-3: var(--ink-400);
+  --paper-accent: var(--brand);
+  --paper-accent-soft: var(--brand-soft);
+  --paper-sans: var(--font-sans);
+  --paper-serif: var(--font-sans);
+  --paper-display: var(--font-sans);
+}
+
+/* ============================================================
+   第 1.5 段 · 元素级变量接管（关键！）
+   theme-studio-book.css 在 .theme-book.theme-book（0,2,0）上定义了全套
+   book 变量，PackPlay/Studio/TeacherHome 等根元素都带 theme-book 类，
+   会把 body 的 duo 变量截断在子树之外。
+   本段用 body[data-theme='duo'] .theme-book.theme-book（0,3,1）压过，
+   让带 theme-book 类的页面子树全部改用 duo 变量。
+   ============================================================ */
+body[data-theme='duo'] .theme-book.theme-book {
+  --paper-50: #ffffff;
+  --paper-100: #fafafa;
+  --paper-200: #ffffff;
+  --paper-300: #f0f0f0;
+  --paper-400: #e5e5e5;
+  --paper-500: #afafaf;
+  --ink-900: #3c3c3c;
+  --ink-700: #4b4b4b;
+  --ink-500: #777777;
+  --ink-400: #afafaf;
+  --ink-300: #e5e5e5;
+  --brand: #1cb0f6;
+  --brand-soft: #ddf4ff;
+  --brand-deep: #1899d6;
+  --brand-rgb: 28, 176, 246;
+  --seal: #58cc02;
+  --seal-deep: #58a700;
+  --seal-soft: #d7ffb8;
+  --seal-rgb: 88, 204, 2;
+  --ok: #58cc02;
+  --ok-soft: #d7ffb8;
+  --warn: #ff9600;
+  --warn-soft: #fff0e0;
+  --danger: #ff4b4b;
+  --danger-soft: #ffdfe0;
+  --info: #1cb0f6;
+  --info-soft: #ddf4ff;
+  --ok-rgb: 88, 204, 2;
+  --warn-rgb: 255, 150, 0;
+  --danger-rgb: 255, 75, 75;
+  --ink-rgb: 60, 60, 60;
+  --r-seal: 10px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 20px;
+  --r-pill: 999px;
+  --shadow-1: 0 1px 2px rgba(60, 60, 60, 0.05);
+  --shadow-2: 0 6px 16px rgba(60, 60, 60, 0.08);
+  --shadow-3: 0 12px 32px rgba(60, 60, 60, 0.12);
+  --shadow-modal: 0 24px 60px rgba(60, 60, 60, 0.22);
+  --ring-focus: 0 0 0 3px rgba(28, 176, 246, 0.25);
+  --ring-seal: 0 0 0 3px rgba(88, 204, 2, 0.3);
+  --font-sans: "Nunito", "Varela Round", -apple-system, BlinkMacSystemFont,
+    "PingFang SC", "Microsoft YaHei UI", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --font-serif: var(--font-sans);
+  --paper: var(--paper-200);
+  --paper-card: var(--paper-50);
+  --paper-line: var(--paper-400);
+  --paper-line-soft: var(--paper-300);
+  --paper-ink: var(--ink-900);
+  --paper-ink-2: var(--ink-700);
+  --paper-ink-3: var(--ink-400);
+  --paper-accent: var(--brand);
+  --paper-accent-soft: var(--brand-soft);
+  --paper-sans: var(--font-sans);
+  --paper-serif: var(--font-sans);
+  --paper-display: var(--font-sans);
+}
+
+/* 学生侧页面根容器大多自带深色/白色背景，让它透明，露出白底画布 */
+body[data-theme='duo'] #app > div:not(.pack-play):not([class*='theme-']) {
+  background-color: transparent;
+}
+body[data-theme='duo'] ::-webkit-scrollbar { width: 10px; height: 10px; }
+body[data-theme='duo'] ::-webkit-scrollbar-thumb {
+  background: var(--paper-400);
+  border-radius: var(--r-pill);
+  border: 2px solid #ffffff;
+}
+body[data-theme='duo'] ::-webkit-scrollbar-thumb:hover { background: var(--paper-500); }
+body[data-theme='duo'] ::-webkit-scrollbar-track { background: transparent; }
+
+/* ============================================================
+   第 2 段 · 通用组件规则层
+   前缀 body[data-theme='duo'] = 0,2,1 > scoped 的 0,2,0
+   ============================================================ */
+
+/* ---------- 焦点与键盘可达性：蓝色粗焦点环 ---------- */
+body[data-theme='duo'] input:focus-visible,
+body[data-theme='duo'] textarea:focus-visible,
+body[data-theme='duo'] select:focus-visible,
+body[data-theme='duo'] button:focus-visible,
+body[data-theme='duo'] a:focus-visible {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: var(--ring-focus);
+}
+body[data-theme='duo'] .st-primary:focus-visible,
+body[data-theme='duo'] .lv-primary:focus-visible,
+body[data-theme='duo'] .rv-primary:focus-visible,
+body[data-theme='duo'] .th-primary:focus-visible,
+body[data-theme='duo'] .cp-btn:focus-visible,
+body[data-theme='duo'] .pp-submit:focus-visible,
+body[data-theme='duo'] .pp-guide-go:focus-visible,
+body[data-theme='duo'] .pp-empty-go:focus-visible,
+body[data-theme='duo'] .st-node:focus-visible {
+  box-shadow: 0 var(--btn-depth) 0 var(--seal-deep), var(--ring-seal);
+}
+
+/* ---------- 按钮 · secondary 白钮（3D：2px 边 + 4px 底边，按压收边下沉） ---------- */
+body[data-theme='duo'] .pp-btn,
+body[data-theme='duo'] .pp-pager-btn,
+body[data-theme='duo'] .st-btn,
+body[data-theme='duo'] .lv-btn,
+body[data-theme='duo'] .rv-btn,
+body[data-theme='duo'] .db-btn,
+body[data-theme='duo'] .th-btn,
+body[data-theme='duo'] .cap-btn,
+body[data-theme='duo'] .page-btn {
+  background: var(--paper-50);
+  border: 2px solid var(--paper-400);
+  border-bottom-width: var(--btn-depth);
+  border-radius: var(--r-sm);
+  color: var(--ink-700);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  min-height: 36px;
+  padding: 6px 16px;
+  box-shadow: none;
+  transition: background var(--dur-1) var(--ease-std), border-color var(--dur-1) var(--ease-std),
+    color var(--dur-1) var(--ease-std), transform var(--dur-1) var(--ease-std),
+    border-bottom-width var(--dur-1) var(--ease-std);
+}
+body[data-theme='duo'] .pp-btn:hover:not(:disabled),
+body[data-theme='duo'] .pp-pager-btn:hover:not(:disabled),
+body[data-theme='duo'] .st-btn:hover:not(:disabled),
+body[data-theme='duo'] .lv-btn:hover:not(:disabled),
+body[data-theme='duo'] .rv-btn:hover:not(:disabled),
+body[data-theme='duo'] .db-btn:hover:not(:disabled),
+body[data-theme='duo'] .th-btn:hover:not(:disabled),
+body[data-theme='duo'] .cap-btn:hover:not(:disabled),
+body[data-theme='duo'] .page-btn:hover:not(:disabled) {
+  background: var(--paper-100);
+  border-color: var(--paper-500);
+  color: var(--ink-900);
+  transform: none;
+}
+body[data-theme='duo'] .pp-btn:active:not(:disabled),
+body[data-theme='duo'] .pp-pager-btn:active:not(:disabled),
+body[data-theme='duo'] .st-btn:active:not(:disabled),
+body[data-theme='duo'] .lv-btn:active:not(:disabled),
+body[data-theme='duo'] .rv-btn:active:not(:disabled),
+body[data-theme='duo'] .db-btn:active:not(:disabled),
+body[data-theme='duo'] .th-btn:active:not(:disabled),
+body[data-theme='duo'] .cap-btn:active:not(:disabled),
+body[data-theme='duo'] .page-btn:active:not(:disabled) {
+  background: var(--paper-100);
+  border-bottom-width: var(--btn-depth-press);
+  transform: translateY(2px);
+}
+body[data-theme='duo'] .pp-btn:disabled,
+body[data-theme='duo'] .pp-pager-btn:disabled,
+body[data-theme='duo'] .st-btn:disabled,
+body[data-theme='duo'] .lv-btn:disabled,
+body[data-theme='duo'] .rv-btn:disabled,
+body[data-theme='duo'] .db-btn:disabled,
+body[data-theme='duo'] .th-btn:disabled,
+body[data-theme='duo'] .cap-btn:disabled,
+body[data-theme='duo'] .page-btn:disabled {
+  background: var(--paper-300);
+  border-color: var(--paper-300);
+  border-bottom-width: 2px;
+  color: var(--ink-400);
+  cursor: not-allowed;
+}
+
+/* ---------- 按钮 · ghost 描边钮 ---------- */
+body[data-theme='duo'] .cp-btn-ghost,
+body[data-theme='duo'] .lv-type-btn,
+body[data-theme='duo'] .lv-plus,
+body[data-theme='duo'] .lv-task-move button,
+body[data-theme='duo'] .lv-task-del {
+  background: transparent;
+  border: 2px solid var(--paper-400);
+  border-radius: var(--r-sm);
+  color: var(--ink-500);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  transition: background var(--dur-1) var(--ease-std), border-color var(--dur-1) var(--ease-std),
+    color var(--dur-1) var(--ease-std);
+}
+body[data-theme='duo'] .cp-btn-ghost:hover:not(:disabled),
+body[data-theme='duo'] .lv-type-btn:hover:not(:disabled),
+body[data-theme='duo'] .lv-plus:hover:not(:disabled),
+body[data-theme='duo'] .lv-task-move button:hover:not(:disabled),
+body[data-theme='duo'] .lv-task-del:hover:not(:disabled) {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  color: var(--brand-deep);
+}
+
+/* ---------- 按钮 · primary 绿钮（签名件：实底 + 4px 深绿厚度边） ----------
+   studio-book 对 st/lv/rv-primary 有 background/color 的 !important 规则，
+   本组必须带 !important 才能压过。 */
+body[data-theme='duo'] .cp-btn,
+body[data-theme='duo'] .th-primary,
+body[data-theme='duo'] .st-primary,
+body[data-theme='duo'] .lv-primary,
+body[data-theme='duo'] .rv-primary,
+body[data-theme='duo'] .pp-empty-go {
+  background: var(--seal) !important;
+  border: none !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: 0 var(--btn-depth) 0 var(--seal-deep);
+  color: #ffffff !important;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  transition: filter var(--dur-1) var(--ease-std), transform var(--dur-1) var(--ease-std),
+    box-shadow var(--dur-1) var(--ease-std);
+}
+body[data-theme='duo'] .cp-btn:hover:not(:disabled),
+body[data-theme='duo'] .th-primary:hover:not(:disabled),
+body[data-theme='duo'] .st-primary:hover:not(:disabled),
+body[data-theme='duo'] .lv-primary:hover:not(:disabled),
+body[data-theme='duo'] .rv-primary:hover:not(:disabled),
+body[data-theme='duo'] .pp-empty-go:hover:not(:disabled) {
+  background: var(--seal) !important;
+  filter: brightness(1.06);
+  transform: none;
+}
+body[data-theme='duo'] .cp-btn:active:not(:disabled),
+body[data-theme='duo'] .th-primary:active:not(:disabled),
+body[data-theme='duo'] .st-primary:active:not(:disabled),
+body[data-theme='duo'] .lv-primary:active:not(:disabled),
+body[data-theme='duo'] .rv-primary:active:not(:disabled),
+body[data-theme='duo'] .pp-empty-go:active:not(:disabled) {
+  box-shadow: 0 0 0 var(--seal-deep) !important;
+  transform: translateY(var(--btn-depth));
+}
+body[data-theme='duo'] .cp-btn:disabled,
+body[data-theme='duo'] .th-primary:disabled,
+body[data-theme='duo'] .st-primary:disabled,
+body[data-theme='duo'] .lv-primary:disabled,
+body[data-theme='duo'] .rv-primary:disabled,
+body[data-theme='duo'] .pp-empty-go:disabled {
+  background: var(--paper-300) !important;
+  border-color: var(--paper-300) !important;
+  box-shadow: none;
+  color: var(--ink-400) !important;
+  cursor: not-allowed;
+}
+/* 闯关页引导主按钮：同款绿 3D */
+body[data-theme='duo'] .pp-guide-go {
+  background: var(--seal);
+  border: none;
+  border-radius: var(--r-sm);
+  box-shadow: 0 var(--btn-depth) 0 var(--seal-deep);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  transition: filter var(--dur-1) var(--ease-std), transform var(--dur-1) var(--ease-std),
+    box-shadow var(--dur-1) var(--ease-std);
+}
+body[data-theme='duo'] .pp-guide-go:hover:not(:disabled) { filter: brightness(1.06); }
+body[data-theme='duo'] .pp-guide-go:active:not(:disabled) {
+  box-shadow: 0 0 0 var(--seal-deep);
+  transform: translateY(var(--btn-depth));
+}
+body[data-theme='duo'] .pp-guide-go:disabled {
+  background: var(--paper-300);
+  box-shadow: none;
+  color: var(--ink-400);
+}
+
+/* ---------- 按钮 · danger（红 3D） ---------- */
+body[data-theme='duo'] .rv-danger {
+  background: var(--danger);
+  border: none;
+  border-radius: var(--r-sm);
+  box-shadow: 0 var(--btn-depth) 0 #d63a3a;
+  color: #ffffff;
+  font-weight: 800;
+  transition: filter var(--dur-1) var(--ease-std), transform var(--dur-1) var(--ease-std),
+    box-shadow var(--dur-1) var(--ease-std);
+}
+body[data-theme='duo'] .rv-danger:hover:not(:disabled) { filter: brightness(1.06); }
+body[data-theme='duo'] .rv-danger:active:not(:disabled) {
+  box-shadow: 0 0 0 #d63a3a;
+  transform: translateY(var(--btn-depth));
+}
+body[data-theme='duo'] .rv-danger.arming {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+/* ---------- 输入框（2px 边 + 大圆角，!important 压过 studio-book） ---------- */
+body[data-theme='duo'] input:not([type='checkbox']):not([type='radio']):not([type='range']),
+body[data-theme='duo'] textarea,
+body[data-theme='duo'] select {
+  background: var(--paper-50) !important;
+  border: 2px solid var(--paper-400) !important;
+  border-radius: var(--r-sm) !important;
+  color: var(--ink-900) !important;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 12px;
+}
+body[data-theme='duo'] textarea { line-height: 1.7; }
+body[data-theme='duo'] input:not([type='checkbox']):not([type='radio']):not([type='range']):hover,
+body[data-theme='duo'] textarea:hover,
+body[data-theme='duo'] select:hover {
+  border-color: var(--paper-500) !important;
+}
+body[data-theme='duo'] input:not([type='checkbox']):not([type='radio']):not([type='range']):focus,
+body[data-theme='duo'] textarea:focus,
+body[data-theme='duo'] select:focus {
+  border-color: var(--brand) !important;
+  box-shadow: var(--ring-focus) !important;
+  outline: none;
+}
+body[data-theme='duo'] input::placeholder,
+body[data-theme='duo'] textarea::placeholder {
+  color: var(--ink-400);
+  font-weight: 500;
+}
+
+/* ---------- 徽章（撞色 soft 实底 + deep 粗字） ---------- */
+body[data-theme='duo'] .cp-tag,
+body[data-theme='duo'] .pp-rr-tag,
+body[data-theme='duo'] .lv-tab-n,
+body[data-theme='duo'] .cap-chip,
+body[data-theme='duo'] .st-dirty,
+body[data-theme='duo'] .cp-stats span {
+  border-radius: var(--r-pill);
+  background: var(--brand-soft);
+  border: none;
+  color: var(--brand-deep);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  padding: 3px 10px;
+}
+body[data-theme='duo'] .pp-badge.ok {
+  background: var(--ok-soft);
+  border: none;
+  color: var(--seal-deep);
+  font-weight: 800;
+}
+body[data-theme='duo'] .pp-badge.warn {
+  background: var(--warn-soft);
+  border: none;
+  color: var(--warn);
+  font-weight: 800;
+}
+body[data-theme='duo'] .pp-chip.bad { color: var(--danger); }
+
+/* 序号徽记（题号 / 名次）：绿实底圆角块 */
+body[data-theme='duo'] .pp-task-id,
+body[data-theme='duo'] .qt-key,
+body[data-theme='duo'] .lv-q-no,
+body[data-theme='duo'] .cap-step-medal {
+  background: var(--seal);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--r-seal);
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+/* ---------- 进度条（饱满 12px 轨道 + 高光渐变填充） ---------- */
+body[data-theme='duo'] .cp-prog-bar,
+body[data-theme='duo'] .cap-dim-bar,
+body[data-theme='duo'] .c5-bar {
+  height: 12px;
+  border-radius: var(--r-pill);
+  background: var(--paper-300);
+  box-shadow: none;
+}
+body[data-theme='duo'] .cp-prog-fill,
+body[data-theme='duo'] .cap-dim-bar i,
+body[data-theme='duo'] .c5-bar i {
+  background: linear-gradient(180deg, #7ce22b 0%, var(--seal) 55%);
+  border-radius: var(--r-pill);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  transition: width var(--dur-4) var(--ease-pop);
+}
+
+/* ---------- 模态框（大圆角 + 弹性弹入） ---------- */
+body[data-theme='duo'] .cp-mask,
+body[data-theme='duo'] .th-mask,
+body[data-theme='duo'] .lv-mask,
+body[data-theme='duo'] .st-mask,
+body[data-theme='duo'] .pp-guide-mask {
+  background: rgba(var(--ink-rgb), 0.45);
+  backdrop-filter: blur(3px);
+}
+body[data-theme='duo'] .cp-modal,
+body[data-theme='duo'] .th-modal,
+body[data-theme='duo'] .lv-modal,
+body[data-theme='duo'] .st-modal,
+body[data-theme='duo'] .pp-guide-card {
+  background: var(--paper-50);
+  border: 2px solid var(--paper-400);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-modal);
+  animation: dsh-duo-modal-in var(--dur-3) var(--ease-pop);
+}
+@keyframes dsh-duo-modal-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+}
+
+/* ---------- 页面头（白底 + 2px 底边，替代双界栏） ---------- */
+body[data-theme='duo'] .pp-head,
+body[data-theme='duo'] .cp-head,
+body[data-theme='duo'] .th-head,
+body[data-theme='duo'] .st-head,
+body[data-theme='duo'] .lv-head,
+body[data-theme='duo'] .db-head,
+body[data-theme='duo'] .rv-head,
+body[data-theme='duo'] .cap-head,
+body[data-theme='duo'] .topbar {
+  background: var(--paper-50);
+  border-bottom: 2px solid var(--paper-400);
+  box-shadow: none;
+}
+body[data-theme='duo'] .pp-head {
+  min-height: 56px;
+  padding-top: 0;
+  padding-bottom: 0;
+  backdrop-filter: none;
+}
+body[data-theme='duo'] .topbar {
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-md);
+}
+/* 头部标题统一 800 粗字重 */
+body[data-theme='duo'] .pp-title,
+body[data-theme='duo'] .cp-title,
+body[data-theme='duo'] .th-title,
+body[data-theme='duo'] .st-course,
+body[data-theme='duo'] .lv-course,
+body[data-theme='duo'] .db-course,
+body[data-theme='duo'] .rv-course,
+body[data-theme='duo'] .cap-title h1,
+body[data-theme='duo'] .topbar-title {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink-900);
+  letter-spacing: 0.3px;
+}
+body[data-theme='duo'] .pp-sub,
+body[data-theme='duo'] .cp-sub,
+body[data-theme='duo'] .th-sub,
+body[data-theme='duo'] .st-sub,
+body[data-theme='duo'] .lv-sub,
+body[data-theme='duo'] .db-sub,
+body[data-theme='duo'] .rv-sub,
+body[data-theme='duo'] .topbar-sub,
+body[data-theme='duo'] .cap-sub {
+  color: var(--ink-400);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ---------- 卡片（白底 2px 边，默认贴背景，hover 浮起） ---------- */
+body[data-theme='duo'] .cp-card,
+body[data-theme='duo'] .th-card,
+body[data-theme='duo'] .db-card,
+body[data-theme='duo'] .rv-card,
+body[data-theme='duo'] .pp-glass,
+body[data-theme='duo'] .cap-card,
+body[data-theme='duo'] .lv-q,
+body[data-theme='duo'] .lv-match-card {
+  background: var(--paper-50);
+  border: 2px solid var(--paper-400);
+  border-radius: var(--r-md);
+  box-shadow: none;
+  transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out);
+}
+body[data-theme='duo'] .cp-card:hover,
+body[data-theme='duo'] .th-card:hover,
+body[data-theme='duo'] .db-card:hover,
+body[data-theme='duo'] .rv-card:hover,
+body[data-theme='duo'] .cap-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+  border-color: var(--paper-500);
+}
+
+/* ---------- 加载 / 错误 / 空状态 ---------- */
+body[data-theme='duo'] .pp-loading,
+body[data-theme='duo'] .cp-state,
+body[data-theme='duo'] .th-state,
+body[data-theme='duo'] .st-state,
+body[data-theme='duo'] .lv-state,
+body[data-theme='duo'] .db-state,
+body[data-theme='duo'] .rv-state,
+body[data-theme='duo'] .cap-loading {
+  background: var(--paper-100);
+  border: 2px solid var(--paper-400);
+  border-radius: var(--r-md);
+  padding: var(--sp-12) var(--sp-4);
+  color: var(--ink-500);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+body[data-theme='duo'] .pp-error,
+body[data-theme='duo'] .cp-error,
+body[data-theme='duo'] .th-err,
+body[data-theme='duo'] .st-err,
+body[data-theme='duo'] .lv-err,
+body[data-theme='duo'] .db-err,
+body[data-theme='duo'] .rv-err,
+body[data-theme='duo'] .cap-error {
+  background: var(--danger-soft);
+  border: 2px solid var(--danger);
+  border-radius: var(--r-md);
+  padding: var(--sp-12) var(--sp-4);
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+body[data-theme='duo'] .pp-empty,
+body[data-theme='duo'] .th-empty,
+body[data-theme='duo'] .rv-empty,
+body[data-theme='duo'] .lv-empty,
+body[data-theme='duo'] .lv-q-empty,
+body[data-theme='duo'] .db-empty {
+  padding: var(--sp-12) var(--sp-4);
+  color: var(--ink-500);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+/* 空状态图标：蓝软底圆角块 */
+body[data-theme='duo'] .pp-empty-icon,
+body[data-theme='duo'] .th-empty-icon,
+body[data-theme='duo'] .rv-empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--sp-3);
+  border: none;
+  border-radius: var(--r-md);
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 24px;
+}
+body[data-theme='duo'] .pp-empty-hint,
+body[data-theme='duo'] .rv-empty-hint {
+  color: var(--ink-500);
+  font-size: 12px;
+}
+
+/* ---------- 学情三档（soft 底 + 2px 同色边） ---------- */
+body[data-theme='duo'] .st-node {
+  background: var(--paper-50) !important;
+  border: 2px solid var(--paper-400) !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: none !important;
+}
+body[data-theme='duo'] .st-node.on {
+  border-color: var(--brand) !important;
+  background: var(--brand-soft) !important;
+  box-shadow: none !important;
+}
+body[data-theme='duo'] .lv-side-tab.on,
+body[data-theme='duo'] .lv-tab.on,
+body[data-theme='duo'] .lv-level-chip.on,
+body[data-theme='duo'] .lv-task.on {
+  background: var(--brand-soft) !important;
+  border-color: var(--brand) !important;
+  color: var(--brand-deep) !important;
+  box-shadow: none !important;
+}
+body[data-theme='duo'] .lv-side-tab,
+body[data-theme='duo'] .lv-tab,
+body[data-theme='duo'] .lv-level-chip {
+  background: var(--paper-50) !important;
+  border: 2px solid var(--paper-400) !important;
+  border-radius: var(--r-sm) !important;
+  color: var(--ink-500) !important;
+  font-weight: 700;
+}
+body[data-theme='duo'] .st-canvas {
+  background: var(--paper-200) !important;
+  background-image: radial-gradient(circle at 1px 1px, var(--paper-400) 1px, transparent 0) !important;
+  background-size: 22px 22px !important;
+}
+body[data-theme='duo'] .st-node.m-good {
+  border-color: var(--ok) !important;
+  border-width: 2px !important;
+  background: var(--ok-soft) !important;
+  box-shadow: none !important;
+}
+body[data-theme='duo'] .st-node.m-watch {
+  border-color: var(--warn) !important;
+  border-width: 2px !important;
+  background: var(--warn-soft) !important;
+  box-shadow: none !important;
+}
+body[data-theme='duo'] .st-node.m-weak {
+  border-color: var(--danger) !important;
+  border-width: 2px !important;
+  background: var(--danger-soft) !important;
+  box-shadow: none !important;
+}
+body[data-theme='duo'] .smb-good { background: var(--ok-soft); color: var(--seal-deep); font-weight: 800; }
+body[data-theme='duo'] .smb-watch { background: var(--warn-soft); color: var(--warn); font-weight: 800; }
+body[data-theme='duo'] .smb-weak { background: var(--danger-soft); color: var(--danger); font-weight: 800; }
+
+/* ---------- 动效纪律：prefers-reduced-motion 下关闭装饰动画 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body[data-theme='duo'] .pp-aurora span,
+  body[data-theme='duo'] .pp-confetti span,
+  body[data-theme='duo'] .pp-result-stars span,
+  body[data-theme='duo'] .logo-pulse,
+  body[data-theme='duo'] .portal-logo-ring {
+    animation: none !important;
+  }
+}
+
+/* ---------- 选课中心区块标题 ---------- */
+body[data-theme='duo'] .cp-brand,
+body[data-theme='duo'] .cap-cat {
+  color: var(--ink-900);
+  font-family: var(--font-sans);
+  font-weight: 800;
+}
+body[data-theme='duo'] .cp-block-head h2 {
+  color: var(--ink-900);
+  border-left: 6px solid var(--seal);
+  border-radius: 3px;
+  padding-left: var(--sp-3);
+  font-weight: 800;
+}
+body[data-theme='duo'] .cp-block-sub,
+body[data-theme='duo'] .cp-desc {
+  color: var(--ink-400);
+  font-weight: 600;
+}
+
+/* ============================================================
+   第 3 段 · 闯关页深度定制（pack-play）
+   book 对 .pack-play.theme-book 的叠类规则（0,3,0）在全主题生效，
+   本段 body[data-theme='duo'] 叠加前缀 = 0,4,1 压过。
+   ============================================================ */
+
+body[data-theme='duo'] .pack-play.theme-book.theme-book {
+  /* 接管闯关页自身主题变量 —— 所有用 var() 的元素自动换色 */
+  --pp-bg: #ffffff;
+  --pp-panel: var(--paper-50);
+  --pp-line: var(--paper-400);
+  --pp-text: var(--ink-900);
+  --pp-dim: var(--ink-400);
+  --pp-green: var(--seal);
+  --pp-cyan: var(--brand);
+  --pp-gold: var(--gold);
+  --pp-violet: var(--violet);
+  --pp-shadow: var(--shadow-1);
+  --pp-green-rgb: var(--seal-rgb);
+  --pp-gold-rgb: var(--gold-rgb);
+  --pp-red-rgb: var(--danger-rgb);
+
+  background: #ffffff !important;
+  font-family: var(--font-sans);
+  color: var(--ink-900);
+}
+
+/* 白底画布不需要极光 */
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-aurora { display: none; }
+
+/* ---------- 顶栏 ---------- */
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-topbar,
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-head {
+  background: var(--paper-50) !important;
+  border-bottom: 2px solid var(--paper-400) !important;
+  box-shadow: none !important;
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-title {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  color: var(--ink-900);
+  letter-spacing: 0.3px;
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-sub { color: var(--ink-400); font-weight: 600; }
+
+/* ---------- 侧栏 ---------- */
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-side {
+  background: var(--paper-50);
+  border-right: 2px solid var(--paper-400);
+  box-shadow: none;
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-tab {
+  border: none;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink-500);
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-tab.on {
+  color: var(--brand-deep);
+  background: var(--brand-soft);
+}
+
+/* ---------- 阶段页签（圆角厚指示） ---------- */
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-stage-tab {
+  border-radius: var(--r-sm);
+  border: 2px solid transparent;
+  background: transparent;
+  color: var(--ink-500);
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-stage-tab:hover {
+  background: var(--paper-100);
+  transform: none;
+  color: var(--ink-900);
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-stage-tab.active {
+  background: var(--brand-soft);
+  color: var(--brand-deep);
+  border-color: var(--brand);
+  box-shadow: none;
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-stage-dot {
+  background: var(--paper-400);
+  box-shadow: none;
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-stage-tab.active .pp-stage-dot {
+  background: var(--brand);
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-stage-tab.done .pp-stage-dot {
+  background: var(--seal);
+}
+
+/* ---------- 题目卡片 ---------- */
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-items { gap: var(--sp-4); }
+body[data-theme='duo'] .pack-play.theme-book.theme-book .qt-bg,
+body[data-theme='duo'] .pack-play.theme-book.theme-book .qt-card,
+body[data-theme='duo'] .pack-play.theme-book.theme-book [class*="qt-wrap"] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .qt {
+  background: var(--paper-50) !important;
+  border: 2px solid var(--paper-400) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: none !important;
+}
+
+/* 题干：粗字重 */
+body[data-theme='duo'] .pack-play.theme-book.theme-book .qt-stem {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.7;
+  color: var(--ink-900);
+  letter-spacing: 0.2px;
+}
+
+/* 题型标题 / 分值 */
+body[data-theme='duo'] .pack-play.theme-book.theme-book .qt-title,
+body[data-theme='duo'] .pack-play.theme-book.theme-book .qt-head {
+  color: var(--ink-400);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  background: transparent;
+  border: none;
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .qt-points {
+  color: var(--gold);
+  background: var(--gold-soft);
+  border: none;
+  border-radius: var(--r-pill);
+  font-weight: 800;
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .qt-badge {
+  background: var(--brand-soft);
+  border: none;
+  color: var(--brand-deep);
+  border-radius: var(--r-pill);
+  font-weight: 800;
+}
+
+/* ---------- 选项（白底 2px 边，三态撞色 + 厚度） ---------- */
+body[data-theme='duo'] .pack-play.theme-book.theme-book .qt-option {
+  background: var(--paper-50);
+  border: 2px solid var(--paper-400);
+  border-bottom-width: var(--btn-depth);
+  border-radius: var(--r-sm);
+  padding: 12px 14px;
+  margin-bottom: var(--sp-2);
+  color: var(--ink-700);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background var(--dur-1), border-color var(--dur-1), transform var(--dur-1),
+    border-bottom-width var(--dur-1);
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .qt-option:hover:not(:disabled) {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  transform: none;
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .qt-option.selected {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  color: var(--brand-deep);
+  box-shadow: none;
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .qt-option.ok {
+  background: var(--ok-soft);
+  border-color: var(--seal);
+  color: var(--seal-deep);
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .qt-option.bad {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .qt-option:active:not(:disabled) {
+  border-bottom-width: var(--btn-depth-press);
+  transform: translateY(2px);
+}
+
+/* 选项前的字母徽章 */
+body[data-theme='duo'] .pack-play.theme-book.theme-book .qt-option > span:first-child,
+body[data-theme='duo'] .pack-play.theme-book.theme-book .qt-option::before {
+  background: var(--paper-300) !important;
+  border: none !important;
+  border-radius: var(--r-seal) !important;
+  color: var(--ink-500) !important;
+  font-family: var(--font-sans) !important;
+  font-style: normal;
+  font-weight: 800;
+  box-shadow: none !important;
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .qt-option.selected > span:first-child,
+body[data-theme='duo'] .pack-play.theme-book.theme-book .qt-option.selected::before {
+  background: var(--brand) !important;
+  color: #ffffff !important;
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .qt-option.ok > span:first-child,
+body[data-theme='duo'] .pack-play.theme-book.theme-book .qt-option.ok::before {
+  background: var(--seal) !important;
+  color: #ffffff !important;
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .qt-option.bad > span:first-child,
+body[data-theme='duo'] .pack-play.theme-book.theme-book .qt-option.bad::before {
+  background: var(--danger) !important;
+  color: #ffffff !important;
+}
+
+/* ---------- 闯关页按钮 ---------- */
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-btn,
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-pager-btn {
+  background: var(--paper-50);
+  border: 2px solid var(--paper-400);
+  border-bottom-width: var(--btn-depth);
+  border-radius: var(--r-sm);
+  color: var(--ink-700);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  box-shadow: none;
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-btn:hover,
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-pager-btn:hover:not(:disabled) {
+  background: var(--paper-100);
+  border-color: var(--paper-500);
+  color: var(--ink-900);
+  transform: none;
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-btn:active:not(:disabled),
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-pager-btn:active:not(:disabled) {
+  border-bottom-width: var(--btn-depth-press);
+  transform: translateY(2px);
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-btn-ghost {
+  background: transparent !important;
+  border: 2px solid var(--paper-400) !important;
+  color: var(--ink-500) !important;
+  border-radius: var(--r-sm) !important;
+  font-weight: 700;
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-btn-ghost:hover {
+  background: var(--brand-soft) !important;
+  border-color: var(--brand) !important;
+  color: var(--brand-deep) !important;
+}
+
+/* 提交按钮：绿 3D 大钮 */
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-submit,
+body[data-theme='duo'] .pack-play.theme-book.theme-book button[class*="submit"],
+body[data-theme='duo'] .pack-play.theme-book.theme-book .qt-btn {
+  background: var(--seal) !important;
+  border: none !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: 0 var(--btn-depth) 0 var(--seal-deep) !important;
+  color: #ffffff !important;
+  font-family: var(--font-sans) !important;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transition: filter var(--dur-1), transform var(--dur-1), box-shadow var(--dur-1);
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-submit:hover:not(:disabled),
+body[data-theme='duo'] .pack-play.theme-book.theme-book button[class*="submit"]:hover:not(:disabled),
+body[data-theme='duo'] .pack-play.theme-book.theme-book .qt-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-submit:active:not(:disabled),
+body[data-theme='duo'] .pack-play.theme-book.theme-book button[class*="submit"]:active:not(:disabled),
+body[data-theme='duo'] .pack-play.theme-book.theme-book .qt-btn:active:not(:disabled) {
+  box-shadow: 0 0 0 var(--seal-deep) !important;
+  transform: translateY(var(--btn-depth));
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-submit:disabled,
+body[data-theme='duo'] .pack-play.theme-book.theme-book button[class*="submit"]:disabled,
+body[data-theme='duo'] .pack-play.theme-book.theme-book .qt-btn:disabled {
+  background: var(--paper-300) !important;
+  box-shadow: none !important;
+  color: var(--ink-400) !important;
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .qt-btn-ghost {
+  background: transparent !important;
+  border: 2px solid var(--paper-400) !important;
+  border-radius: var(--r-sm) !important;
+  color: var(--ink-500) !important;
+  font-family: var(--font-sans) !important;
+  font-weight: 700;
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .qt-btn-ghost:hover {
+  border-color: var(--brand) !important;
+  color: var(--brand-deep) !important;
+  background: var(--brand-soft) !important;
+}
+
+/* 分页器 */
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-pager {
+  background: var(--paper-50);
+  border: 2px solid var(--paper-400);
+  border-radius: var(--r-pill);
+  box-shadow: none;
+  font-family: var(--font-sans);
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-pager-dot {
+  background: var(--paper-300);
+  box-shadow: none;
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-pager-dot.on {
+  background: var(--seal);
+}
+
+/* 前置条件 / 提示 */
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-prereq-chip,
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-prereq-note {
+  background: var(--gold-soft);
+  border: none;
+  border-radius: var(--r-pill);
+  color: #92700c;
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+/* 输入类（填空、简答） */
+body[data-theme='duo'] .pack-play.theme-book.theme-book input,
+body[data-theme='duo'] .pack-play.theme-book.theme-book textarea,
+body[data-theme='duo'] .pack-play.theme-book.theme-book select {
+  background: var(--paper-50);
+  border: 2px solid var(--paper-400);
+  border-radius: var(--r-sm);
+  color: var(--ink-900);
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book input:focus,
+body[data-theme='duo'] .pack-play.theme-book.theme-book textarea:focus {
+  border-color: var(--brand);
+  box-shadow: var(--ring-focus);
+}
+
+/* 5C 匹配卡 */
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-match-card {
+  background: var(--paper-50) !important;
+  border: 2px solid var(--paper-400) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: none !important;
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-match-head {
+  color: var(--ink-400) !important;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-match-row {
+  color: var(--ink-700) !important;
+  border-bottom: 2px dashed var(--paper-300);
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-match-row b {
+  color: var(--brand-deep) !important;
+}
+
+/* 关卡徽章 */
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-badge {
+  background: var(--brand-soft) !important;
+  border: none !important;
+  border-radius: var(--r-pill) !important;
+  color: var(--brand-deep) !important;
+  font-weight: 800;
+}
+
+/* 任务 / 列表选中态：蓝软底 + 蓝边 */
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-task.active,
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-item.active,
+body[data-theme='duo'] .pack-play.theme-book.theme-book [class*='chip'].on {
+  background: var(--brand-soft) !important;
+  border-color: var(--brand) !important;
+  box-shadow: none !important;
+  color: var(--brand-deep) !important;
+}
+
+/* 对 / 错反馈条（软底 + 圆角） */
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-result.ok {
+  background: var(--ok-soft);
+  border-color: var(--seal);
+  border-radius: var(--r-sm);
+  box-shadow: none;
+}
+body[data-theme='duo'] .pack-play.theme-book.theme-book .pp-result.warn {
+  background: var(--warn-soft);
+  border-color: var(--warn);
+  border-radius: var(--r-sm);
+  box-shadow: none;
+}
+
+/* ============================================================
+   第 4 段 · 各页面接管
+   ============================================================ */
+
+/* ---------- 能力页：从课程包 theme（--meta-* / --cap-*）取色，整组覆盖 ---------- */
+body[data-theme='duo'] .cap {
+  --meta-bg: #ffffff;
+  --meta-cyan: var(--brand);
+  --meta-gold: var(--gold);
+  --meta-text: var(--ink-900);
+  --meta-text-dim: var(--ink-400);
+  --meta-border: rgba(var(--brand-rgb), 0.25);
+
+  --cap-bg: #ffffff;
+  --cap-cyan: var(--brand);
+  --cap-gold: var(--gold);
+  --cap-green: var(--seal);
+  --cap-text: var(--ink-900);
+  --cap-dim: var(--ink-400);
+  --cap-line: rgba(var(--brand-rgb), 0.25);
+  --cap-panel: var(--paper-50);
+  background: #ffffff !important;
+}
+body[data-theme='duo'] .cap .cap-axis { stroke: rgba(var(--brand-rgb), 0.18) !important; }
+body[data-theme='duo'] .cap .cap-shape {
+  fill: rgba(var(--brand-rgb), 0.18) !important;
+  stroke: var(--brand) !important;
+}
+body[data-theme='duo'] .cap .cap-radar-dot { fill: var(--brand) !important; }
+body[data-theme='duo'] .cap .cap-axis-label { fill: var(--ink-700) !important; font-weight: 700; }
+
+/* ---------- 选课中心 / 排行榜：自带冷灰/白底，统一白画布 ---------- */
+body[data-theme='duo'] .cp,
+body[data-theme='duo'] .cap-page,
+body[data-theme='duo'] .lb-page,
+body[data-theme='duo'] .leaderboard-root {
+  background: #ffffff !important;
+  color: var(--ink-900) !important;
+}
+body[data-theme='duo'] .cp-brand,
+body[data-theme='duo'] .cp-block-head,
+body[data-theme='duo'] .cp-card-name,
+body[data-theme='duo'] .cap-cat,
+body[data-theme='duo'] .cap-title {
+  color: var(--ink-900) !important;
+}
+body[data-theme='duo'] .cp-block-sub,
+body[data-theme='duo'] .cp-desc,
+body[data-theme='duo'] .cp-card-dir {
+  color: var(--ink-400) !important;
+}
+
+/* 排行榜名次徽章：前三撞色 */
+body[data-theme='duo'] .rank-badge {
+  border-radius: var(--r-seal);
+  font-family: var(--font-sans);
+  font-weight: 800;
+}
+
+/* ---------- 教师工作台（th-page 自带局部变量，单独接管） ---------- */
+body[data-theme='duo'] .th-page {
+  --paper: #ffffff;
+  --card: var(--paper-50);
+  --line: var(--paper-400);
+  --ink: var(--ink-900);
+  --ink2: var(--ink-700);
+  --ink3: var(--ink-500);
+  --accent: var(--seal);
+  background: #ffffff !important;
+  color: var(--ink-900);
+}
+body[data-theme='duo'] .th-page .th-card:hover {
+  border-color: var(--seal) !important;
+}
+body[data-theme='duo'] .th-page .th-radio.on {
+  border-color: var(--brand) !important;
+  background: var(--brand-soft) !important;
+  color: var(--brand-deep) !important;
+}
+
+/* ---------- 门户（深色科技风 → 白画布撞色卡） ---------- */
+body[data-theme='duo'] .portal-root {
+  background: #ffffff !important;
+  color: var(--ink-900);
+}
+body[data-theme='duo'] .portal-root .bg-aurora,
+body[data-theme='duo'] .portal-root .bg-grid,
+body[data-theme='duo'] .portal-root .bg-line {
+  display: none;
+}
+body[data-theme='duo'] .portal-root .portal-name {
+  color: var(--ink-900) !important;
+  font-weight: 800;
+}
+body[data-theme='duo'] .portal-root .portal-sub {
+  color: var(--ink-400) !important;
+  font-weight: 600;
+}
+body[data-theme='duo'] .portal-root .portal-chip {
+  background: var(--brand-soft) !important;
+  border: none !important;
+  color: var(--brand-deep) !important;
+  border-radius: var(--r-pill) !important;
+  font-weight: 800;
+}
+body[data-theme='duo'] .portal-root .portal-chip-muted {
+  background: var(--paper-300) !important;
+  border: none !important;
+  color: var(--ink-500) !important;
+  border-radius: var(--r-pill) !important;
+  font-weight: 700;
+}
+body[data-theme='duo'] .portal-root .portal-status {
+  color: var(--ink-500) !important;
+  font-weight: 700;
+}
+body[data-theme='duo'] .portal-root .status-dot {
+  background: var(--seal) !important;
+}
+body[data-theme='duo'] .portal-root .portal-btn-ghost {
+  background: var(--paper-50) !important;
+  border: 2px solid var(--paper-400) !important;
+  border-bottom-width: var(--btn-depth) !important;
+  border-radius: var(--r-sm) !important;
+  color: var(--ink-700) !important;
+  font-weight: 700;
+}
+body[data-theme='duo'] .portal-root .portal-btn-ghost:hover {
+  background: var(--paper-100) !important;
+  border-color: var(--paper-500) !important;
+}
+body[data-theme='duo'] .portal-root .portal-btn-ghost:active {
+  border-bottom-width: var(--btn-depth-press) !important;
+  transform: translateY(2px);
+}
+/* 双端入口大卡：白卡 2px 边 + hover 浮起 */
+body[data-theme='duo'] .portal-root .portal-side {
+  background: var(--paper-50) !important;
+  border: 2px solid var(--paper-400) !important;
+  border-radius: var(--r-lg) !important;
+  box-shadow: none !important;
+}
+body[data-theme='duo'] .portal-root .portal-side:hover,
+body[data-theme='duo'] .portal-root .portal-side.active {
+  border-color: var(--seal) !important;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-2) !important;
+}
+body[data-theme='duo'] .portal-root .portal-side.teacher:hover,
+body[data-theme='duo'] .portal-root .portal-side.teacher.active {
+  border-color: var(--brand) !important;
+}
+body[data-theme='duo'] .portal-root .side-title {
+  color: var(--ink-900) !important;
+  font-weight: 800;
+}
+body[data-theme='duo'] .portal-root .side-en,
+body[data-theme='duo'] .portal-root .side-index {
+  color: var(--ink-400) !important;
+}
+body[data-theme='duo'] .portal-root .side-icon-wrap {
+  background: var(--ok-soft) !important;
+  border: none !important;
+  color: var(--seal-deep) !important;
+}
+body[data-theme='duo'] .portal-root .portal-side.teacher .side-icon-wrap {
+  background: var(--brand-soft) !important;
+  color: var(--brand-deep) !important;
+}
+body[data-theme='duo'] .portal-root .side-accent-bar {
+  background: linear-gradient(90deg, var(--seal), #7ce22b) !important;
+  border-radius: var(--r-pill);
+}
+body[data-theme='duo'] .portal-root .portal-side.teacher .side-accent-bar {
+  background: linear-gradient(90deg, var(--brand), #4fc3f7) !important;
+}
+body[data-theme='duo'] .portal-root .portal-logo-ring {
+  border-color: var(--seal) !important;
+}
+body[data-theme='duo'] .portal-root .portal-logo {
+  color: var(--seal) !important;
+}
+/* ============================================================
+   第 5 段 · 能力页精修（capability）
+   能力页 scoped 全部走变量（1.5 段已接管配色），本段只修形制：
+   1px 细边 → 2px、小圆角 → 大圆角、双界栏阴影 → 贴背景、
+   按钮补 3D 键程、雷达网格加深、5C 中心课节点去深色边。
+   AvatarTeacher 组件 scoped 写死了米色/朱砂字面量，必须逐条压。
+   ============================================================ */
+
+/* ---------- 顶部 KPI 小卡：白底 2px 边，数字绿色粗字 ---------- */
+body[data-theme='duo'] .cap-kpi {
+  min-width: 96px;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  border: 2px solid var(--paper-400);
+  background: var(--paper-50);
+}
+body[data-theme='duo'] .cap-kpi b {
+  color: var(--seal-deep);
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 22px;
+}
+body[data-theme='duo'] .cap-kpi span {
+  color: var(--ink-400);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* ---------- 返回 / 通用小钮：白 3D ---------- */
+body[data-theme='duo'] .cap-back {
+  background: var(--paper-50);
+  border: 2px solid var(--paper-400);
+  border-bottom-width: var(--btn-depth);
+  border-radius: var(--r-sm);
+  color: var(--ink-700);
+  font-weight: 700;
+}
+body[data-theme='duo'] .cap-back:hover {
+  background: var(--paper-100);
+  border-color: var(--paper-500);
+  color: var(--ink-900);
+}
+body[data-theme='duo'] .cap-back:active {
+  border-bottom-width: var(--btn-depth-press);
+  transform: translateY(2px);
+}
+
+/* ---------- 阶梯卡「进入」：绿 3D ---------- */
+body[data-theme='duo'] .cap-go {
+  background: var(--seal);
+  border: none;
+  border-radius: var(--r-sm);
+  box-shadow: 0 3px 0 var(--seal-deep);
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  transition: filter var(--dur-1), transform var(--dur-1), box-shadow var(--dur-1);
+}
+body[data-theme='duo'] .cap-go:hover { filter: brightness(1.06); background: var(--seal); }
+body[data-theme='duo'] .cap-go:active {
+  box-shadow: 0 0 0 var(--seal-deep);
+  transform: translateY(3px);
+}
+
+/* ---------- 「完整图谱」按钮：白 3D ---------- */
+body[data-theme='duo'] .cap-graphbtn {
+  background: var(--paper-50);
+  border: 2px solid var(--paper-400);
+  border-bottom-width: var(--btn-depth);
+  border-radius: var(--r-sm);
+  color: var(--ink-700);
+  font-weight: 700;
+}
+body[data-theme='duo'] .cap-graphbtn:hover {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  color: var(--brand-deep);
+}
+body[data-theme='duo'] .cap-graphbtn:active {
+  border-bottom-width: var(--btn-depth-press);
+  transform: translateY(2px);
+}
+
+/* ---------- 闯关阶梯：白底 2px 边台阶（列形态，对齐 fa8d89a 结构） ---------- */
+body[data-theme='duo'] .cap-step {
+  border: 2px solid var(--paper-400);
+  border-radius: var(--r-sm);
+  background: var(--paper-50);
+}
+body[data-theme='duo'] .cap-step.on {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px var(--brand-soft);
+}
+/* 轨道圆节点 */
+body[data-theme='duo'] .cap-step-medal {
+  border: 2px solid var(--paper-400);
+  background: var(--paper-50);
+  color: var(--ink-500);
+  font-family: var(--font-sans);
+  font-weight: 800;
+}
+body[data-theme='duo'] .cap-step.done .cap-step-medal {
+  background: var(--seal);
+  border-color: var(--seal-deep);
+  color: #ffffff;
+}
+body[data-theme='duo'] .cap-step.on .cap-step-medal {
+  background: var(--brand);
+  border-color: var(--brand-deep);
+  color: #ffffff;
+  box-shadow: 0 0 0 4px var(--brand-soft);
+}
+body[data-theme='duo'] .cap-step.on .cap-step-stage { color: var(--brand-deep); font-weight: 800; }
+body[data-theme='duo'] .cap-step.on .cap-step-title { color: var(--ink-900); font-weight: 800; }
+body[data-theme='duo'] .cap-step.done .cap-step-title { color: var(--seal-deep); font-weight: 700; }
+
+/* ---------- 排行榜页签：胶囊选中 ---------- */
+body[data-theme='duo'] .cap-tab {
+  border: none;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink-400);
+  font-weight: 700;
+}
+body[data-theme='duo'] .cap-tab.on {
+  color: var(--brand-deep);
+  background: var(--brand-soft);
+  font-weight: 800;
+}
+/* 前三甲：金绿铜撞色徽章 */
+body[data-theme='duo'] .cap-rank-row:nth-child(-n+3) .cap-rank-no {
+  background: var(--seal);
+  color: #ffffff;
+  border-radius: var(--r-seal);
+  font-family: var(--font-sans);
+  font-weight: 800;
+}
+body[data-theme='duo'] .cap-rank-row:nth-child(1) .cap-rank-no { background: var(--gold); color: #7a5b00; }
+body[data-theme='duo'] .cap-rank-row.me {
+  background: var(--brand-soft);
+  box-shadow: inset 4px 0 0 var(--brand);
+  border-radius: var(--r-sm);
+}
+body[data-theme='duo'] .cap-rank-score { font-family: var(--font-sans); font-weight: 800; }
+
+/* ---------- 雷达图：网格加深（duo 的 ink 更浅，0.08 看不见） ---------- */
+body[data-theme='duo'] .cap .cap-ring { stroke: rgba(var(--ink-rgb), 0.14) !important; }
+body[data-theme='duo'] .cap .cap-axis { stroke: rgba(var(--ink-rgb), 0.14) !important; }
+body[data-theme='duo'] .cap .cap-shape {
+  fill: rgba(var(--brand-rgb), 0.22) !important;
+  stroke: var(--brand) !important;
+  stroke-width: 2.5;
+}
+body[data-theme='duo'] .cap .cap-radar-dot { fill: var(--seal) !important; }
+body[data-theme='duo'] .cap .cap-axis-label { fill: var(--ink-700) !important; font-weight: 700; }
+
+/* ---------- 维度进度条：饱满绿色高光 ---------- */
+body[data-theme='duo'] .cap-dim-bar { height: 10px; }
+body[data-theme='duo'] .cap-dim-val { font-family: var(--font-sans); font-weight: 800; }
+
+/* ---------- 5C 卡：统一 2px 灰边大圆角，顶部彩条加粗 ---------- */
+body[data-theme='duo'] .c5-card {
+  border: 2px solid var(--paper-400);
+  border-top: 4px solid var(--c5, var(--brand));
+  border-radius: var(--r-md);
+  background: var(--paper-50);
+}
+body[data-theme='duo'] .c5-card.on {
+  border-color: var(--brand);
+  border-top-color: var(--c5, var(--brand));
+  background: var(--brand-soft);
+}
+body[data-theme='duo'] .c5-num { color: var(--brand-deep); font-weight: 800; }
+/* 中心「课」圆环：绿色环形进度 + 白内圆 */
+body[data-theme='duo'] .c5-core {
+  background: conic-gradient(var(--seal) calc(var(--p, 0) * 1%), var(--paper-300) 0) !important;
+  border: none !important;
+  box-shadow: var(--shadow-1);
+}
+body[data-theme='duo'] .c5-core::before {
+  background: #ffffff;
+}
+body[data-theme='duo'] .c5-core b { color: var(--seal-deep); font-weight: 800; }
+body[data-theme='duo'] .c5-core i { color: var(--seal-deep); font-weight: 700; }
+
+/* ---------- 筛选芯片 / 模式钮：胶囊 ---------- */
+body[data-theme='duo'] .cap-chip,
+body[data-theme='duo'] .cap-mode-btn {
+  border: 2px solid var(--paper-400);
+  border-radius: var(--r-pill);
+  background: var(--paper-50);
+  color: var(--ink-500);
+  font-weight: 700;
+}
+body[data-theme='duo'] .cap-chip.on,
+body[data-theme='duo'] .cap-mode-btn.on {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  color: var(--brand-deep);
+}
+
+/* ---------- 「前方会卡住」导航卡：橙软底大圆角 ---------- */
+body[data-theme='duo'] .cap-nav {
+  background: var(--warn-soft);
+  border: 2px solid var(--warn);
+  border-left: 6px solid var(--warn);
+  border-radius: var(--r-md);
+}
+body[data-theme='duo'] .cap-nav-btn {
+  border: none;
+  background: var(--warn);
+  color: #ffffff;
+  border-radius: var(--r-sm);
+  box-shadow: 0 3px 0 #d97c06;
+  font-weight: 800;
+}
+body[data-theme='duo'] .cap-nav-btn:hover { background: var(--warn); filter: brightness(1.06); color: #ffffff; }
+body[data-theme='duo'] .cap-nav-btn:active { box-shadow: 0 0 0 #d97c06; transform: translateY(3px); }
+
+/* ---------- 图谱模态层头部按钮 ---------- */
+body[data-theme='duo'] .cap-gmodal-panel { border: 2px solid var(--paper-400); }
+
+/* ============================================================
+   第 6 段 · AI 分身卡（AvatarTeacher scoped 写死米色/朱砂，逐条压）
+   ============================================================ */
+body[data-theme='duo'] .av-card {
+  background: var(--paper-50) !important;
+  border: 2px solid var(--paper-400) !important;
+  border-left: 6px solid var(--brand) !important;
+  border-radius: var(--r-md) !important;
+}
+body[data-theme='duo'] .av-card-head b { color: var(--ink-900) !important; font-weight: 800; }
+body[data-theme='duo'] .av-tag {
+  color: var(--brand-deep) !important;
+  background: var(--brand-soft);
+  border-radius: var(--r-pill);
+  padding: 2px 8px;
+  font-weight: 700;
+}
+body[data-theme='duo'] .av-card-desc { color: var(--ink-500) !important; }
+body[data-theme='duo'] .av-card-btn {
+  background: var(--seal) !important;
+  border: none !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: 0 3px 0 var(--seal-deep);
+  color: #ffffff !important;
+  font-weight: 800;
+  transition: filter var(--dur-1), transform var(--dur-1), box-shadow var(--dur-1);
+}
+body[data-theme='duo'] .av-card-btn:hover { filter: brightness(1.06); background: var(--seal) !important; }
+body[data-theme='duo'] .av-card-btn:active { box-shadow: 0 0 0 var(--seal-deep); transform: translateY(3px); }
+/* 模态层 */
+body[data-theme='duo'] .av-mask { background: rgba(var(--ink-rgb), 0.45) !important; }
+body[data-theme='duo'] .av-modal {
+  background: var(--paper-50) !important;
+  border: 2px solid var(--paper-400) !important;
+  border-radius: var(--r-lg) !important;
+}
+body[data-theme='duo'] .av-head b { color: var(--ink-900) !important; }
+body[data-theme='duo'] .av-bubble { background: var(--brand-soft) !important; border-radius: 12px 12px 12px 3px !important; }
+body[data-theme='duo'] .av-who { color: var(--brand-deep) !important; }
+body[data-theme='duo'] .av-ans { color: var(--ink-900) !important; }
+body[data-theme='duo'] .av-q {
+  background: var(--paper-100) !important;
+  border: 2px solid var(--paper-400) !important;
+  border-radius: var(--r-sm) !important;
+}
+body[data-theme='duo'] .av-submit,
+body[data-theme='duo'] .av-retry {
+  background: var(--seal) !important;
+  border: none !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: 0 3px 0 var(--seal-deep);
+  color: #ffffff !important;
+  font-weight: 800;
+}
+body[data-theme='duo'] .av-result.ok {
+  background: var(--ok-soft) !important;
+  border: 2px solid var(--seal) !important;
+  border-radius: var(--r-sm) !important;
+}
+body[data-theme='duo'] .av-input {
+  background: var(--paper-50) !important;
+  border: 2px solid var(--paper-400) !important;
+  border-radius: var(--r-sm) !important;
+}

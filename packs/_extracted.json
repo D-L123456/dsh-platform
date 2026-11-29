@@ -1,0 +1,2609 @@
+{
+  "expData.ts": {
+    "EXP_DATA": [
+      {
+        "lv": 1,
+        "title": "初窥门径",
+        "stars": 1,
+        "bg": "linear-gradient(135deg,#0052FF 0%,#4D7CFF 100%)",
+        "goal": "学会在关系型数据库中完成建库、建模式、建数据表和建立表约束的完整流程，掌握数据库表结构设计能力",
+        "tasks": [
+          {
+            "id": "1.1",
+            "name": "建库"
+          },
+          {
+            "id": "1.2",
+            "name": "建模式"
+          },
+          {
+            "id": "1.3",
+            "name": "建数据表"
+          },
+          {
+            "id": "1.4",
+            "name": "建立表约束"
+          }
+        ]
+      },
+      {
+        "lv": 2,
+        "title": "登堂入室",
+        "stars": 2,
+        "bg": "linear-gradient(135deg,#7C3AED 0%,#A78BFA 100%)",
+        "goal": "学会使用SQL语句进行数据录入、密码修改和银行卡挂失操作，掌握增删改查核心技能",
+        "tasks": [
+          {
+            "id": "2.1",
+            "name": "录入数据"
+          },
+          {
+            "id": "2.2",
+            "name": "修改密码"
+          },
+          {
+            "id": "2.3",
+            "name": "挂失银行卡"
+          }
+        ]
+      },
+      {
+        "lv": 3,
+        "title": "融会贯通",
+        "stars": 3,
+        "bg": "linear-gradient(135deg,#0891B2 0%,#22D3EE 100%)",
+        "goal": "学会使用视图、存储过程、触发器和事务进行业务数据封装，掌握数据库编程与模块化设计能力",
+        "tasks": [
+          {
+            "id": "3.1",
+            "name": "视图优化查询"
+          },
+          {
+            "id": "3.2",
+            "name": "存储过程模块化查询"
+          },
+          {
+            "id": "3.3",
+            "name": "触发器自动开卡"
+          },
+          {
+            "id": "3.4",
+            "name": "事务转账异常处理"
+          }
+        ]
+      },
+      {
+        "lv": 4,
+        "title": "固若金汤",
+        "stars": 4,
+        "bg": "linear-gradient(135deg,#059669 0%,#34D399 100%)",
+        "goal": "学会使用全密态数据库保护数据安全，掌握DB4AI接口实现智能数据查询",
+        "tasks": [
+          {
+            "id": "4.1",
+            "name": "全密态数据库"
+          },
+          {
+            "id": "4.2",
+            "name": "DB4AI"
+          }
+        ]
+      },
+      {
+        "lv": 5,
+        "title": "登峰造极",
+        "stars": 5,
+        "bg": "linear-gradient(135deg,#DC2626 0%,#F87171 100%)",
+        "goal": "学会系统性能调优方法，掌握执行计划分析、索引优化和参数调优，参与开源社区贡献",
+        "tasks": [
+          {
+            "id": "5.1",
+            "name": "系统性能调优"
+          },
+          {
+            "id": "5.2",
+            "name": "社区贡献"
+          }
+        ]
+      }
+    ],
+    "RADAR_DIMS": [
+      {
+        "name": "环境搭建",
+        "id": "env"
+      },
+      {
+        "name": "数据建模",
+        "id": "model"
+      },
+      {
+        "name": "SQL操作",
+        "id": "sql"
+      },
+      {
+        "name": "查询优化",
+        "id": "query"
+      },
+      {
+        "name": "业务封装",
+        "id": "封装"
+      },
+      {
+        "name": "安全特性",
+        "id": "security"
+      },
+      {
+        "name": "性能调优",
+        "id": "perf"
+      },
+      {
+        "name": "社区贡献",
+        "id": "community"
+      }
+    ],
+    "TASK_DIM_WEIGHTS": {
+      "1.1": {
+        "env": 0.7,
+        "model": 0.1,
+        "sql": 0.1,
+        "security": 0.1
+      },
+      "1.2": {
+        "env": 0.5,
+        "model": 0.2,
+        "sql": 0.1,
+        "security": 0.2
+      },
+      "1.3": {
+        "env": 0.1,
+        "model": 0.6,
+        "sql": 0.2,
+        "perf": 0.1
+      },
+      "1.4": {
+        "model": 0.5,
+        "sql": 0.2,
+        "security": 0.1,
+        "perf": 0.2
+      },
+      "2.1": {
+        "model": 0.1,
+        "sql": 0.7,
+        "security": 0.1,
+        "perf": 0.1
+      },
+      "2.2": {
+        "sql": 0.5,
+        "query": 0.1,
+        "security": 0.4
+      },
+      "2.3": {
+        "model": 0.1,
+        "sql": 0.5,
+        "query": 0.1,
+        "security": 0.2,
+        "perf": 0.1
+      },
+      "3.1": {
+        "model": 0.1,
+        "sql": 0.2,
+        "query": 0.5,
+        "封装": 0.2
+      },
+      "3.2": {
+        "sql": 0.2,
+        "query": 0.1,
+        "封装": 0.6,
+        "security": 0.1
+      },
+      "3.3": {
+        "model": 0.1,
+        "sql": 0.2,
+        "封装": 0.5,
+        "security": 0.2
+      },
+      "3.4": {
+        "sql": 0.2,
+        "封装": 0.5,
+        "security": 0.2,
+        "perf": 0.1
+      },
+      "4.1": {
+        "env": 0.1,
+        "model": 0.1,
+        "sql": 0.1,
+        "封装": 0.1,
+        "security": 0.6
+      },
+      "4.2": {
+        "env": 0.1,
+        "model": 0.1,
+        "sql": 0.2,
+        "query": 0.2,
+        "封装": 0.1,
+        "security": 0.1,
+        "perf": 0.2
+      },
+      "5.1": {
+        "query": 0.2,
+        "perf": 0.8
+      },
+      "5.2": {
+        "community": 1
+      }
+    },
+    "TASK_SKILL_MAP": {
+      "1.1": [
+        "1",
+        "1.1",
+        "1.2",
+        "1.2.1"
+      ],
+      "1.2": [
+        "1",
+        "1.2",
+        "1.2.1"
+      ],
+      "1.3": [
+        "1",
+        "1.2",
+        "1.2.1",
+        "1.3",
+        "1.3.1"
+      ],
+      "1.4": [
+        "1",
+        "1.3",
+        "1.3.1",
+        "3",
+        "3.1"
+      ],
+      "2.1": [
+        "1",
+        "1.3",
+        "1.3.4",
+        "1.4"
+      ],
+      "2.2": [
+        "1",
+        "1.3.4",
+        "1.4"
+      ],
+      "2.3": [
+        "1",
+        "1.3.4",
+        "1.4"
+      ],
+      "3.1": [
+        "2",
+        "2.1",
+        "2.1.1"
+      ],
+      "3.2": [
+        "2",
+        "2.2",
+        "2.2.2"
+      ],
+      "3.3": [
+        "2",
+        "2.2",
+        "2.2.3"
+      ],
+      "3.4": [
+        "2",
+        "2.2",
+        "2.2.1"
+      ],
+      "4.1": [
+        "7",
+        "7.1"
+      ],
+      "4.2": [
+        "7",
+        "7.3"
+      ],
+      "5.1": [
+        "6",
+        "6.1",
+        "6.2",
+        "6.3"
+      ],
+      "5.2": [
+        "8",
+        "8.1",
+        "8.2"
+      ]
+    },
+    "TASK_REWARDS": {
+      "1.1": {
+        "base": 60,
+        "bonus": 10,
+        "total": 70,
+        "skills": [
+          "安装配置",
+          "建库建表"
+        ]
+      },
+      "1.2": {
+        "base": 60,
+        "bonus": 15,
+        "total": 75,
+        "skills": [
+          "安装配置",
+          "建库建表",
+          "可视化工具"
+        ]
+      },
+      "1.3": {
+        "base": 80,
+        "bonus": 20,
+        "total": 100,
+        "skills": [
+          "建库建表",
+          "表关系约束",
+          "行存列存"
+        ]
+      },
+      "1.4": {
+        "base": 80,
+        "bonus": 25,
+        "total": 105,
+        "skills": [
+          "表管理",
+          "数据表关系",
+          "内存表",
+          "ER设计"
+        ]
+      },
+      "2.1": {
+        "base": 100,
+        "bonus": 20,
+        "total": 120,
+        "skills": [
+          "SQL语句",
+          "增删改查",
+          "聚集查询",
+          "三范式"
+        ]
+      },
+      "2.2": {
+        "base": 100,
+        "bonus": 25,
+        "total": 125,
+        "skills": [
+          "SQL语句",
+          "增删改查",
+          "子查询",
+          "嵌套查询"
+        ]
+      },
+      "2.3": {
+        "base": 100,
+        "bonus": 25,
+        "total": 125,
+        "skills": [
+          "SQL语句",
+          "增删改查",
+          "多表查询",
+          "正则反范式"
+        ]
+      },
+      "3.1": {
+        "base": 120,
+        "bonus": 30,
+        "total": 150,
+        "skills": [
+          "查询优化",
+          "视图优化",
+          "索引优化"
+        ]
+      },
+      "3.2": {
+        "base": 120,
+        "bonus": 30,
+        "total": 150,
+        "skills": [
+          "封装业务",
+          "存储过程"
+        ]
+      },
+      "3.3": {
+        "base": 120,
+        "bonus": 30,
+        "total": 150,
+        "skills": [
+          "封装业务",
+          "触发器"
+        ]
+      },
+      "3.4": {
+        "base": 120,
+        "bonus": 35,
+        "total": 155,
+        "skills": [
+          "封装业务",
+          "事务一致性"
+        ]
+      },
+      "4.1": {
+        "base": 150,
+        "bonus": 40,
+        "total": 190,
+        "skills": [
+          "高级特性",
+          "安全特性",
+          "MOT"
+        ]
+      },
+      "4.2": {
+        "base": 150,
+        "bonus": 40,
+        "total": 190,
+        "skills": [
+          "高级特性",
+          "DB4AI",
+          "接口开发",
+          "Python接口"
+        ]
+      },
+      "5.1": {
+        "base": 200,
+        "bonus": 50,
+        "total": 250,
+        "skills": [
+          "性能调优",
+          "执行计划",
+          "表结构优化",
+          "索引优化",
+          "参数优化",
+          "SQL优化",
+          "CRON"
+        ]
+      },
+      "5.2": {
+        "base": 200,
+        "bonus": 50,
+        "total": 250,
+        "skills": [
+          "社区贡献",
+          "社区组织",
+          "代码发布"
+        ]
+      }
+    }
+  },
+  "careerData.ts": {
+    "CATEGORY_INFO": {
+      "course": {
+        "label": "课程",
+        "icon": "📚",
+        "color": "#0891b2",
+        "desc": "进阶课程与学分"
+      },
+      "competition": {
+        "label": "竞赛",
+        "icon": "🏆",
+        "color": "#F59E0B",
+        "desc": "学科竞赛与获奖"
+      },
+      "certificate": {
+        "label": "证书",
+        "icon": "🎖️",
+        "color": "#A78BFA",
+        "desc": "职业资格认证"
+      },
+      "research": {
+        "label": "科研",
+        "icon": "🔬",
+        "color": "#34D399",
+        "desc": "科研项目与论文"
+      },
+      "position": {
+        "label": "岗位",
+        "icon": "💼",
+        "color": "#F87171",
+        "desc": "岗位匹配与实习"
+      }
+    },
+    "CAREER_ITEMS": [
+      {
+        "id": "c1",
+        "title": "数据库系统原理",
+        "desc": "关系模型、SQL基础、范式理论",
+        "meta": "4学分",
+        "category": "course",
+        "requirements": {
+          "env": 70,
+          "model": 75
+        },
+        "weights": {
+          "env": 0.8,
+          "model": 1.3,
+          "sql": 0.6,
+          "query": 0.4,
+          "封装": 0.3,
+          "perf": 0.3,
+          "security": 0.2
+        }
+      },
+      {
+        "id": "c2",
+        "title": "SQL高级查询",
+        "desc": "子查询、连接、窗口函数、CTE",
+        "meta": "3学分",
+        "category": "course",
+        "requirements": {
+          "sql": 70
+        },
+        "weights": {
+          "sql": 1.6,
+          "query": 1.2,
+          "model": 0.5,
+          "env": 0.3,
+          "封装": 0.4,
+          "perf": 0.3,
+          "security": 0.2
+        }
+      },
+      {
+        "id": "c3",
+        "title": "数据库实战开发",
+        "desc": "存储过程、触发器、事务、游标",
+        "meta": "3学分",
+        "category": "course",
+        "requirements": {
+          "env": 75,
+          "sql": 75,
+          "封装": 80
+        },
+        "weights": {
+          "env": 1.1,
+          "sql": 1.3,
+          "封装": 1.5,
+          "model": 0.6,
+          "query": 0.5,
+          "perf": 0.4,
+          "security": 0.4
+        }
+      },
+      {
+        "id": "c4",
+        "title": "分布式数据库",
+        "desc": "分库分表、分布式事务、数据一致性",
+        "meta": "2学分",
+        "category": "course",
+        "requirements": {
+          "model": 85,
+          "perf": 70
+        },
+        "weights": {
+          "model": 1.5,
+          "perf": 1.4,
+          "query": 1,
+          "sql": 0.7,
+          "封装": 0.6,
+          "env": 0.4,
+          "security": 0.4
+        }
+      },
+      {
+        "id": "c5",
+        "title": "数据库安全与加密",
+        "desc": "全密态数据库、审计、权限控制",
+        "meta": "2学分",
+        "category": "course",
+        "requirements": {
+          "security": 80
+        },
+        "weights": {
+          "security": 1.7,
+          "sql": 0.8,
+          "env": 0.5,
+          "model": 0.4,
+          "query": 0.3,
+          "封装": 0.3,
+          "perf": 0.4
+        }
+      },
+      {
+        "id": "c6",
+        "title": "性能调优专题",
+        "desc": "执行计划、索引优化、参数调优",
+        "meta": "2学分",
+        "category": "course",
+        "requirements": {
+          "perf": 80
+        },
+        "weights": {
+          "perf": 1.7,
+          "query": 1.3,
+          "sql": 1,
+          "model": 0.4,
+          "env": 0.4,
+          "封装": 0.3,
+          "security": 0.3
+        }
+      },
+      {
+        "id": "comp1",
+        "title": "全国大学生数据库大赛",
+        "desc": "SQL编程、数据库设计、性能优化",
+        "meta": "国家级",
+        "category": "competition",
+        "requirements": {
+          "sql": 85,
+          "query": 80
+        },
+        "weights": {
+          "sql": 1.5,
+          "query": 1.3,
+          "perf": 1.2,
+          "model": 1,
+          "封装": 0.6,
+          "env": 0.4,
+          "security": 0.3
+        }
+      },
+      {
+        "id": "comp2",
+        "title": "数据库创新应用赛",
+        "desc": "基于数据库开发创新应用",
+        "meta": "省部级",
+        "category": "competition",
+        "requirements": {
+          "env": 75,
+          "封装": 75
+        },
+        "weights": {
+          "env": 1.3,
+          "封装": 1.4,
+          "sql": 1.2,
+          "model": 0.8,
+          "security": 0.5,
+          "query": 0.6,
+          "perf": 0.7
+        }
+      },
+      {
+        "id": "comp3",
+        "title": "ACM-ICPC程序设计",
+        "desc": "算法与数据结构",
+        "meta": "国际级",
+        "category": "competition",
+        "requirements": {
+          "sql": 90,
+          "query": 85
+        },
+        "weights": {
+          "sql": 1.5,
+          "query": 1.4,
+          "model": 0.8,
+          "perf": 0.6,
+          "env": 0.3,
+          "封装": 0.4,
+          "security": 0.2
+        }
+      },
+      {
+        "id": "comp4",
+        "title": "数据库设计大赛",
+        "desc": "ER建模、范式分解、物理设计",
+        "meta": "省部级",
+        "category": "competition",
+        "requirements": {
+          "model": 80
+        },
+        "weights": {
+          "model": 1.6,
+          "query": 1.2,
+          "sql": 1,
+          "perf": 0.7,
+          "env": 0.4,
+          "封装": 0.5,
+          "security": 0.3
+        }
+      },
+      {
+        "id": "comp5",
+        "title": "性能优化挑战赛",
+        "desc": "慢查询优化、索引调优",
+        "meta": "校级",
+        "category": "competition",
+        "requirements": {
+          "perf": 65,
+          "query": 55
+        },
+        "weights": {
+          "perf": 1.6,
+          "query": 1.4,
+          "sql": 1.2,
+          "model": 0.5,
+          "env": 0.4,
+          "封装": 0.3,
+          "security": 0.3
+        }
+      },
+      {
+        "id": "comp6",
+        "title": "安全攻防赛",
+        "desc": "数据库安全防护与攻防",
+        "meta": "省部级",
+        "category": "competition",
+        "requirements": {
+          "security": 75
+        },
+        "weights": {
+          "security": 1.6,
+          "sql": 1.2,
+          "env": 0.8,
+          "model": 0.4,
+          "query": 0.4,
+          "perf": 0.5,
+          "封装": 0.4
+        }
+      },
+      {
+        "id": "cert1",
+        "title": "数据库初级认证",
+        "desc": "安装配置、基本SQL操作",
+        "meta": "华为认证",
+        "category": "certificate",
+        "requirements": {
+          "env": 75,
+          "model": 70
+        },
+        "weights": {
+          "env": 1.5,
+          "model": 1.2,
+          "sql": 1,
+          "query": 0.4,
+          "封装": 0.3,
+          "perf": 0.3,
+          "security": 0.3
+        }
+      },
+      {
+        "id": "cert2",
+        "title": "数据库中级认证",
+        "desc": "存储过程、视图、事务、索引",
+        "meta": "华为认证",
+        "category": "certificate",
+        "requirements": {
+          "sql": 80,
+          "封装": 70
+        },
+        "weights": {
+          "sql": 1.4,
+          "封装": 1.5,
+          "query": 1.2,
+          "env": 0.6,
+          "model": 0.5,
+          "perf": 0.5,
+          "security": 0.4
+        }
+      },
+      {
+        "id": "cert3",
+        "title": "数据库高级认证",
+        "desc": "性能调优、安全特性、高可用",
+        "meta": "华为认证",
+        "category": "certificate",
+        "requirements": {
+          "perf": 80,
+          "security": 75
+        },
+        "weights": {
+          "perf": 1.5,
+          "security": 1.4,
+          "sql": 1.1,
+          "env": 0.8,
+          "query": 1,
+          "model": 0.4,
+          "封装": 0.5
+        }
+      },
+      {
+        "id": "cert4",
+        "title": "数据库工程师(OCM)",
+        "desc": "Oracle认证大师级",
+        "meta": "行业认证",
+        "category": "certificate",
+        "requirements": {
+          "sql": 85,
+          "model": 80,
+          "query": 75
+        },
+        "weights": {
+          "sql": 1.5,
+          "model": 1.4,
+          "query": 1.4,
+          "perf": 1.1,
+          "env": 0.7,
+          "封装": 0.8,
+          "security": 0.6
+        }
+      },
+      {
+        "id": "cert5",
+        "title": "数据库安全工程师",
+        "desc": "数据加密、审计、合规",
+        "meta": "行业认证",
+        "category": "certificate",
+        "requirements": {
+          "security": 80,
+          "sql": 60
+        },
+        "weights": {
+          "security": 1.6,
+          "sql": 1.2,
+          "env": 0.7,
+          "model": 0.4,
+          "query": 0.4,
+          "perf": 0.4,
+          "封装": 0.3
+        }
+      },
+      {
+        "id": "r1",
+        "title": "向量检索优化研究",
+        "desc": "pgvector索引结构与查询优化",
+        "meta": "可立项",
+        "category": "research",
+        "requirements": {
+          "query": 80,
+          "perf": 70
+        },
+        "weights": {
+          "query": 1.6,
+          "perf": 1.4,
+          "sql": 1,
+          "model": 0.6,
+          "env": 0.3,
+          "封装": 0.3,
+          "security": 0.2
+        }
+      },
+      {
+        "id": "r2",
+        "title": "数据库性能调优研究",
+        "desc": "WDR分析、参数自适应调优",
+        "meta": "可立项",
+        "category": "research",
+        "requirements": {
+          "perf": 80
+        },
+        "weights": {
+          "perf": 1.7,
+          "query": 1.3,
+          "sql": 0.9,
+          "env": 0.5,
+          "model": 0.4,
+          "封装": 0.3,
+          "security": 0.3
+        }
+      },
+      {
+        "id": "r3",
+        "title": "分布式事务研究",
+        "desc": "2PC/3PC、MVCC、隔离级别",
+        "meta": "可立项",
+        "category": "research",
+        "requirements": {
+          "封装": 80,
+          "security": 65
+        },
+        "weights": {
+          "封装": 1.6,
+          "security": 1.2,
+          "perf": 1,
+          "sql": 1,
+          "query": 0.6,
+          "model": 0.5,
+          "env": 0.4
+        }
+      },
+      {
+        "id": "r4",
+        "title": "全密态数据库研究",
+        "desc": "客户端加密、密态运算",
+        "meta": "可立项",
+        "category": "research",
+        "requirements": {
+          "security": 80
+        },
+        "weights": {
+          "security": 1.7,
+          "sql": 1,
+          "env": 0.5,
+          "model": 0.4,
+          "query": 0.4,
+          "perf": 0.5,
+          "封装": 0.4
+        }
+      },
+      {
+        "id": "r5",
+        "title": "AI4DB智能优化",
+        "desc": "基于AI的数据库自动调优",
+        "meta": "前沿方向",
+        "category": "research",
+        "requirements": {
+          "perf": 85,
+          "query": 85
+        },
+        "weights": {
+          "perf": 1.6,
+          "query": 1.5,
+          "sql": 1.2,
+          "model": 0.6,
+          "env": 0.4,
+          "封装": 0.5,
+          "security": 0.3
+        }
+      },
+      {
+        "id": "p1",
+        "title": "数据库开发工程师",
+        "desc": "SQL开发、存储过程、业务封装",
+        "meta": "匹配度",
+        "category": "position",
+        "requirements": {
+          "sql": 75,
+          "model": 65,
+          "封装": 70
+        },
+        "weights": {
+          "sql": 1.5,
+          "封装": 1.4,
+          "model": 0.8,
+          "env": 0.6,
+          "query": 0.6,
+          "security": 0.4,
+          "perf": 0.5
+        }
+      },
+      {
+        "id": "p2",
+        "title": "DBA运维工程师",
+        "desc": "安装部署、备份恢复、性能监控",
+        "meta": "匹配度",
+        "category": "position",
+        "requirements": {
+          "env": 80,
+          "perf": 75,
+          "sql": 60
+        },
+        "weights": {
+          "env": 1.5,
+          "perf": 1.4,
+          "sql": 0.8,
+          "security": 0.7,
+          "query": 0.4,
+          "model": 0.3,
+          "封装": 0.3
+        }
+      },
+      {
+        "id": "p3",
+        "title": "数据库安全工程师",
+        "desc": "数据加密、审计、权限管理",
+        "meta": "匹配度",
+        "category": "position",
+        "requirements": {
+          "security": 80,
+          "sql": 55
+        },
+        "weights": {
+          "security": 1.6,
+          "sql": 1,
+          "env": 0.8,
+          "perf": 0.4,
+          "query": 0.3,
+          "model": 0.3,
+          "封装": 0.3
+        }
+      },
+      {
+        "id": "p4",
+        "title": "数据架构师",
+        "desc": "数据建模、分库分表、架构设计",
+        "meta": "匹配度",
+        "category": "position",
+        "requirements": {
+          "model": 85,
+          "query": 75,
+          "perf": 70
+        },
+        "weights": {
+          "model": 1.5,
+          "query": 1.3,
+          "perf": 1.2,
+          "sql": 0.9,
+          "env": 0.7,
+          "封装": 0.6,
+          "security": 0.5
+        }
+      },
+      {
+        "id": "p5",
+        "title": "数据库研发工程师",
+        "desc": "内核开发、社区贡献",
+        "meta": "匹配度",
+        "category": "position",
+        "requirements": {
+          "sql": 75,
+          "perf": 65,
+          "community": 70
+        },
+        "weights": {
+          "community": 1.5,
+          "sql": 1.3,
+          "perf": 1.1,
+          "query": 0.8,
+          "model": 0.7,
+          "env": 0.6,
+          "封装": 0.7,
+          "security": 0.5
+        }
+      },
+      {
+        "id": "p6",
+        "title": "数据库测试工程师",
+        "desc": "功能测试、性能测试、自动化",
+        "meta": "匹配度",
+        "category": "position",
+        "requirements": {
+          "sql": 70,
+          "query": 70
+        },
+        "weights": {
+          "sql": 1.4,
+          "query": 1.3,
+          "perf": 1.1,
+          "model": 0.8,
+          "env": 0.5,
+          "封装": 0.4,
+          "security": 0.3
+        }
+      },
+      {
+        "id": "p7",
+        "title": "数据仓库工程师",
+        "desc": "ETL、OLAP建模、数据治理",
+        "meta": "匹配度",
+        "category": "position",
+        "requirements": {
+          "model": 75,
+          "query": 75,
+          "perf": 60
+        },
+        "weights": {
+          "model": 1.5,
+          "query": 1.4,
+          "perf": 1.2,
+          "sql": 1,
+          "env": 0.5,
+          "封装": 0.5,
+          "security": 0.4
+        }
+      },
+      {
+        "id": "p8",
+        "title": "数据库运维架构师",
+        "desc": "高可用、容灾、集群架构",
+        "meta": "匹配度",
+        "category": "position",
+        "requirements": {
+          "env": 85,
+          "perf": 75,
+          "security": 60
+        },
+        "weights": {
+          "env": 1.5,
+          "perf": 1.4,
+          "security": 1.2,
+          "sql": 0.7,
+          "query": 0.5,
+          "model": 0.5,
+          "封装": 0.4
+        }
+      },
+      {
+        "id": "comp7",
+        "title": "数学建模大赛",
+        "desc": "数据建模、优化算法应用",
+        "meta": "国家级",
+        "category": "competition",
+        "requirements": {
+          "model": 85,
+          "query": 75
+        },
+        "weights": {
+          "model": 1.5,
+          "query": 1.3,
+          "perf": 1.1,
+          "sql": 0.9,
+          "env": 0.3,
+          "封装": 0.4,
+          "security": 0.2
+        }
+      },
+      {
+        "id": "comp8",
+        "title": "大数据技术大赛",
+        "desc": "Spark、Hadoop生态应用",
+        "meta": "省部级",
+        "category": "competition",
+        "requirements": {
+          "sql": 70,
+          "perf": 65
+        },
+        "weights": {
+          "sql": 1.3,
+          "perf": 1.4,
+          "query": 1.2,
+          "model": 0.7,
+          "env": 0.6,
+          "封装": 0.5,
+          "security": 0.3
+        }
+      },
+      {
+        "id": "cert6",
+        "title": "数据库DBA认证",
+        "desc": "运维管理、备份恢复、迁移",
+        "meta": "华为认证",
+        "category": "certificate",
+        "requirements": {
+          "env": 80,
+          "perf": 70,
+          "sql": 70
+        },
+        "weights": {
+          "env": 1.5,
+          "perf": 1.3,
+          "sql": 1.2,
+          "model": 0.5,
+          "query": 0.5,
+          "封装": 0.3,
+          "security": 0.5
+        }
+      },
+      {
+        "id": "cert7",
+        "title": "云数据库工程师",
+        "desc": "云端部署、弹性伸缩、多租户",
+        "meta": "行业认证",
+        "category": "certificate",
+        "requirements": {
+          "env": 75,
+          "security": 70
+        },
+        "weights": {
+          "env": 1.5,
+          "security": 1.3,
+          "sql": 0.8,
+          "model": 0.5,
+          "query": 0.5,
+          "perf": 0.7,
+          "封装": 0.4
+        }
+      },
+      {
+        "id": "r6",
+        "title": "时序数据库研究",
+        "desc": "时序索引、压缩算法、采样策略",
+        "meta": "前沿方向",
+        "category": "research",
+        "requirements": {
+          "query": 75,
+          "perf": 80
+        },
+        "weights": {
+          "query": 1.5,
+          "perf": 1.5,
+          "model": 0.8,
+          "sql": 1,
+          "env": 0.3,
+          "封装": 0.3,
+          "security": 0.2
+        }
+      },
+      {
+        "id": "r7",
+        "title": "数据库迁移工具研究",
+        "desc": "异构迁移、数据校验、平滑切换",
+        "meta": "可立项",
+        "category": "research",
+        "requirements": {
+          "env": 75,
+          "sql": 70,
+          "封装": 60
+        },
+        "weights": {
+          "env": 1.5,
+          "sql": 1.3,
+          "封装": 1.2,
+          "model": 0.5,
+          "query": 0.5,
+          "perf": 0.6,
+          "security": 0.5
+        }
+      }
+    ]
+  },
+  "challengeAnswers.ts": {
+    "CHALLENGE_ANSWERS": [
+      {
+        "taskId": "1.1",
+        "title": "建库完整流程",
+        "guide": [
+          "-- 【业务背景】某城商行新核心系统上线，需创建核心数据库 bank_system",
+          "-- 数据库需支持 UTF8 编码，连接用户为 postgres",
+          "",
+          "-- 请补充：创建数据库 bank_system 的语句"
+        ],
+        "answer": [
+          "CREATE DATABASE bank_system;"
+        ]
+      },
+      {
+        "taskId": "1.2",
+        "title": "多模式实战",
+        "guide": [
+          "-- 【业务背景】银行按零售、对公、审计分模块管理数据",
+          "-- 需在当前数据库下创建 bank_schema 模式，隔离零售业务数据",
+          "",
+          "-- 请补充：创建模式 bank_schema 的语句"
+        ],
+        "answer": [
+          "CREATE SCHEMA bank_schema;"
+        ]
+      },
+      {
+        "taskId": "1.3",
+        "title": "建数据表",
+        "guide": [
+          "-- 【业务背景】柜面开户需记录客户信息",
+          "-- 请创建 customers 表，表结构如下：",
+          "--   customer_id INTEGER 主键",
+          "--   name        VARCHAR(50) 非空",
+          "--   id_card     VARCHAR(18) 非空",
+          "--   phone       VARCHAR(15)",
+          "--   balance     DECIMAL(12,2) 默认值 0",
+          "",
+          "-- 请补充：CREATE TABLE customers 语句"
+        ],
+        "answer": [
+          "CREATE TABLE customers (customer_id INTEGER PRIMARY KEY, name VARCHAR(50) NOT NULL, id_card VARCHAR(18) NOT NULL, phone VARCHAR(15), balance DECIMAL(12,2) DEFAULT 0);"
+        ]
+      },
+      {
+        "taskId": "1.4",
+        "title": "约束实战",
+        "guide": [
+          "-- 【业务背景】监管要求：账户余额不得为负、身份证号全局唯一",
+          "-- 现有表：customers(customer_id, name, id_card)、accounts(account_id, customer_id, balance)",
+          "",
+          "-- 步骤1：为 accounts.balance 添加检查约束（balance >= 0）",
+          "-- 请补充：ALTER TABLE ... ADD CONSTRAINT ... CHECK 语句"
+        ],
+        "answer": [
+          "ALTER TABLE accounts ADD CONSTRAINT chk_balance CHECK (balance >= 0);"
+        ]
+      },
+      {
+        "taskId": "2.1",
+        "title": "银行系统建表",
+        "guide": [
+          "-- 【业务背景】网点柜员为新客户\"张三\"办理开户",
+          "-- customers 表已存在，需录入该客户信息",
+          "-- 身份证号：110101199001011234",
+          "",
+          "-- 请补充：INSERT INTO customers 语句（customer_id=1, name=张三）"
+        ],
+        "answer": [
+          "INSERT INTO customers (customer_id, name, id_card) VALUES (1, '张三', '110101199001011234');"
+        ]
+      },
+      {
+        "taskId": "2.2",
+        "title": "安全改密脚本",
+        "guide": [
+          "-- 【业务背景】客户在手机银行APP修改密码",
+          "-- 安全要求：必须校验旧密码正确后才允许设置新密码",
+          "-- 已知：account_id = 1，旧密码 old123，新密码 new456",
+          "",
+          "-- 修改密码语句（已给出 SET 部分）",
+          "UPDATE accounts SET password = 'new456'",
+          "-- 请补充：WHERE 条件（account_id = 1 且 password = 'old123'）"
+        ],
+        "answer": [
+          "UPDATE accounts SET password = 'new456' WHERE account_id = 1 AND password = 'old123';"
+        ]
+      },
+      {
+        "taskId": "2.3",
+        "title": "挂失银行卡",
+        "guide": [
+          "-- 【业务背景】客户致电客服称银行卡遗失，需立即远程挂失",
+          "-- 挂失操作：status 改为 frozen，frozen_at 记录当前时间",
+          "-- 挂失条件：account_id = 1",
+          "",
+          "-- 挂失语句（已给出 SET 部分）",
+          "UPDATE accounts SET status = 'frozen', frozen_at = CURRENT_TIMESTAMP",
+          "-- 请补充：WHERE 条件（account_id = 1）"
+        ],
+        "answer": [
+          "UPDATE accounts SET status = 'frozen', frozen_at = CURRENT_TIMESTAMP WHERE account_id = 1;"
+        ]
+      },
+      {
+        "taskId": "3.1",
+        "title": "视图创建实战",
+        "guide": [
+          "-- 【业务背景】大堂经理需频繁查看\"客户-账户-余额\"总览",
+          "-- 请创建视图 v_customer_accounts 封装该查询",
+          "",
+          "CREATE VIEW v_customer_accounts AS",
+          "SELECT c.name, a.account_id, a.balance",
+          "FROM customers c",
+          "INNER JOIN accounts a ON c.customer_id = a.customer_id",
+          "-- 请补充：WHERE 条件（只查 status = 'active' 的账户）"
+        ],
+        "answer": [
+          "CREATE VIEW v_customer_accounts AS SELECT c.name, a.account_id, a.balance FROM customers c INNER JOIN accounts a ON c.customer_id = a.customer_id WHERE a.status = 'active';"
+        ]
+      },
+      {
+        "taskId": "3.2",
+        "title": "存储过程实战",
+        "guide": [
+          "-- 【业务背景】跨行转账需封装为存储过程，保证原子性",
+          "-- 参数：p_from_id 转出账户, p_to_id 转入账户, p_amount 金额",
+          "",
+          "CREATE OR REPLACE PROCEDURE transfer(p_from_id INTEGER, p_to_id INTEGER, p_amount DECIMAL(12,2))",
+          "BEGIN",
+          "    UPDATE accounts SET balance = balance - p_amount WHERE account_id = p_from_id;",
+          "    UPDATE accounts SET balance = balance + p_amount WHERE account_id = p_to_id;",
+          "-- 请补充：向 transactions 表插入转账记录",
+          "END;"
+        ],
+        "answer": [
+          "CREATE OR REPLACE PROCEDURE transfer(p_from_id INTEGER, p_to_id INTEGER, p_amount DECIMAL(12,2))",
+          "BEGIN",
+          "    UPDATE accounts SET balance = balance - p_amount WHERE account_id = p_from_id;",
+          "    UPDATE accounts SET balance = balance + p_amount WHERE account_id = p_to_id;",
+          "    INSERT INTO transactions (tx_id, account_id, type, amount) VALUES (1, p_from_id, 'transfer', p_amount);",
+          "END;"
+        ]
+      },
+      {
+        "taskId": "3.3",
+        "title": "触发器实战",
+        "guide": [
+          "-- 【业务背景】客户开户后需自动记录余额变更审计日志",
+          "-- 审计表和触发器函数已创建好（照抄即可）：",
+          "CREATE TABLE audit_log (log_id SERIAL PRIMARY KEY, table_name VARCHAR(50), old_val DECIMAL(12,2), new_val DECIMAL(12,2), created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);",
+          "CREATE OR REPLACE FUNCTION log_balance_change() RETURNS TRIGGER AS $$ BEGIN INSERT INTO audit_log (table_name, old_val, new_val) VALUES ('accounts', OLD.balance, NEW.balance); RETURN NEW; END; $$ LANGUAGE plpgsql;",
+          "",
+          "-- 请补充：CREATE TRIGGER trg_balance_audit，AFTER UPDATE ON accounts，FOR EACH ROW EXECUTE log_balance_change()"
+        ],
+        "answer": [
+          "CREATE TRIGGER trg_balance_audit AFTER UPDATE ON accounts FOR EACH ROW EXECUTE FUNCTION log_balance_change();"
+        ]
+      },
+      {
+        "taskId": "3.4",
+        "title": "事务实战",
+        "guide": [
+          "-- 【业务背景】双11转账并发激增，需确保扣款和入账同时成功或同时失败",
+          "-- 从 account_id=1 向 account_id=2 转账 500 元",
+          "",
+          "START TRANSACTION;",
+          "UPDATE accounts SET balance = balance - 500 WHERE account_id = 1;",
+          "SAVEPOINT sp1;",
+          "",
+          "-- 请补充：收款语句（account_id=2 加 500）并提交事务"
+        ],
+        "answer": [
+          "START TRANSACTION;",
+          "UPDATE accounts SET balance = balance - 500 WHERE account_id = 1;",
+          "SAVEPOINT sp1;",
+          "UPDATE accounts SET balance = balance + 500 WHERE account_id = 2;",
+          "COMMIT;"
+        ]
+      },
+      {
+        "taskId": "4.1",
+        "title": "全密态建表实战",
+        "guide": [
+          "-- 【业务背景】银保监会要求身份证号、手机号必须加密存储",
+          "-- 请创建含加密列的 sec_users 表",
+          "",
+          "CREATE TABLE sec_users (",
+          "    id      INTEGER PRIMARY KEY,",
+          "    name    VARCHAR(50),",
+          "    id_card VARCHAR(18) ENCRYPTED WITH CEIL_GROUP,",
+          "-- 请补充：phone 字段，VARCHAR(15)，ENCRYPTED WITH DET",
+          ");"
+        ],
+        "answer": [
+          "CREATE TABLE sec_users (id INTEGER PRIMARY KEY, name VARCHAR(50), id_card VARCHAR(18) ENCRYPTED WITH CEIL_GROUP, phone VARCHAR(15) ENCRYPTED WITH DET);"
+        ]
+      },
+      {
+        "taskId": "4.2",
+        "title": "DB4AI 实战",
+        "guide": [
+          "-- 【业务背景】零售部需识别\"高流失风险客户\"以便精准挽留",
+          "-- 使用 DB4AI 在库内训练 xgboost 流失预测模型",
+          "-- 数据源：customer_data 表，目标字段：churn_label",
+          "",
+          "CREATE MODEL churn_model USING xgboost",
+          "FROM customer_data",
+          "TARGET churn_label",
+          "-- 请补充：FEATURES 括号内添加 age, balance, tx_count"
+        ],
+        "answer": [
+          "CREATE MODEL churn_model USING xgboost FROM customer_data TARGET churn_label FEATURES (age, balance, tx_count);"
+        ]
+      },
+      {
+        "taskId": "5.1",
+        "title": "性能优化实战",
+        "guide": [
+          "-- 【业务背景】双11活动期间查询响应从50ms飙升至2000ms",
+          "-- 已通过创建索引缓解，现需分析执行计划验证优化效果",
+          "",
+          "CREATE INDEX idx_acct_status_balance ON accounts (status, balance);",
+          "",
+          "-- 请补充：EXPLAIN 查询 status=active 且 balance>1000 的语句"
+        ],
+        "answer": [
+          "CREATE INDEX idx_acct_status_balance ON accounts (status, balance);",
+          "EXPLAIN SELECT * FROM accounts WHERE status = 'active' AND balance > 1000;"
+        ]
+      },
+      {
+        "taskId": "5.2",
+        "title": "贡献 SQL 实战",
+        "guide": [
+          "-- 【业务背景】向开源社区贡献银行账户查询工具脚本",
+          "-- 功能：查询活跃账户余额排行",
+          "",
+          "SELECT account_id, balance",
+          "FROM accounts",
+          "WHERE status = 'active'",
+          "-- 请补充：ORDER BY balance 降序"
+        ],
+        "answer": [
+          "SELECT account_id, balance FROM accounts WHERE status = 'active' ORDER BY balance DESC;"
+        ]
+      }
+    ]
+  },
+  "mindmap.ts": {
+    "MMD": {
+      "center": "数据库技能",
+      "branches": [
+        {
+          "id": "1",
+          "name": "能够使用数据库",
+          "stars": 1,
+          "children": [
+            {
+              "id": "1.1",
+              "name": "安装和配置数据库",
+              "children": []
+            },
+            {
+              "id": "1.2",
+              "name": "建库建表",
+              "children": [
+                {
+                  "id": "1.2.1",
+                  "name": "使用create、alter建库表和修改表"
+                },
+                {
+                  "id": "1.2.2",
+                  "name": "使用Data Studio可视化工具"
+                }
+              ]
+            },
+            {
+              "id": "1.3",
+              "name": "数据表管理",
+              "children": [
+                {
+                  "id": "1.3.1",
+                  "name": "数据表关系与约束"
+                },
+                {
+                  "id": "1.3.2",
+                  "name": "行存表与列存表"
+                },
+                {
+                  "id": "1.3.3",
+                  "name": "内存表"
+                },
+                {
+                  "id": "1.3.4",
+                  "name": "增删改查基本语句"
+                }
+              ]
+            },
+            {
+              "id": "1.4",
+              "name": "编写sql语句",
+              "children": [
+                {
+                  "id": "1.4.1",
+                  "name": "子查询"
+                },
+                {
+                  "id": "1.4.2",
+                  "name": "模糊查询"
+                },
+                {
+                  "id": "1.4.3",
+                  "name": "分组查询"
+                },
+                {
+                  "id": "1.4.4",
+                  "name": "多表查询"
+                },
+                {
+                  "id": "1.4.5",
+                  "name": "聚集查询"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2",
+          "name": "能够实现数据优化和封装",
+          "stars": 2,
+          "children": [
+            {
+              "id": "2.1",
+              "name": "查询优化",
+              "children": [
+                {
+                  "id": "2.1.1",
+                  "name": "使用视图优化查询"
+                },
+                {
+                  "id": "2.1.2",
+                  "name": "使用索引优化查询"
+                },
+                {
+                  "id": "2.1.3",
+                  "name": "使用游标优化查询"
+                }
+              ]
+            },
+            {
+              "id": "2.2",
+              "name": "封装业务",
+              "children": [
+                {
+                  "id": "2.2.1",
+                  "name": "使用事务实现业务数据一致性"
+                },
+                {
+                  "id": "2.2.2",
+                  "name": "使用存储过程封装业务操作"
+                },
+                {
+                  "id": "2.2.3",
+                  "name": "使用触发器实现日志管理"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3",
+          "name": "能够进行数据库设计",
+          "stars": 3,
+          "children": [
+            {
+              "id": "3.1",
+              "name": "根据需求绘制E-R图",
+              "children": []
+            },
+            {
+              "id": "3.2",
+              "name": "使用三范式进行数据库设计",
+              "children": []
+            },
+            {
+              "id": "3.3",
+              "name": "概念、逻辑、物理结构设计",
+              "children": []
+            },
+            {
+              "id": "3.4",
+              "name": "正则化与反范式化",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "4",
+          "name": "能够进行数据库开发",
+          "stars": 3,
+          "children": [
+            {
+              "id": "4.1",
+              "name": "开发设计规范",
+              "children": []
+            },
+            {
+              "id": "4.2",
+              "name": "接口开发",
+              "children": [
+                {
+                  "id": "4.2.1",
+                  "name": "JDBC接口"
+                },
+                {
+                  "id": "4.2.2",
+                  "name": "ODBC接口"
+                },
+                {
+                  "id": "4.2.3",
+                  "name": "Python接口"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "5",
+          "name": "能够实现数据库迁移",
+          "stars": 4,
+          "children": [
+            {
+              "id": "5.1",
+              "name": "全量迁移",
+              "children": []
+            },
+            {
+              "id": "5.2",
+              "name": "增量迁移",
+              "children": []
+            },
+            {
+              "id": "5.3",
+              "name": "反向迁移",
+              "children": []
+            },
+            {
+              "id": "5.4",
+              "name": "数据校验",
+              "children": []
+            },
+            {
+              "id": "5.5",
+              "name": "一站式迁移工具",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "6",
+          "name": "能够数据库性能调优",
+          "stars": 5,
+          "children": [
+            {
+              "id": "6.1",
+              "name": "执行计划与WDR",
+              "children": []
+            },
+            {
+              "id": "6.2",
+              "name": "表结构优化",
+              "children": []
+            },
+            {
+              "id": "6.3",
+              "name": "索引优化",
+              "children": []
+            },
+            {
+              "id": "6.4",
+              "name": "子查询优化",
+              "children": []
+            },
+            {
+              "id": "6.5",
+              "name": "参数优化",
+              "children": []
+            },
+            {
+              "id": "6.6",
+              "name": "sql改写",
+              "children": []
+            },
+            {
+              "id": "6.7",
+              "name": "CBO优化器",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "7",
+          "name": "掌握数据库高级特性",
+          "stars": 5,
+          "children": [
+            {
+              "id": "7.1",
+              "name": "安全特性",
+              "children": []
+            },
+            {
+              "id": "7.2",
+              "name": "MOT",
+              "children": []
+            },
+            {
+              "id": "7.3",
+              "name": "A特性",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "8",
+          "name": "成为数据库开发者",
+          "stars": 5,
+          "children": [
+            {
+              "id": "8.1",
+              "name": "社区组织",
+              "children": []
+            },
+            {
+              "id": "8.2",
+              "name": "社区贡献",
+              "children": []
+            },
+            {
+              "id": "8.3",
+              "name": "代码发布",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "badges.ts": {
+    "BADGES": [
+      {
+        "icon": "🌱",
+        "name": "初入江湖",
+        "desc": "完成第一个实训任务",
+        "condition": "完成任意1个闯关任务",
+        "unlocked": false,
+        "color": "#10B981"
+      },
+      {
+        "icon": "🔧",
+        "name": "建库能手",
+        "desc": "完成实验1全部任务",
+        "condition": "完成实验1的4个任务（建库、建模式、建表、建约束）",
+        "unlocked": false,
+        "color": "#0052FF"
+      },
+      {
+        "icon": "✍️",
+        "name": "SQL新秀",
+        "desc": "编写并执行10条SQL",
+        "condition": "在SQL终端中累计执行10条SQL语句",
+        "unlocked": false,
+        "color": "#7C3AED"
+      },
+      {
+        "icon": "📝",
+        "name": "数据录入员",
+        "desc": "完成数据录入任务",
+        "condition": "完成实验2的任务2.1（录入数据）",
+        "unlocked": false,
+        "color": "#0891B2"
+      },
+      {
+        "icon": "�",
+        "name": "密码守护者",
+        "desc": "完成修改密码任务",
+        "condition": "完成实验2的任务2.2（修改密码）",
+        "unlocked": false,
+        "color": "#6366F1"
+      },
+      {
+        "icon": "�🛡️",
+        "name": "安全卫士",
+        "desc": "完成全密态数据库任务",
+        "condition": "完成实验4的任务4.1（全密态数据库）",
+        "unlocked": false,
+        "color": "#F59E0B"
+      },
+      {
+        "icon": "👁️",
+        "name": "视图架构师",
+        "desc": "完成视图优化查询",
+        "condition": "完成实验3的任务3.1（视图优化查询）",
+        "unlocked": false,
+        "color": "#3B82F6"
+      },
+      {
+        "icon": "⚙️",
+        "name": "过程工程师",
+        "desc": "完成存储过程任务",
+        "condition": "完成实验3的任务3.2（存储过程模块化查询）",
+        "unlocked": false,
+        "color": "#8B5CF6"
+      },
+      {
+        "icon": "🔗",
+        "name": "触发器大师",
+        "desc": "完成触发器任务",
+        "condition": "完成实验3的任务3.3（触发器自动开卡）",
+        "unlocked": false,
+        "color": "#EC4899"
+      },
+      {
+        "icon": "💰",
+        "name": "事务守护者",
+        "desc": "完成事务转账任务",
+        "condition": "完成实验3的任务3.4（事务转账异常处理）",
+        "unlocked": false,
+        "color": "#F97316"
+      },
+      {
+        "icon": "🤖",
+        "name": "AI探索者",
+        "desc": "完成DB4AI任务",
+        "condition": "完成实验4的任务4.2（DB4AI）",
+        "unlocked": false,
+        "color": "#06B6D4"
+      },
+      {
+        "icon": "⚡",
+        "name": "性能猎手",
+        "desc": "完成性能调优任务",
+        "condition": "完成实验5的任务5.1（系统性能调优）",
+        "unlocked": false,
+        "color": "#EF4444"
+      },
+      {
+        "icon": "🚀",
+        "name": "迁移大师",
+        "desc": "完成数据库迁移任务",
+        "condition": "完成实验5的任务5.2（社区贡献）",
+        "unlocked": false,
+        "color": "#0891B2"
+      },
+      {
+        "icon": "🏆",
+        "name": "全能王者",
+        "desc": "解锁全部5个实验",
+        "condition": "完成全部14个闯关任务",
+        "unlocked": false,
+        "color": "#F59E0B"
+      },
+      {
+        "icon": "🌟",
+        "name": "社区之星",
+        "desc": "向社区提交贡献",
+        "condition": "完成实验5的任务5.2（社区贡献）",
+        "unlocked": false,
+        "color": "#6366F1"
+      },
+      {
+        "icon": "🎯",
+        "name": "百分百中",
+        "desc": "单次任务满分通过",
+        "condition": "任意一个闯关任务一次性通过所有3个阶段",
+        "unlocked": false,
+        "color": "#EC4899"
+      },
+      {
+        "icon": "🔥",
+        "name": "七日连击",
+        "desc": "连续7天完成实训",
+        "condition": "连续7天每天至少完成1个闯关任务",
+        "unlocked": false,
+        "color": "#F97316"
+      },
+      {
+        "icon": "📚",
+        "name": "知识探路者",
+        "desc": "阅读10个教材小节",
+        "condition": "在教材阅读页面累计阅读10个不同小节",
+        "unlocked": false,
+        "color": "#10B981"
+      },
+      {
+        "icon": "🧠",
+        "name": "AI对话达人",
+        "desc": "与AI助手对话20次",
+        "condition": "与AI学习助手累计对话20次",
+        "unlocked": false,
+        "color": "#7C3AED"
+      },
+      {
+        "icon": "💎",
+        "name": "数据工匠",
+        "desc": "完成实验2全部任务",
+        "condition": "完成实验2的3个任务（录入、改密、挂失）",
+        "unlocked": false,
+        "color": "#0EA5E9"
+      }
+    ]
+  },
+  "knowledgeGraph.ts": {
+    "ABILITIES": [
+      {
+        "key": "1",
+        "label": "能够使用数据库",
+        "color": "#00e5ff",
+        "tasks": [
+          "1.1",
+          "1.2",
+          "1.3",
+          "1.4",
+          "2.1",
+          "2.2",
+          "2.3"
+        ],
+        "textureType": "rock",
+        "hasRing": false
+      },
+      {
+        "key": "2",
+        "label": "能够实现数据优化和封装",
+        "color": "#4D7CFF",
+        "tasks": [
+          "3.1",
+          "3.2",
+          "3.3",
+          "3.4"
+        ],
+        "textureType": "ice",
+        "hasRing": false
+      },
+      {
+        "key": "3",
+        "label": "能够进行数据库设计",
+        "color": "#22D3EE",
+        "tasks": [
+          "1.3",
+          "1.4"
+        ],
+        "textureType": "gasStripe",
+        "hasRing": false
+      },
+      {
+        "key": "4",
+        "label": "能够进行数据库开发",
+        "color": "#A78BFA",
+        "tasks": [],
+        "textureType": "gasSwirl",
+        "hasRing": true
+      },
+      {
+        "key": "5",
+        "label": "能够实现数据库迁移",
+        "color": "#34D399",
+        "tasks": [],
+        "textureType": "greenRock",
+        "hasRing": false
+      },
+      {
+        "key": "6",
+        "label": "能够数据库性能调优",
+        "color": "#F87171",
+        "tasks": [
+          "5.1"
+        ],
+        "textureType": "mars",
+        "hasRing": false
+      },
+      {
+        "key": "7",
+        "label": "掌握数据库高级特性",
+        "color": "#F59E0B",
+        "tasks": [
+          "4.1",
+          "4.2"
+        ],
+        "textureType": "jupiter",
+        "hasRing": true
+      },
+      {
+        "key": "8",
+        "label": "成为数据库开发者",
+        "color": "#FB7185",
+        "tasks": [
+          "5.2"
+        ],
+        "textureType": "neptune",
+        "hasRing": false
+      }
+    ],
+    "ECO_LEVEL_NAMES": [
+      "荒芜",
+      "萌芽",
+      "成形",
+      "繁茂",
+      "繁荣"
+    ]
+  },
+  "taskDetail.ts": {
+    "TASK_DETAIL": {
+      "1.1": {
+        "desc": "【业务场景】某城商行新核心系统上线，科技部需从零搭建数据库环境，用于存储全行客户与账户数据。请创建一个名为 bank_system 的数据库。",
+        "hint": "使用 CREATE DATABASE 语句创建数据库。注意数据库名称命名规范，建议使用小写字母和下划线。",
+        "kp": "CREATE DATABASE 语法、数据库命名规范、权限要求",
+        "tpl": "CREATE DATABASE bank_system;"
+      },
+      "1.2": {
+        "desc": "【业务场景】银行业务按零售、对公、审计分模块管理，需在同一数据库下通过模式隔离不同业务线数据。请创建 bank_schema 模式。",
+        "hint": "使用 CREATE SCHEMA 语句。需要先连接到目标数据库再创建模式。",
+        "kp": "CREATE SCHEMA 语法、模式的作用、数据库与模式的关系",
+        "tpl": "CREATE SCHEMA bank_schema;"
+      },
+      "1.3": {
+        "desc": "【业务场景】柜面开户时需记录客户基本信息和账户余额。请创建客户表(customers)、账户表(accounts)、交易记录表(transactions)。",
+        "hint": "使用 CREATE TABLE 定义表结构，包含主键、字段类型、NOT NULL约束等。",
+        "kp": "CREATE TABLE 语法、常用数据类型、主键约束",
+        "tpl": "CREATE TABLE customers (customer_id INTEGER PRIMARY KEY, name VARCHAR(50) NOT NULL);"
+      },
+      "1.4": {
+        "desc": "【业务场景】监管要求账户余额不得为负、身份证号不得重复、账户必须关联有效客户。请为数据表添加外键、唯一、检查约束。",
+        "hint": "使用 ALTER TABLE ADD CONSTRAINT 或在 CREATE TABLE 中直接定义约束。",
+        "kp": "FOREIGN KEY、UNIQUE、CHECK约束、ALTER TABLE语法",
+        "tpl": "ALTER TABLE accounts ADD CONSTRAINT fk_customer FOREIGN KEY (customer_id) REFERENCES customers(customer_id);"
+      },
+      "2.1": {
+        "desc": "【业务场景】网点柜员为新客户\"张三\"办理开户，需将客户信息和初始账户录入系统。请录入客户、账户及初始交易数据。",
+        "hint": "使用 INSERT INTO 语句插入数据，注意字符串用单引号包裹，日期格式规范。",
+        "kp": "INSERT INTO 语法、批量插入、数据类型匹配",
+        "tpl": "INSERT INTO customers VALUES (1, '张三', '110101199001011234', '13800138000');"
+      },
+      "2.2": {
+        "desc": "【业务场景】客户在手机银行APP修改密码，系统必须校验旧密码正确后才允许设置新密码，防止密码被恶意篡改。请编写安全改密脚本。",
+        "hint": "使用 UPDATE 语句修改数据，配合 WHERE 条件定位特定记录。",
+        "kp": "UPDATE 语法、WHERE条件、数据安全验证逻辑",
+        "tpl": "UPDATE accounts SET password = 'newPwd' WHERE account_id = 1;"
+      },
+      "2.3": {
+        "desc": "【业务场景】客户致电客服称银行卡遗失，需立即远程挂失以防资金被盗。请将账户状态标记为\"已挂失\"并记录挂失时间。",
+        "hint": "使用 UPDATE 修改账户状态字段，同时更新挂失时间戳。",
+        "kp": "UPDATE多字段更新、状态字段设计、CURRENT_TIMESTAMP",
+        "tpl": "UPDATE accounts SET status = 'frozen' WHERE account_id = 1;"
+      },
+      "3.1": {
+        "desc": "【业务场景】网点大堂经理需频繁查看\"客户-账户-余额\"总览，每次手写多表关联效率低。请创建视图简化该查询。",
+        "hint": "使用 CREATE VIEW 将复杂查询封装为视图，提高查询可读性和复用性。",
+        "kp": "CREATE VIEW 语法、视图的优缺点、WITH CHECK OPTION",
+        "tpl": "CREATE VIEW v_customer_accounts AS SELECT * FROM customers;"
+      },
+      "3.2": {
+        "desc": "【业务场景】跨行转账需保证\"A扣款、B入账、记流水\"三步同时成功或同时失败，避免资金不一致。请创建转账存储过程。",
+        "hint": "使用 CREATE PROCEDURE 定义存储过程，内部使用多条SQL和事务控制。",
+        "kp": "CREATE PROCEDURE、IN/OUT参数、事务控制",
+        "tpl": "CREATE PROCEDURE transfer(IN from_id INT, IN to_id INT, IN amount DECIMAL) BEGIN END;"
+      },
+      "3.3": {
+        "desc": "【业务场景】客户开户后需自动生成一条\"开户\"交易记录并通知风控系统，避免人工遗漏。请创建触发器自动完成。",
+        "hint": "使用 CREATE TRIGGER 定义 AFTER INSERT 触发器，自动执行关联操作。",
+        "kp": "CREATE TRIGGER 语法、BEFORE/AFTER触发时机、NEW/OLD引用",
+        "tpl": "CREATE TRIGGER trg_account_open AFTER INSERT ON accounts FOR EACH ROW BEGIN END;"
+      },
+      "3.4": {
+        "desc": "【业务场景】双11期间转账并发量激增，可能出现扣款成功但入账失败的异常。请用事务+保存点确保转账安全可回滚。",
+        "hint": "使用 START TRANSACTION / COMMIT / ROLLBACK 控制事务边界。",
+        "kp": "ACID特性、事务隔离级别、ROLLBACK TO SAVEPOINT",
+        "tpl": "START TRANSACTION; UPDATE accounts SET balance = balance - 500 WHERE account_id = 1; COMMIT;"
+      },
+      "4.1": {
+        "desc": "【业务场景】银保监会要求客户身份证号、手机号等敏感信息必须加密存储，明文不得落库。请创建含加密列的全密态表。",
+        "hint": "全密态数据库支持数据在客户端加密、服务端密态运算。需使用密态相关驱动。",
+        "kp": "全密态数据库原理、客户端加密、密钥管理",
+        "tpl": "-- 全密态数据库操作示例"
+      },
+      "4.2": {
+        "desc": "【业务场景】零售部希望识别\"高流失风险客户\"以便精准挽留，需基于年龄、余额、交易频次等特征训练流失预测模型。请使用DB4AI训练模型。",
+        "hint": "DB4AI支持在数据库内直接进行AI训练和预测，无需数据导出。",
+        "kp": "DB4AI架构、CREATE MODEL语法、PREDICT BY推理",
+        "tpl": "-- DB4AI 训练示例"
+      },
+      "5.1": {
+        "desc": "【业务场景】双11活动期间账户查询响应从50ms飙升至2000ms，用户投诉激增。请通过创建索引和分析执行计划定位并解决慢查询。",
+        "hint": "使用 EXPLAIN 分析查询执行计划，识别全表扫描和索引缺失问题。",
+        "kp": "EXPLAIN执行计划、WDR报告、索引优化、参数调优",
+        "tpl": "EXPLAIN SELECT * FROM transactions WHERE account_id = 1;"
+      },
+      "5.2": {
+        "desc": "【业务场景】技术团队在使用 openGauss 过程中发现了Bug并开发了修复补丁，希望按社区规范提交贡献。请编写含规范注释的SQL脚本。",
+        "hint": "访问开源社区官网，了解贡献指南和代码仓库。",
+        "kp": "社区组织架构、贡献流程、代码规范、CLA签署",
+        "tpl": "-- 开源社区贡献指南"
+      }
+    }
+  },
+  "nodeInfo.ts": {
+    "NODE_INFO": {
+      "1": {
+        "name": "能够使用数据库",
+        "stars": 1,
+        "prereq": "无",
+        "desc": "掌握数据库的基本使用能力，包括安装配置、建库建表、数据表管理和 SQL 语句编写。",
+        "content": "安装配置数据库、建库建表、数据表管理、编写SQL语句",
+        "goal": "能够独立完成数据库的安装部署、库表创建、数据管理和基本查询操作"
+      },
+      "2": {
+        "name": "能够实现数据优化和封装",
+        "stars": 2,
+        "prereq": "1",
+        "desc": "掌握数据库查询优化和业务逻辑封装的能力，包括视图索引优化、事务、存储过程和触发器。",
+        "content": "视图优化、索引优化、事务管理、存储过程、触发器",
+        "goal": "能够使用视图和索引优化查询性能，使用事务、存储过程和触发器封装业务逻辑"
+      },
+      "3": {
+        "name": "能够进行数据库设计",
+        "stars": 3,
+        "prereq": "2",
+        "desc": "掌握数据库设计的方法论和流程，包括 ER 图绘制、范式理论、三层次设计和规范化权衡。",
+        "content": "ER图绘制、三范式、概念/逻辑/物理设计、正则化与反范式化",
+        "goal": "能够根据业务需求进行规范化的数据库设计"
+      },
+      "4": {
+        "name": "能够进行数据库开发",
+        "stars": 3,
+        "prereq": "3",
+        "desc": "掌握数据库开发的规范和接口技术，包括开发设计规范和 JDBC/ODBC/Python 接口开发。",
+        "content": "开发设计规范、JDBC接口、ODBC接口、Python接口",
+        "goal": "能够遵循开发规范进行数据库应用开发"
+      },
+      "5": {
+        "name": "能够实现数据库迁移",
+        "stars": 4,
+        "prereq": "1",
+        "desc": "掌握数据库迁移的全流程，包括全量迁移、增量迁移、反向迁移、数据校验和迁移工具使用。",
+        "content": "全量迁移、增量迁移、反向迁移、数据校验、一站式迁移工具",
+        "goal": "能够完成各种类型的数据库迁移任务并验证数据正确性"
+      },
+      "6": {
+        "name": "能够进行数据库性能调优",
+        "stars": 5,
+        "prereq": "2",
+        "desc": "掌握数据库性能调优的全面技能，包括执行计划分析、表结构优化、索引优化、SQL 优化和参数调优。",
+        "content": "执行计划与WDR、表结构优化、索引优化、子查询优化、参数优化、SQL优化、CRON任务",
+        "goal": "能够全面分析和优化数据库性能"
+      },
+      "7": {
+        "name": "掌握数据库高级特性",
+        "stars": 5,
+        "prereq": "1",
+        "desc": "学习数据库的高级特性，包括安全特性、内存优化表(MOT)和其他 AI 特性。",
+        "content": "全密态与透明加密、MOT内存优化表、AI特性",
+        "goal": "了解并掌握数据库的高级特性"
+      },
+      "8": {
+        "name": "成为数据库开发者",
+        "stars": 5,
+        "prereq": "无",
+        "desc": "了解开源社区组织和贡献方式，学习如何参与社区贡献和代码发布流程。",
+        "content": "社区组织结构、贡献流程、代码发布",
+        "goal": "能够参与开源社区贡献和代码发布"
+      },
+      "1.1": {
+        "name": "安装和配置数据库",
+        "stars": 2,
+        "prereq": "无",
+        "desc": "学习如何在 Linux 环境下安装和配置数据库，包括环境准备、软件安装、初始化配置等步骤。",
+        "content": "数据库安装包下载、环境依赖检查、安装流程、配置文件修改、服务启动与停止",
+        "goal": "掌握数据库的安装部署流程，能够独立完成数据库环境的搭建"
+      },
+      "1.2": {
+        "name": "建库建表",
+        "stars": 2,
+        "prereq": "1.1",
+        "desc": "学习使用 SQL 语句和可视化工具创建数据库和数据表，掌握 DDL 基本操作和图形化管理工具的使用。",
+        "content": "CREATE DATABASE、CREATE TABLE、ALTER TABLE、Data Studio 可视化工具",
+        "goal": "熟练使用 DDL 语句和图形化工具进行数据库对象的创建和修改"
+      },
+      "1.3": {
+        "name": "数据表管理",
+        "stars": 2,
+        "prereq": "1.2",
+        "desc": "学习数据表的约束机制、存储方式和基本增删改查操作，确保数据完整性和高效管理。",
+        "content": "表关系与约束、行存表与列存表、内存表、INSERT/UPDATE/DELETE/SELECT",
+        "goal": "理解数据完整性约束，掌握不同存储方式的特点，熟练进行基本 DML 操作"
+      },
+      "1.4": {
+        "name": "编写sql语句",
+        "stars": 2,
+        "prereq": "1.3",
+        "desc": "学习编写复杂的 SQL 查询语句，包括子查询、嵌套查询、分组查询、多表查询和聚集查询。",
+        "content": "子查询、嵌套查询、分组查询、多表连接查询、聚集函数",
+        "goal": "能够编写各种复杂查询语句，满足业务数据检索需求"
+      },
+      "2.1": {
+        "name": "查询优化",
+        "stars": 3,
+        "prereq": "1.4",
+        "desc": "学习使用视图和索引优化查询性能，提高数据库查询效率。",
+        "content": "视图创建与使用、索引类型与创建、查询性能优化",
+        "goal": "掌握视图和索引的使用方法，能够优化查询性能"
+      },
+      "2.2": {
+        "name": "封装业务",
+        "stars": 3,
+        "prereq": "1.3",
+        "desc": "学习使用事务、存储过程和触发器封装业务逻辑，保证数据一致性和自动化操作。",
+        "content": "事务ACID特性、存储过程、触发器",
+        "goal": "掌握事务、存储过程和触发器的使用，能够封装复杂业务逻辑"
+      },
+      "4.2": {
+        "name": "接口开发",
+        "stars": 3,
+        "prereq": "4.1",
+        "desc": "学习使用 JDBC、ODBC 和 Python 接口连接和操作数据库。",
+        "content": "JDBC驱动与连接池、ODBC配置、psycopg2与ORM",
+        "goal": "掌握多种编程语言的数据库接口开发"
+      },
+      "1.2.1": {
+        "name": "使用create,alter建库表和修改表",
+        "stars": 2,
+        "prereq": "1.1",
+        "desc": "学习使用 SQL 语句创建数据库、数据表，以及修改表结构的方法。",
+        "content": "CREATE DATABASE、CREATE TABLE、ALTER TABLE、DROP 语句",
+        "goal": "熟练使用 DDL 语句进行数据库对象的创建和修改"
+      },
+      "1.2.2": {
+        "name": "使用Data Studio可视化工具",
+        "stars": 1,
+        "prereq": "1.1",
+        "desc": "学习使用 官方提供的 Data Studio 图形化管理工具。",
+        "content": "Data Studio 安装、连接配置、可视化操作、SQL 编辑器使用",
+        "goal": "掌握 Data Studio 的基本使用，提高开发效率"
+      },
+      "1.3.1": {
+        "name": "数据表关系与约束",
+        "stars": 2,
+        "prereq": "1.2.1",
+        "desc": "学习数据表之间的关系类型和约束机制，确保数据完整性。",
+        "content": "主键约束、外键约束、唯一约束、检查约束、非空约束",
+        "goal": "理解数据完整性的重要性，能够设计合理的约束规则"
+      },
+      "1.3.2": {
+        "name": "行存表与列存表",
+        "stars": 3,
+        "prereq": "1.2.1",
+        "desc": "学习数据库的行存储和列存储两种表存储模式的特点和使用场景。",
+        "content": "行存表特点、列存表特点、适用场景、性能对比",
+        "goal": "理解行列存储的差异，能够根据业务场景选择合适的存储方式"
+      },
+      "1.3.3": {
+        "name": "内存表",
+        "stars": 3,
+        "prereq": "1.2.1",
+        "desc": "学习数据库内存表的特点和使用方法。",
+        "content": "内存表创建、数据管理、持久化策略、适用场景",
+        "goal": "掌握内存表的使用，提升高频访问数据的查询性能"
+      },
+      "1.3.4": {
+        "name": "增删改查基本语句",
+        "stars": 1,
+        "prereq": "1.2.1",
+        "desc": "学习 SQL 的基本增删改查操作。",
+        "content": "INSERT、UPDATE、DELETE、SELECT 语句",
+        "goal": "熟练掌握 SQL 的基本 DML 操作"
+      },
+      "1.4.1": {
+        "name": "子查询",
+        "stars": 2,
+        "prereq": "1.3.4",
+        "desc": "学习在 SQL 中使用子查询进行复杂数据检索。",
+        "content": "标量子查询、行子查询、列子查询、表子查询",
+        "goal": "掌握子查询的使用方法，能够编写复杂的查询语句"
+      },
+      "1.4.2": {
+        "name": "模糊查询",
+        "stars": 2,
+        "prereq": "1.3.4",
+        "desc": "学习在 SQL 中使用模糊查询进行模式匹配。",
+        "content": "LIKE、通配符、正则表达式匹配",
+        "goal": "掌握模糊查询的使用方法"
+      },
+      "1.4.3": {
+        "name": "分组查询",
+        "stars": 2,
+        "prereq": "1.3.4",
+        "desc": "学习使用 GROUP BY 进行数据分组和聚合计算。",
+        "content": "GROUP BY、HAVING、聚合函数(COUNT,SUM,AVG,MAX,MIN)",
+        "goal": "掌握分组查询的使用，能够进行数据统计分析"
+      },
+      "1.4.4": {
+        "name": "多表查询",
+        "stars": 2,
+        "prereq": "1.3.4",
+        "desc": "学习多表连接查询的各种方式。",
+        "content": "INNER JOIN、LEFT JOIN、RIGHT JOIN、FULL JOIN、CROSS JOIN",
+        "goal": "熟练掌握各种连接查询的使用场景和语法"
+      },
+      "1.4.5": {
+        "name": "聚集查询",
+        "stars": 2,
+        "prereq": "1.3.4",
+        "desc": "学习使用聚集函数进行数据汇总和统计。",
+        "content": "聚集函数、GROUP BY、HAVING、DISTINCT",
+        "goal": "掌握聚集查询的使用，能够进行复杂的数据统计"
+      },
+      "2.1.1": {
+        "name": "使用视图优化查询",
+        "stars": 3,
+        "prereq": "1.4.4",
+        "desc": "学习使用视图简化复杂查询，提高查询可读性和复用性。",
+        "content": "CREATE VIEW、视图的作用、可更新视图、视图性能",
+        "goal": "掌握视图的创建和使用，能够使用视图优化查询"
+      },
+      "2.1.2": {
+        "name": "使用索引优化查询",
+        "stars": 3,
+        "prereq": "1.4.4",
+        "desc": "学习索引的创建和使用，提升查询性能。",
+        "content": "索引类型、CREATE INDEX、索引选择、索引维护",
+        "goal": "理解索引原理，能够创建合适的索引提升查询性能"
+      },
+      "2.1.3": {
+        "name": "使用游标优化查询",
+        "stars": 3,
+        "prereq": "1.4.4",
+        "desc": "学习使用游标优化查询和处理结果集。",
+        "content": "游标声明、FETCH、游标参数、性能优化",
+        "goal": "掌握游标的使用方法，能够优化查询"
+      },
+      "2.2.1": {
+        "name": "使用事务实现业务数据一致性",
+        "stars": 3,
+        "prereq": "1.3.4",
+        "desc": "学习使用事务保证数据操作的原子性和一致性。",
+        "content": "事务ACID特性、START TRANSACTION、COMMIT、ROLLBACK、隔离级别",
+        "goal": "理解事务的重要性，能够使用事务保证数据一致性"
+      },
+      "2.2.2": {
+        "name": "使用存储过程封装业务操作",
+        "stars": 3,
+        "prereq": "1.3.4",
+        "desc": "学习使用存储过程封装复杂的业务逻辑。",
+        "content": "CREATE PROCEDURE、参数传递、流程控制、异常处理",
+        "goal": "掌握存储过程的编写，能够封装复杂的业务逻辑"
+      },
+      "2.2.3": {
+        "name": "使用触发器实现日志管理",
+        "stars": 3,
+        "prereq": "1.3.4",
+        "desc": "学习使用触发器自动执行特定操作。",
+        "content": "CREATE TRIGGER、触发时机、NEW/OLD引用、触发器管理",
+        "goal": "掌握触发器的使用，能够实现自动化业务逻辑"
+      },
+      "3.1": {
+        "name": "根据需求绘制ER图",
+        "stars": 3,
+        "prereq": "1.3.1",
+        "desc": "学习根据业务需求绘制实体关系图。",
+        "content": "实体识别、关系识别、属性定义、ER图绘制工具",
+        "goal": "能够根据需求设计出合理的ER图"
+      },
+      "3.2": {
+        "name": "使用三范式进行数据库设计",
+        "stars": 3,
+        "prereq": "3.1",
+        "desc": "学习数据库设计的三大范式，确保数据规范化。",
+        "content": "第一范式、第二范式、第三范式、规范化优缺点",
+        "goal": "理解三大范式，能够进行规范化的数据库设计"
+      },
+      "3.3": {
+        "name": "概念、逻辑、物理结构设计",
+        "stars": 3,
+        "prereq": "3.2",
+        "desc": "学习数据库设计的三个层次。",
+        "content": "概念设计、逻辑设计、物理设计、设计工具",
+        "goal": "掌握数据库设计的完整流程"
+      },
+      "3.4": {
+        "name": "正则化与反范式化",
+        "stars": 4,
+        "prereq": "3.2",
+        "desc": "学习正则化和反范式化的权衡。",
+        "content": "正则化优点、反范式化场景、性能权衡",
+        "goal": "能够在规范化和性能之间做出合理权衡"
+      },
+      "4.1": {
+        "name": "开发设计规范",
+        "stars": 3,
+        "prereq": "3.3",
+        "desc": "学习数据库开发设计规范。",
+        "content": "命名规范、SQL编码规范、性能规范、安全规范",
+        "goal": "掌握数据库开发的最佳实践"
+      },
+      "4.2.1": {
+        "name": "JDBC接口",
+        "stars": 3,
+        "prereq": "4.1",
+        "desc": "学习使用 JDBC 连接和操作数据库。",
+        "content": "JDBC驱动、连接配置、CRUD操作、连接池",
+        "goal": "掌握 JDBC 编程，能够开发数据库应用程序"
+      },
+      "4.2.2": {
+        "name": "ODBC接口",
+        "stars": 3,
+        "prereq": "4.1",
+        "desc": "学习使用 ODBC 连接数据库。",
+        "content": "ODBC配置、连接字符串、数据操作",
+        "goal": "掌握 ODBC 的配置和使用"
+      },
+      "4.2.3": {
+        "name": "Python接口",
+        "stars": 3,
+        "prereq": "4.1",
+        "desc": "学习使用 Python 连接和操作数据库。",
+        "content": "psycopg2、连接配置、CRUD操作、ORM使用",
+        "goal": "掌握 Python 数据库编程"
+      },
+      "5.1": {
+        "name": "全量迁移",
+        "stars": 4,
+        "prereq": "1.1",
+        "desc": "学习数据库全量迁移的方法和工具。",
+        "content": "迁移工具、数据导出导入、数据校验",
+        "goal": "掌握全量迁移的流程和工具使用"
+      },
+      "5.2": {
+        "name": "增量迁移",
+        "stars": 4,
+        "prereq": "5.1",
+        "desc": "学习数据库增量迁移的方法。",
+        "content": "增量同步、变更捕获、数据一致性",
+        "goal": "掌握增量迁移的实现方法"
+      },
+      "5.3": {
+        "name": "反向迁移",
+        "stars": 4,
+        "prereq": "5.1",
+        "desc": "学习从其他数据库迁移到目标数据库。",
+        "content": "MySQL迁移、PostgreSQL迁移、Oracle迁移",
+        "goal": "能够完成异构数据库迁移"
+      },
+      "5.4": {
+        "name": "数据校验",
+        "stars": 4,
+        "prereq": "5.1",
+        "desc": "学习迁移后的数据校验方法。",
+        "content": "数据对比、一致性检查、校验工具",
+        "goal": "能够验证迁移数据的正确性"
+      },
+      "5.5": {
+        "name": "一站式迁移工具",
+        "stars": 4,
+        "prereq": "5.1",
+        "desc": "学习使用一站式迁移工具。",
+        "content": "工具介绍、使用流程、常见问题",
+        "goal": "熟练使用迁移工具完成迁移任务"
+      },
+      "6.1": {
+        "name": "执行计划与WDR",
+        "stars": 5,
+        "prereq": "1.4.4",
+        "desc": "学习分析 SQL 执行计划和 WDR 报告。",
+        "content": "EXPLAIN、执行计划解读、WDR报告生成与分析",
+        "goal": "能够分析执行计划，识别性能问题"
+      },
+      "6.2": {
+        "name": "表结构优化",
+        "stars": 5,
+        "prereq": "6.1",
+        "desc": "学习优化表结构以提升性能。",
+        "content": "表分区、表分布、存储参数优化",
+        "goal": "能够优化表结构设计"
+      },
+      "6.3": {
+        "name": "索引优化",
+        "stars": 5,
+        "prereq": "6.1",
+        "desc": "学习索引的高级优化技巧。",
+        "content": "复合索引、索引选择性、索引失效场景",
+        "goal": "能够设计高效的索引策略"
+      },
+      "6.4": {
+        "name": "子查询优化",
+        "stars": 5,
+        "prereq": "6.1",
+        "desc": "学习优化子查询性能的方法。",
+        "content": "子查询改写、JOIN替代、物化视图",
+        "goal": "能够优化复杂子查询"
+      },
+      "6.5": {
+        "name": "参数优化",
+        "stars": 5,
+        "prereq": "6.1",
+        "desc": "学习数据库参数调优。",
+        "content": "关键参数、参数调整、性能监控",
+        "goal": "能够调整参数优化数据库性能"
+      },
+      "6.6": {
+        "name": "sql改写",
+        "stars": 5,
+        "prereq": "6.1",
+        "desc": "学习 SQL 语句的改写优化技巧。",
+        "content": "SQL改写规则、避免全表扫描、使用提示",
+        "goal": "能够改写SQL语句提升性能"
+      },
+      "6.7": {
+        "name": "CBO优化器",
+        "stars": 5,
+        "prereq": "6.1",
+        "desc": "学习数据库CBO优化器的工作原理。",
+        "content": "CBO原理、代价估算、优化器提示、计划选择",
+        "goal": "理解CBO优化器，能够引导生成最优计划"
+      },
+      "7.1": {
+        "name": "安全特性",
+        "stars": 5,
+        "prereq": "1.1",
+        "desc": "学习数据库的安全特性。",
+        "content": "全密态、透明加密、审计、权限管理",
+        "goal": "掌握数据库安全配置和使用"
+      },
+      "7.2": {
+        "name": "MOT",
+        "stars": 5,
+        "prereq": "1.3.3",
+        "desc": "学习数据库内存优化表(MOT)特性。",
+        "content": "MOT创建、使用场景、性能优势",
+        "goal": "掌握 MOT 的使用方法"
+      },
+      "7.3": {
+        "name": "A特性",
+        "stars": 5,
+        "prereq": "1.1",
+        "desc": "学习数据库的AI高级特性。",
+        "content": "AI特性、DB4AI、机器学习集成",
+        "goal": "了解并使用AI高级特性"
+      },
+      "8.1": {
+        "name": "社区组织",
+        "stars": 5,
+        "prereq": "无",
+        "desc": "了解开源社区组织结构。",
+        "content": "社区架构、贡献者等级、参与方式",
+        "goal": "了解社区组织，找到参与路径"
+      },
+      "8.2": {
+        "name": "社区贡献",
+        "stars": 5,
+        "prereq": "8.1",
+        "desc": "学习如何向开源社区贡献。",
+        "content": "贡献流程、CLA签署、代码提交",
+        "goal": "能够参与社区贡献"
+      },
+      "8.3": {
+        "name": "代码发布",
+        "stars": 5,
+        "prereq": "8.2",
+        "desc": "学习代码发布流程。",
+        "content": "版本管理、发布流程、文档编写",
+        "goal": "了解代码发布流程"
+      }
+    }
+  }
+}

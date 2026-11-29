@@ -1,0 +1,39 @@
+[Unit]
+Description=DSH 学科能力平台 backend (FastAPI/uvicorn)
+Documentation=file://__APP_DIR__/deploy/bare/README.md
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__SVC_USER__
+Group=__SVC_USER__
+WorkingDirectory=__APP_DIR__/backend
+
+# 配置全部来自 backend/.env（pydantic-settings 会自己读），
+# 不走 EnvironmentFile，避免密码里的特殊字符被 systemd 解析坏
+Environment=PYTHONUNBUFFERED=1
+Environment=TZ=Asia/Shanghai
+
+# --workers 必须为 1：知识库索引(kb.py)是进程内内存缓存，
+# swarm 会话与 SSE 流也有内存状态；多 worker 会导致内存翻倍、
+# 且各进程索引不一致（学生查教材时有时有、有时无）
+ExecStart=__APP_DIR__/venv/bin/python -m uvicorn app.main:app \
+    --host 127.0.0.1 --port 8000 --workers 1 \
+    --proxy-headers --forwarded-allow-ips=127.0.0.1
+
+Restart=always
+RestartSec=5
+# 教材 OCR / 长报告生成会跑很久，给足启动与退出时间
+TimeoutStartSec=120
+TimeoutStopSec=30
+LimitNOFILE=8192
+
+# 只监听回环，公网访问一律经 nginx
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=__APP_DIR__/backend/data __APP_DIR__/backend/static __APP_DIR__/packs
+
+[Install]
+WantedBy=multi-user.target

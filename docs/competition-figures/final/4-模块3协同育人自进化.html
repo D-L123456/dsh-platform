@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>模块3 · 协同育人自进化</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:"Microsoft YaHei","PingFang SC",sans-serif; }
+  body { background:#e8eef7; padding:26px 0; }
+  .board { width:1500px; margin:0 auto; background:linear-gradient(180deg,#ffffff,#f2f7ff); border:1px solid #cfdef3; border-radius:12px; padding:26px 30px 22px; }
+  .title { text-align:center; font-size:30px; font-weight:800; color:#16325c; letter-spacing:2px; }
+  .subtitle { text-align:center; font-size:15px; color:#5b76a0; margin-top:6px; }
+  .cols { display:grid; grid-template-columns:1fr 1fr 1fr; gap:22px; margin-top:22px; }
+  .col { border:1.8px solid #1e50a2; border-radius:12px; background:#ffffff; overflow:hidden; display:flex; flex-direction:column; }
+  .col-tag { background:#1e50a2; color:#ffffff; text-align:center; padding:9px 6px; }
+  .col-tag .cn { font-size:19px; font-weight:800; letter-spacing:3px; }
+  .col-tag .en { font-size:11.5px; color:#bcd4f5; letter-spacing:1px; margin-top:3px; }
+  .col-body { padding:11px 11px 13px; display:flex; flex-direction:column; gap:9px; flex:1; }
+  .mod { border:1.3px solid #b9cdee; border-radius:8px; overflow:hidden; flex:1; display:flex; flex-direction:column; }
+  .mod-head { background:#2b63b8; color:#ffffff; text-align:center; font-size:14.5px; font-weight:700; padding:6px 4px; letter-spacing:1px; }
+  .mod-cards { background:#eef4fd; padding:7px; display:flex; flex-direction:column; gap:5px; flex:1; justify-content:center; }
+  .card { background:#ffffff; border:1px solid #cfdef3; border-radius:5px; text-align:center; font-size:12.5px; color:#5b76a0; padding:5px 6px; line-height:1.5; }
+  .card b { color:#16325c; font-size:13px; display:block; margin-bottom:1px; }
+  .mod.hl .mod-head { background:#0e7d8a; }
+  .mod.hl .mod-cards { background:#eefafa; }
+  .loop { margin-top:20px; border:1.6px solid #1e50a2; border-radius:10px; background:#ffffff; padding:12px 16px 14px; }
+  .loop-title { text-align:center; font-size:15px; font-weight:800; color:#16325c; letter-spacing:2px; }
+  .loop-row { display:grid; grid-template-columns:1fr 26px 1fr 26px 1fr 26px 1fr 64px; margin-top:10px; align-items:stretch; }
+  .lnode { background:#eef4fd; border:1.4px solid #b9cdee; border-radius:7px; text-align:center; padding:8px 6px; }
+  .lnode b { display:block; font-size:14px; color:#16325c; }
+  .lnode b em { font-style:normal; font-size:11px; color:#ffffff; background:#2b63b8; border-radius:4px; padding:1px 7px; margin-left:6px; vertical-align:1px; }
+  .lnode span { display:block; font-size:11.5px; color:#6b83a8; margin-top:4px; line-height:1.5; }
+  .lnode.t { border-color:#0e7d8a; background:#eefafa; }
+  .lnode.t b em { background:#0e7d8a; }
+  .larr { display:flex; align-items:center; justify-content:center; }
+  .larr i { display:block; width:18px; height:2.5px; background:#2b63b8; position:relative; }
+  .larr i::after { content:""; position:absolute; right:-5px; top:-4px; border:5px solid transparent; border-left:8px solid #2b63b8; border-right:none; }
+  .lback { background:none; border:1.6px dashed #2b63b8; border-radius:7px; display:flex; align-items:center; justify-content:center; font-size:11.5px; color:#2b63b8; font-weight:700; white-space:nowrap; padding:0 2px; }
+  .rules { margin-top:18px; border:1.6px solid #1d8a4e; border-radius:10px; background:#ffffff; padding:12px 16px; display:grid; grid-template-columns:130px 1fr 1fr 1fr; gap:14px; align-items:stretch; }
+  .rules-label { display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:800; color:#1d8a4e; letter-spacing:2px; }
+  .rule { background:#f2fbf5; border:1.5px solid #1d8a4e; border-radius:8px; text-align:center; padding:9px 8px; }
+  .rule b { font-size:15px; color:#1d8a4e; }
+  .rule span { display:block; font-size:12px; color:#3d5c48; margin-top:4px; line-height:1.55; }
+  .footer { margin-top:18px; text-align:center; font-size:25px; font-weight:800; color:#16325c; letter-spacing:3px; }
+  .footer small { display:block; font-size:13px; font-weight:400; color:#5b76a0; letter-spacing:1px; margin-top:5px; }
+</style>
+</head>
+<body>
+<div class="board">
+  <div class="title">模块 3 ｜ 协同育人自进化：生成 · 验证 · 选择 · 再生成</div>
+  <div class="subtitle">解决「AI 内容无人把关会规模化出错」 ｜ 受控递归自我改进 · 人类始终在环</div>
+
+  <div class="cols">
+    <div class="col">
+      <div class="col-tag"><div class="cn">AI 智能体端</div><div class="en">负责生成 · 只产草稿</div></div>
+      <div class="col-body">
+        <div class="mod">
+          <div class="mod-head">内容生成</div>
+          <div class="mod-cards">
+            <div class="card"><b>按知识点出题</b>难点题自动生成变式</div>
+            <div class="card"><b>12 种题型插件</b>含 SQL 真实沙箱实验题</div>
+          </div>
+        </div>
+        <div class="mod">
+          <div class="mod-head">提案与提炼</div>
+          <div class="mod-cards">
+            <div class="card"><b>能力维度与目标提案</b>5C 目标草稿 · 带来源</div>
+            <div class="card"><b>高分策略提炼</b>会诊经验模式化</div>
+          </div>
+        </div>
+        <div class="mod hl">
+          <div class="mod-head">边界约束</div>
+          <div class="mod-cards">
+            <div class="card"><b>仅产草稿 · 不直接面向学生</b>一切生成物止步于验证门前</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col t">
+      <div class="col-tag"><div class="cn">教 师 端</div><div class="en">负责验证 · 把关放行</div></div>
+      <div class="col-body">
+        <div class="mod">
+          <div class="mod-head">逐题审核</div>
+          <div class="mod-cards">
+            <div class="card"><b>题面 · 答案 · 考点核对</b>试答预览 · 确认放行</div>
+          </div>
+        </div>
+        <div class="mod">
+          <div class="mod-head">结构确认</div>
+          <div class="mod-cards">
+            <div class="card"><b>挂接与权重逐行确认</b>目标逐条把关入库</div>
+          </div>
+        </div>
+        <div class="mod hl">
+          <div class="mod-head">铁律</div>
+          <div class="mod-cards">
+            <div class="card"><b>未审核不入库</b>验证门是所有 AI 产物的唯一入口</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col s">
+      <div class="col-tag"><div class="cn">真实学情端</div><div class="en">负责选择 · 用脚投票</div></div>
+      <div class="col-body">
+        <div class="mod">
+          <div class="mod-head">作答数据统计</div>
+          <div class="mod-cards">
+            <div class="card"><b>逐题正确率</b>题目区分度 · 变式有效性</div>
+          </div>
+        </div>
+        <div class="mod">
+          <div class="mod-head">四带适应度分级</div>
+          <div class="mod-cards">
+            <div class="card"><b>过易降权淡出</b>过难生成简化变式</div>
+            <div class="card"><b>答错轮换同考点变式</b>防刷题穷举</div>
+          </div>
+        </div>
+        <div class="mod hl">
+          <div class="mod-head">自然筛选</div>
+          <div class="mod-cards">
+            <div class="card"><b>好题留下 · 差题淘汰</b>题库随班级表现越教越准</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="loop">
+    <div class="loop-title">受控递归循环 ｜ 每一轮进化都有人把关</div>
+    <div class="loop-row">
+      <div class="lnode"><b>① 生成<em>AI</em></b><span>出题 · 变式 · 提案 · 策略提炼</span></div>
+      <div class="larr"><i></i></div>
+      <div class="lnode t"><b>② 验证<em>教师</em></b><span>逐题审核 · 逐行确认 · 未审不入库</span></div>
+      <div class="larr"><i></i></div>
+      <div class="lnode"><b>③ 选择<em>学情</em></b><span>四带分级 · 降权淡出 · 变式轮换</span></div>
+      <div class="larr"><i></i></div>
+      <div class="lnode"><b>④ 再生成<em>AI</em></b><span>带着筛选结果优化下一轮</span></div>
+      <div class="lback">↻ 回到 ①</div>
+    </div>
+  </div>
+
+  <div class="rules">
+    <div class="rules-label">安全底线</div>
+    <div class="rule"><b>降级不入档</b><span>降级与低分会诊永不进入下一代精英档案</span></div>
+    <div class="rule"><b>隐私不携带</b><span>精英档案只存策略模式，不含学生个人数据</span></div>
+    <div class="rule"><b>全程可回退</b><span>进化机制均带异常回退路径，工程基准把关</span></div>
+  </div>
+
+  <div class="footer">AI 生成 · 教师验证 · 真实学情选择<small>人类始终站在验证门上 —— 教师握最终放行权</small></div>
+</div>
+</body>
+</html>

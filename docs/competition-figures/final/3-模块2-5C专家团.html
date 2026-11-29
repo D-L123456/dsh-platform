@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>模块2 · 5C专家团</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:"Microsoft YaHei","PingFang SC",sans-serif; }
+  body { background:#e8eef7; padding:26px 0; }
+  .board { width:1500px; margin:0 auto; background:linear-gradient(180deg,#ffffff,#f2f7ff); border:1px solid #cfdef3; border-radius:12px; padding:26px 30px 22px; }
+  .title { text-align:center; font-size:30px; font-weight:800; color:#16325c; letter-spacing:2px; }
+  .subtitle { text-align:center; font-size:15px; color:#5b76a0; margin-top:6px; }
+  .cols { display:grid; grid-template-columns:1fr 1fr 1fr; gap:22px; margin-top:22px; }
+  .col { border:1.8px solid #1e50a2; border-radius:12px; background:#ffffff; overflow:hidden; display:flex; flex-direction:column; }
+  .col-tag { background:#1e50a2; color:#ffffff; text-align:center; padding:9px 6px; }
+  .col-tag .cn { font-size:19px; font-weight:800; letter-spacing:3px; }
+  .col-tag .en { font-size:11.5px; color:#bcd4f5; letter-spacing:1px; margin-top:3px; }
+  .col-body { padding:11px 11px 13px; display:flex; flex-direction:column; gap:9px; flex:1; }
+  .mod { border:1.3px solid #b9cdee; border-radius:8px; overflow:hidden; flex:1; display:flex; flex-direction:column; }
+  .mod-head { background:#2b63b8; color:#ffffff; text-align:center; font-size:14.5px; font-weight:700; padding:6px 4px; letter-spacing:1px; }
+  .mod-cards { background:#eef4fd; padding:7px; display:flex; flex-direction:column; gap:5px; flex:1; justify-content:center; }
+  .card { background:#ffffff; border:1px solid #cfdef3; border-radius:5px; text-align:center; font-size:12.5px; color:#5b76a0; padding:5px 6px; line-height:1.5; }
+  .card b { color:#16325c; font-size:13px; display:block; margin-bottom:1px; }
+  .mod.hl .mod-head { background:#0e7d8a; }
+  .mod.hl .mod-cards { background:#eefafa; }
+  .mod.hl .card { border-color:#bcdedf; }
+  .pipe { margin-top:20px; border:1.6px solid #1e50a2; border-radius:10px; background:#ffffff; padding:12px 16px 14px; }
+  .pipe-title { text-align:center; font-size:15px; font-weight:800; color:#16325c; letter-spacing:2px; }
+  .pipe-row { display:grid; grid-template-columns:1fr 24px 1fr 24px 1fr 24px 1fr 24px 1fr; margin-top:10px; align-items:stretch; }
+  .stage { background:#eef4fd; border:1.4px solid #b9cdee; border-radius:7px; text-align:center; padding:8px 6px; }
+  .stage b { display:block; font-size:14px; color:#16325c; }
+  .stage span { display:block; font-size:11.5px; color:#6b83a8; margin-top:4px; line-height:1.5; }
+  .stage.end { background:#2b63b8; border-color:#2b63b8; }
+  .stage.end b { color:#ffffff; }
+  .stage.end span { color:#d8e6fb; }
+  .sarr { display:flex; align-items:center; justify-content:center; }
+  .sarr i { display:block; width:16px; height:2.5px; background:#2b63b8; position:relative; }
+  .sarr i::after { content:""; position:absolute; right:-5px; top:-4px; border:5px solid transparent; border-left:8px solid #2b63b8; border-right:none; }
+  .teams { margin-top:18px; border:1.6px solid #1e50a2; border-radius:10px; background:#ffffff; padding:12px 16px 14px; }
+  .teams-title { text-align:center; font-size:15px; font-weight:800; color:#16325c; letter-spacing:2px; }
+  .teams-row { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-top:10px; }
+  .team { border:1.4px solid #b9cdee; background:#eef4fd; border-radius:8px; text-align:center; padding:8px 6px; }
+  .team b { display:block; font-size:14px; color:#16325c; }
+  .team b i { font-style:normal; color:#2b63b8; margin-left:4px; }
+  .team span { display:block; font-size:11.5px; color:#6b83a8; margin-top:4px; line-height:1.5; }
+  .team u { display:block; text-decoration:none; font-size:10.5px; color:#8fa3c4; margin-top:3px; border-top:1px dashed #c7d8ef; padding-top:3px; }
+  .footer { margin-top:18px; text-align:center; font-size:25px; font-weight:800; color:#16325c; letter-spacing:3px; }
+  .footer small { display:block; font-size:13px; font-weight:400; color:#5b76a0; letter-spacing:1px; margin-top:5px; }
+</style>
+</head>
+<body>
+<div class="board">
+  <div class="title">模块 2 ｜ 5C 专家团：有事实纪律的多智能体协同育人</div>
+  <div class="subtitle">解决「没人告诉学生差距在哪、先补什么」 ｜ 课 · 赛 · 证 · 研 · 岗五个专家团 · 有分工 · 有证据 · 有纪律</div>
+
+  <div class="cols">
+    <div class="col">
+      <div class="col-tag"><div class="cn">学 生 端</div><div class="en">以学生为中心 · 环绕协同</div></div>
+      <div class="col-body">
+        <div class="mod">
+          <div class="mod-head">选定发展目标</div>
+          <div class="mod-cards">
+            <div class="card"><b>课 / 赛 / 证 / 研 / 岗</b>带入真实能力画像与发展诉求</div>
+          </div>
+        </div>
+        <div class="mod">
+          <div class="mod-head">参与会诊与面试</div>
+          <div class="mod-cards">
+            <div class="card"><b>自由追问交流</b>模拟面试逐题作答</div>
+            <div class="card"><b>思考过程可视</b>结构化事件推送</div>
+          </div>
+        </div>
+        <div class="mod hl">
+          <div class="mod-head">获得行动方案</div>
+          <div class="mod-cards">
+            <div class="card"><b>能力差距清单</b>可执行补齐路径 · 直达关卡</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="col-tag"><div class="cn">专家团端</div><div class="en">五席位分工 · 有序协作</div></div>
+      <div class="col-body">
+        <div class="mod">
+          <div class="mod-head">五类席位分工</div>
+          <div class="mod-cards">
+            <div class="card"><b>主持 · 情报 · 学情 · 主考 · 评审</b>各司其职 · Lead 不自己检索评分</div>
+          </div>
+        </div>
+        <div class="mod">
+          <div class="mod-head">并行意见协作</div>
+          <div class="mod-cards">
+            <div class="card"><b>情报 + 学情双口径意见卡</b>主持只看压缩上下文后汇总</div>
+          </div>
+        </div>
+        <div class="mod hl">
+          <div class="mod-head">四维量规评审</div>
+          <div class="mod-cards">
+            <div class="card"><b>总分后端重算</b>评审分与课程成绩完全隔离</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="col-tag"><div class="cn">外部情报端</div><div class="en">联网探查 · 事实纪律</div></div>
+      <div class="col-body">
+        <div class="mod">
+          <div class="mod-head">联网情报采集</div>
+          <div class="mod-cards">
+            <div class="card"><b>3 条检索并发</b>赛程考纲 · 招聘要求 · 文献动态</div>
+            <div class="card"><b>逐条附来源链接</b>可点击溯源核对</div>
+          </div>
+        </div>
+        <div class="mod">
+          <div class="mod-head">事实纪律约束</div>
+          <div class="mod-cards">
+            <div class="card"><b>无来源条目一律丢弃</b>检索未命中如实告知</div>
+          </div>
+        </div>
+        <div class="mod hl">
+          <div class="mod-head">精英档案沉淀</div>
+          <div class="mod-cards">
+            <div class="card"><b>高分策略经验证门入库</b>注入后续会诊 · 越用越聪明</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pipe">
+    <div class="pipe-title">会诊五阶段 ｜ 每次会诊 · 同一纪律</div>
+    <div class="pipe-row">
+      <div class="stage"><b>① 选定目标</b><span>带入真实能力画像<br>个人发展目标</span></div>
+      <div class="sarr"><i></i></div>
+      <div class="stage"><b>② 联网探查</b><span>情报位并发检索<br>逐条附来源链接</span></div>
+      <div class="sarr"><i></i></div>
+      <div class="stage"><b>③ 并行分派</b><span>学情位只读平台数据<br>双路意见卡并发</span></div>
+      <div class="sarr"><i></i></div>
+      <div class="stage"><b>④ 意见汇总</b><span>两类口径强制分标<br>主持压缩汇总</span></div>
+      <div class="sarr"><i></i></div>
+      <div class="stage end"><b>⑤ 量规评审</b><span>四维量规评分<br>总分后端重算</span></div>
+    </div>
+  </div>
+
+  <div class="teams">
+    <div class="teams-title">五个专家团 ｜ 覆盖学习与发展全场景</div>
+    <div class="teams-row">
+      <div class="team"><b>学业专家团<i>课</i></b><span>日常学习规划 · 短板补齐</span><u>主持 · 情报 · 学情 · 主考 · 评审</u></div>
+      <div class="team"><b>竞赛专家团<i>赛</i></b><span>赛事情报 · 备赛路径 · 答辩模拟</span><u>主持 · 情报 · 学情 · 主考 · 评审</u></div>
+      <div class="team"><b>认证专家团<i>证</i></b><span>考纲对齐 · 备考规划 · 口试模拟</span><u>主持 · 情报 · 学情 · 主考 · 评审</u></div>
+      <div class="team"><b>科研专家团<i>研</i></b><span>文献课题 · 方向选择 · 开题模拟</span><u>主持 · 情报 · 学情 · 主考 · 评审</u></div>
+      <div class="team"><b>岗位专家团<i>岗</i></b><span>岗位情报 · 能力匹配 · 胜任力评审</span><u>主持 · 情报 · 学情 · 主考 · 评审</u></div>
+    </div>
+  </div>
+
+  <div class="footer">5C 专家团 · 协同育人<small>不是 AI 聊天，是有分工 · 有证据 · 有纪律的多智能体协作</small></div>
+</div>
+</body>
+</html>

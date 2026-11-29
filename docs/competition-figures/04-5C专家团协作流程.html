@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>图4 · 5C 专家团：多智能体协作流程</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:"Microsoft YaHei","PingFang SC",sans-serif; }
+  body { background:#e8eef7; padding:28px 0; }
+  .board { width:1600px; margin:0 auto; background:linear-gradient(180deg,#ffffff 0%,#f3f8ff 100%); border:1px solid #cfdef3; border-radius:14px; padding:30px 36px 26px; }
+  .title { text-align:center; font-size:34px; font-weight:800; color:#16325c; letter-spacing:2px; }
+  .subtitle { text-align:center; font-size:16px; color:#5b76a0; margin-top:8px; letter-spacing:1px; }
+  .teams { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:24px; }
+  .team { border:1.8px solid #1e50a2; border-radius:12px; background:#ffffff; overflow:hidden; }
+  .team-head { background:#1e50a2; color:#ffffff; text-align:center; padding:9px 6px; font-size:18px; font-weight:800; letter-spacing:2px; }
+  .team-head small { display:block; font-size:12px; font-weight:400; color:#d8e6fb; letter-spacing:0; margin-top:3px; }
+  .seats { padding:10px 12px; display:flex; flex-direction:column; gap:6px; }
+  .seat { display:flex; gap:8px; align-items:center; background:#eef4fd; border:1px solid #cfdef3; border-radius:6px; padding:5px 8px; font-size:13px; color:#28486f; }
+  .seat b { flex:none; background:#2b63b8; color:#ffffff; border-radius:4px; font-size:11.5px; padding:2px 6px; font-weight:700; }
+  .pipe { display:grid; grid-template-columns:1fr 30px 1fr 30px 1fr 30px 1fr 30px 1fr; margin-top:24px; align-items:stretch; }
+  .stage { border:1.8px solid #1e50a2; border-radius:12px; background:#ffffff; padding:12px; display:flex; flex-direction:column; }
+  .stage-tag { text-align:center; font-size:16.5px; font-weight:800; color:#ffffff; background:#2b63b8; border-radius:8px; padding:8px 4px; line-height:1.4; }
+  .stage-note { text-align:center; font-size:12px; color:#6b83a8; margin-top:6px; }
+  .mod-body { margin-top:10px; border:1.4px solid #b9cdee; border-radius:7px; background:#eef4fd; padding:8px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .sub { background:#ffffff; border:1px solid #cfdef3; border-radius:5px; text-align:center; font-size:13px; color:#28486f; padding:5px 5px; line-height:1.5; }
+  .sub b { color:#16325c; }
+  .rarr { display:flex; align-items:center; justify-content:center; }
+  .rarr i { display:block; width:20px; height:2.5px; background:#2b63b8; position:relative; }
+  .rarr i::after { content:""; position:absolute; right:-7px; top:-5px; border:6px solid transparent; border-left:9px solid #2b63b8; border-right:none; }
+  .interview { margin-top:18px; border:1.6px dashed #2470c7; border-radius:10px; background:#f8fcff; padding:10px 16px; display:flex; align-items:center; gap:14px; }
+  .interview .itag { flex:none; background:#2470c7; color:#ffffff; font-size:15px; font-weight:800; border-radius:7px; padding:8px 12px; letter-spacing:1px; }
+  .interview .ichain { font-size:14px; color:#33455f; line-height:1.6; }
+  .loops { margin-top:20px; border:1.5px dashed #a9bedd; border-radius:10px; padding:12px 16px; background:#fbfdff; }
+  .loops-title { font-size:15px; font-weight:800; color:#16325c; letter-spacing:2px; margin-bottom:10px; }
+  .loop { display:flex; align-items:center; gap:12px; border-radius:8px; padding:8px 14px; margin-top:8px; border:1.6px solid; background:#ffffff; }
+  .loop .num { flex:none; width:28px; height:28px; border-radius:50%; color:#ffffff; font-size:17px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .loop .lname { flex:none; font-size:15.5px; font-weight:800; letter-spacing:1px; }
+  .loop .chain { font-size:14px; color:#33455f; line-height:1.5; }
+  .loop.red { border-color:#d2362c; } .loop.red .num { background:#d2362c; } .loop.red .lname { color:#d2362c; }
+  .loop.blue { border-color:#2470c7; } .loop.blue .num { background:#2470c7; } .loop.blue .lname { color:#2470c7; }
+  .loop.green { border-color:#1d8a4e; } .loop.green .num { background:#1d8a4e; } .loop.green .lname { color:#1d8a4e; }
+  .base { margin-top:20px; border:1.8px solid #1e50a2; border-radius:12px; background:#ffffff; padding:14px 18px; }
+  .brow { display:grid; grid-template-columns:96px 1fr; gap:14px; align-items:stretch; margin-top:12px; }
+  .brow:first-child { margin-top:0; }
+  .side { background:#1e50a2; color:#ffffff; border-radius:8px; display:flex; align-items:center; justify-content:center; text-align:center; font-size:16px; font-weight:800; letter-spacing:2px; padding:8px 6px; line-height:1.6; }
+  .cells { display:grid; gap:10px; }
+  .cell { background:#2b63b8; color:#ffffff; border-radius:7px; text-align:center; padding:9px 8px; font-size:14.5px; font-weight:700; line-height:1.5; }
+  .cell small { display:block; font-weight:400; font-size:12px; color:#d8e6fb; margin-top:3px; line-height:1.45; }
+  .cell.light { background:#eef4fd; color:#28486f; border:1.3px solid #b9cdee; font-weight:600; }
+  .cell.light small { color:#6b83a8; }
+  .cell.redtag { background:#d2362c; color:#ffffff; border:none; }
+  .cell.redtag small { color:#ffe0dc; }
+  .footer { margin-top:20px; text-align:center; font-size:23px; font-weight:800; color:#16325c; letter-spacing:2px; }
+</style>
+</head>
+<body>
+<div class="board">
+  <div class="title">5C 专家团：有事实纪律的多智能体协作</div>
+  <div class="subtitle">课 · 赛 · 证 · 研 · 岗五通道 ｜「课」由闯关与能力图谱承担，4 个专家团 × 5 席位 = 20 席位覆盖赛证研岗</div>
+
+  <div class="teams">
+    <div class="team">
+      <div class="team-head">竞赛专家团<small>赛事情报 · 备赛路径 · 参赛潜力评审</small></div>
+      <div class="seats">
+        <div class="seat"><b>Lead</b>备赛教练（总览主持）</div>
+        <div class="seat"><b>Scout</b>赛事情报官（联网探查）</div>
+        <div class="seat"><b>Analyst</b>备赛学情分析师（只读学情）</div>
+        <div class="seat"><b>Examiner</b>答辩主考官（组卷评分）</div>
+        <div class="seat"><b>Judge</b>竞赛潜力评审官（证据链）</div>
+      </div>
+    </div>
+    <div class="team">
+      <div class="team-head">认证专家团<small>认证考务 · 备考规划 · 就绪度评审</small></div>
+      <div class="seats">
+        <div class="seat"><b>Lead</b>备考规划师（总览主持）</div>
+        <div class="seat"><b>Scout</b>认证考务顾问（联网探查）</div>
+        <div class="seat"><b>Analyst</b>就绪度分析师（只读学情）</div>
+        <div class="seat"><b>Examiner</b>口试主考官（组卷评分）</div>
+        <div class="seat"><b>Judge</b>认证就绪度评审官（证据链）</div>
+      </div>
+    </div>
+    <div class="team">
+      <div class="team-head">科研专家团<small>文献课题 · 方向选择 · 科研潜质评审</small></div>
+      <div class="seats">
+        <div class="seat"><b>Lead</b>科研导师（总览主持）</div>
+        <div class="seat"><b>Scout</b>文献课题 Scout（联网探查）</div>
+        <div class="seat"><b>Analyst</b>方向匹配分析师（只读学情）</div>
+        <div class="seat"><b>Examiner</b>开题主考官（组卷评分）</div>
+        <div class="seat"><b>Judge</b>科研潜质评审官（证据链）</div>
+      </div>
+    </div>
+    <div class="team">
+      <div class="team-head">岗位专家团<small>岗位市场情报 · 能力匹配 · 胜任力评审</small></div>
+      <div class="seats">
+        <div class="seat"><b>Lead</b>职业发展导师（总览主持）</div>
+        <div class="seat"><b>Scout</b>岗位 HR（联网探查）</div>
+        <div class="seat"><b>Analyst</b>能力匹配分析师（只读学情）</div>
+        <div class="seat"><b>Examiner</b>面试主考官（组卷评分）</div>
+        <div class="seat"><b>Judge</b>岗位胜任力评审官（证据链）</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pipe">
+    <div class="stage">
+      <div class="stage-tag">① 入场就位</div>
+      <div class="stage-note">五席位签到 · 学生选定目标</div>
+      <div class="mod-body">
+        <div class="sub">学生选择 5C 目标<br>（如 OceanBase 大赛 / 数据库工程师）</div>
+        <div class="sub">五席位逐席就位<br>思考过程结构化事件推送</div>
+        <div class="sub">载入平台学情快照<br>（能力图谱同源数据）</div>
+        <div class="sub">注入同目标精英档案<br>Top-3 高分策略（仅策略）</div>
+      </div>
+    </div>
+    <div class="rarr"><i></i></div>
+    <div class="stage">
+      <div class="stage-tag">② 情报探查</div>
+      <div class="stage-note">Scout 联网 · 逐条带来源</div>
+      <div class="mod-body">
+        <div class="sub">按课程 + 目标生成检索式<br><b>3 条并发执行</b></div>
+        <div class="sub">只收集行业公开情报<br>赛事考纲 · 招聘要求 · 文献动态</div>
+        <div class="sub"><b>每条结论必附来源 URL</b><br>无来源条目一律丢弃</div>
+        <div class="sub">追问时模型意图判定<br>+ 白名单快速通道兜底</div>
+      </div>
+    </div>
+    <div class="rarr"><i></i></div>
+    <div class="stage">
+      <div class="stage-tag">③ 并行分派</div>
+      <div class="stage-note">Lead 拆解 · 不自己检索评分</div>
+      <div class="mod-body">
+        <div class="sub">Lead 拆解问题<br>并行分派子智能体</div>
+        <div class="sub">三路并发：<br><b>情报简报 + 学情意见卡 + 精英档案</b></div>
+        <div class="sub">Analyst 绝不联网<br>只读平台学情出差距分析</div>
+        <div class="sub">Judge 全程旁听<br>建立证据链记录</div>
+      </div>
+    </div>
+    <div class="rarr"><i></i></div>
+    <div class="stage">
+      <div class="stage-tag">④ 意见汇总</div>
+      <div class="stage-note">双口径分离 · Lead 压缩汇总</div>
+      <div class="mod-body">
+        <div class="sub">Scout 意见卡<br><b>外部行业口径</b>（带来源）</div>
+        <div class="sub">Analyst 意见卡<br><b>平台学生学情口径</b></div>
+        <div class="sub">Lead 只看压缩上下文<br>+ 两张意见卡后汇总发言</div>
+        <div class="sub">Judge 区分两类口径存疑<br>检索未命中须明确告知</div>
+      </div>
+    </div>
+    <div class="rarr"><i></i></div>
+    <div class="stage">
+      <div class="stage-tag">⑤ 评审报告</div>
+      <div class="stage-note">四项量规 · 总分后端重算</div>
+      <div class="mod-body">
+        <div class="sub">能力准备度 25 · 认知清晰度 25<br>证据与溯源 25 · 行动可行性 25</div>
+        <div class="sub">模型给分仅作参考<br><b>按 key 对齐 · 夹区间 · 后端重算总分</b></div>
+        <div class="sub">输出证据链与可执行下一步</div>
+        <div class="sub"><b>独立口径声明</b><br>评审分不计入课程能力分与成绩</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="interview">
+    <div class="itag">模拟面试支线</div>
+    <div class="ichain">Scout 提供命题依据 → Lead 主持 → <b>Examiner 组卷与逐题评分</b>（岗位团五维度：岗位认知 / 专业基础 / 实操情境 / 短板应对 / 职业规划）→ Judge 出最终报告 ｜ 面试量规：专业知识 30 · 目标匹配 25 · 表达结构 25 · 应变行动 20</div>
+  </div>
+
+  <div class="loops">
+    <div class="loops-title">三 大 闭 环</div>
+    <div class="loop blue">
+      <div class="num">①</div><div class="lname">情报可信闭环</div>
+      <div class="chain">联网检索 → 来源 URL 强制附挂 → 无来源条目丢弃 → 外部情报与个人学情分口径标注，杜绝编造就业率与薪资</div>
+    </div>
+    <div class="loop red">
+      <div class="num">②</div><div class="lname">评审独立闭环</div>
+      <div class="chain">会诊证据 → 四项量规评审 → 后端重算总分 → 独立口径存档，与课程能力分、闯关成绩完全隔离</div>
+    </div>
+    <div class="loop green">
+      <div class="num">③</div><div class="lname">策略自优化闭环</div>
+      <div class="chain">高分会诊 → 哥德尔门（降级 0 且评分 ≥60）→ 精英档案 Top-20 → 新会诊注入 Top-3 策略（禁引具体数据）→ 专家团越用越聪明</div>
+    </div>
+  </div>
+
+  <div class="base">
+    <div class="brow">
+      <div class="side">协作<br>协议</div>
+      <div class="cells" style="grid-template-columns:repeat(4,1fr);">
+        <div class="cell">结构化事件协议<small>thought / tool / handoff / debate / delegate / opinion / merge，真实动作触发 · 全部落库可回放</small></div>
+        <div class="cell">并行意见卡机制<small>Scout 与 Analyst 并发产出，Lead 压缩汇总，不吞全量上下文</small></div>
+        <div class="cell">协作流可视化<small>五阶段胶囊 + 7 节点 SVG 拓扑 + 消息传递动效，学生看得见专家怎么讨论</small></div>
+        <div class="cell">事实纪律硬约束<small>来源可点击 · 口径分标 · 未命中如实告知</small></div>
+      </div>
+    </div>
+    <div class="brow">
+      <div class="side">模型与<br>检索基座</div>
+      <div class="cells" style="grid-template-columns:repeat(5,1fr);">
+        <div class="cell light">qwen3-32b<small>华为云 ModelArts MaaS · 多角色提示词工程</small></div>
+        <div class="cell light">bge-m3 嵌入<small>1024 维向量</small></div>
+        <div class="cell light">联网检索<small>Tavily / Serper / 博查可切换</small></div>
+        <div class="cell light">RAG 三源知识库<small>教材 + 图谱 + 章节 · 向量×词法 0.72:0.28</small></div>
+        <div class="cell light">SSE 实时推送<small>事件流落库 · 历史会诊可回放</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">5C 专 家 团 —— 不是 AI 聊天，是有分工、有证据、有纪律的多智能体协作</div>
+</div>
+</body>
+</html>

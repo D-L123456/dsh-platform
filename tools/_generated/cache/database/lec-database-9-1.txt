@@ -1,0 +1,53 @@
+<<<CONTENT>>>
+## 为什么需要事务管理
+数据库操作往往涉及多个步骤，如果中途发生故障或异常，可能导致数据不一致。本节将介绍事务的基本概念和ACID特性，帮助理解数据库如何保证操作的可靠性和数据完整性。
+
+## ACID特性解析
+**原子性（Atomicity）**：事务中的所有操作要么全部完成，要么全部不执行，不存在部分执行的情况。数据库通过日志记录实现原子性。
+
+**一致性（Consistency）**：事务执行前后，数据库必须保持一致性状态，即满足所有预定义的完整性约束。
+
+**隔离性（Isolation）**：多个并发事务的执行互不干扰，每个事务都感觉不到其他事务在同时执行。
+
+**持久性（Durability）**：一旦事务提交，其对数据库的修改就是永久性的，即使系统发生故障也不会丢失。
+
+## 事务控制语句
+使用`BEGIN`开始一个事务，`COMMIT`提交事务使修改永久生效，`ROLLBACK`回滚事务撤销所有操作。还可以使用`SAVEPOINT`设置保存点，实现部分回滚。
+
+## 转账案例实现
+以下是一个模拟银行转账的Python代码示例，展示了事务的边界控制：
+
+```python
+import sqlite3
+
+conn = sqlite3.connect('bank.db')
+cursor = conn.cursor()
+
+try:
+    conn.execute('BEGIN TRANSACTION')
+    # 从账户A扣款100元
+    cursor.execute('UPDATE accounts SET balance = balance - 100 WHERE id = 1')
+    # 向账户B加款100元
+    cursor.execute('UPDATE accounts SET balance = balance + 100 WHERE id = 2')
+    conn.execute('COMMIT')
+    print("转账成功")
+except Exception as e:
+    conn.execute('ROLLBACK')
+    print("转账失败，已回滚")
+finally:
+    conn.close()
+```
+
+代码关键点：使用`BEGIN TRANSACTION`明确事务开始，两个UPDATE操作构成原子性单元。若任一操作失败，`ROLLBACK`确保数据一致性。
+
+## 易错点
+1. 忘记显式开始事务可能导致自动提交模式，无法回滚
+2. 未正确处理异常可能导致事务未正常结束
+3. 隔离级别设置不当可能引发并发问题
+
+## 本节小结
+事务是保证数据库操作可靠性的核心机制，ACID特性确保了数据的完整性和一致性。通过事务控制语句可以精确管理操作边界，转账案例展示了事务在实际应用中的典型用法。
+
+<<<QUIZ>>>
+Q|choice|以下哪个ACID特性确保事务要么全部完成要么全部不执行？|原子性|一致性|隔离性|持久性|0|原子性定义就是事务操作的不可分割性
+Q|judge|在数据库事务中，使用ROLLBACK语句可以撤销到指定的保存点|false|ROLLBACK是回滚整个事务，ROLLBACK TO SAVEPOINT才能回滚到保存点

@@ -1,0 +1,23 @@
+[Unit]
+Description=DSH 闯关学习平台后端 (port 4399)
+Documentation=https://121.36.61.216:4399/
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/dsh/backend
+Environment="PATH=/opt/dsh/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+Environment="PYTHONUNBUFFERED=1"
+Environment="PYTHONDONTWRITEBYTECODE=1"
+# 必须单 worker：知识库索引是进程内内存缓存，多 worker 会各持一份、结果不一致
+ExecStart=/opt/dsh/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 4399 --workers 1 --proxy-headers
+Restart=always
+RestartSec=5
+KillSignal=SIGINT
+TimeoutStopSec=20
+StandardOutput=append:/opt/dsh/logs/backend.log
+StandardError=append:/opt/dsh/logs/backend.log
+
+[Install]
+WantedBy=multi-user.target

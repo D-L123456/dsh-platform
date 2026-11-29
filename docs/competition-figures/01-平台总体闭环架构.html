@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>图1 · 平台总体闭环架构</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:"Microsoft YaHei","PingFang SC",sans-serif; }
+  body { background:#e8eef7; padding:28px 0; }
+  .board { width:1600px; margin:0 auto; background:linear-gradient(180deg,#ffffff 0%,#f3f8ff 100%); border:1px solid #cfdef3; border-radius:14px; padding:30px 36px 26px; }
+  .title { text-align:center; font-size:34px; font-weight:800; color:#16325c; letter-spacing:2px; }
+  .subtitle { text-align:center; font-size:16px; color:#5b76a0; margin-top:8px; letter-spacing:1px; }
+  .cols { display:grid; grid-template-columns:1fr 1fr 1fr; gap:44px; margin-top:26px; }
+  .col { border:1.8px solid #1e50a2; border-radius:12px; background:#ffffff; padding:14px 14px 16px; }
+  .col.dashed { border-style:dashed; border-color:#2470c7; background:#f8fcff; }
+  .col-tag { text-align:center; font-size:21px; font-weight:800; color:#ffffff; background:#1e50a2; border-radius:8px; padding:9px 0; letter-spacing:3px; }
+  .col.dashed .col-tag { background:#2470c7; }
+  .col-note { text-align:center; font-size:12.5px; color:#6b83a8; margin-top:6px; }
+  .mod { margin-top:14px; }
+  .mod-head { background:#2b63b8; color:#ffffff; text-align:center; font-size:17px; font-weight:700; padding:7px 6px; border-radius:7px 7px 0 0; letter-spacing:1px; }
+  .mod-body { border:1.4px solid #b9cdee; border-top:none; border-radius:0 0 7px 7px; background:#eef4fd; padding:8px 10px; display:flex; flex-direction:column; gap:6px; }
+  .sub { background:#ffffff; border:1px solid #cfdef3; border-radius:5px; text-align:center; font-size:13.5px; color:#28486f; padding:5px 6px; line-height:1.45; }
+  .arr { width:2px; height:16px; background:#2b63b8; margin:8px auto 0; position:relative; }
+  .arr::after { content:""; position:absolute; left:-5px; bottom:-1px; border:6px solid transparent; border-top:8px solid #2b63b8; border-bottom:none; }
+  .loops { margin-top:24px; border:1.5px dashed #a9bedd; border-radius:10px; padding:12px 16px; background:#fbfdff; }
+  .loops-title { font-size:15px; font-weight:800; color:#16325c; letter-spacing:2px; margin-bottom:10px; }
+  .loop { display:flex; align-items:center; gap:12px; border-radius:8px; padding:8px 14px; margin-top:8px; border:1.6px solid; background:#ffffff; }
+  .loop .num { flex:none; width:28px; height:28px; border-radius:50%; color:#ffffff; font-size:17px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .loop .lname { flex:none; font-size:15.5px; font-weight:800; letter-spacing:1px; }
+  .loop .chain { font-size:14px; color:#33455f; line-height:1.5; }
+  .loop.red { border-color:#d2362c; } .loop.red .num { background:#d2362c; } .loop.red .lname { color:#d2362c; }
+  .loop.blue { border-color:#2470c7; } .loop.blue .num { background:#2470c7; } .loop.blue .lname { color:#2470c7; }
+  .loop.green { border-color:#1d8a4e; } .loop.green .num { background:#1d8a4e; } .loop.green .lname { color:#1d8a4e; }
+  .base { margin-top:22px; border:1.8px solid #1e50a2; border-radius:12px; background:#ffffff; padding:14px 18px; }
+  .brow { display:grid; grid-template-columns:96px 1fr; gap:14px; align-items:stretch; margin-top:12px; }
+  .brow:first-child { margin-top:0; }
+  .side { background:#1e50a2; color:#ffffff; border-radius:8px; display:flex; align-items:center; justify-content:center; text-align:center; font-size:16px; font-weight:800; letter-spacing:2px; padding:8px 6px; line-height:1.6; }
+  .cells { display:grid; gap:10px; }
+  .cell { background:#2b63b8; color:#ffffff; border-radius:7px; text-align:center; padding:9px 8px; font-size:14.5px; font-weight:700; line-height:1.5; }
+  .cell small { display:block; font-weight:400; font-size:12px; color:#d8e6fb; margin-top:3px; line-height:1.45; }
+  .cell.light { background:#eef4fd; color:#28486f; border:1.3px solid #b9cdee; font-weight:600; }
+  .cell.light small { color:#6b83a8; }
+  .footer { margin-top:20px; text-align:center; font-size:23px; font-weight:800; color:#16325c; letter-spacing:2px; }
+</style>
+</head>
+<body>
+<div class="board">
+  <div class="title">AI 驱动的「建课 — 学习 — 评估 — 发展」一体化平台</div>
+  <div class="subtitle">总体闭环架构 ｜ 教师端 · 学生端 · 发展端三端协同，四大核心引擎支撑，三大闭环持续运转</div>
+
+  <div class="cols">
+    <div class="col">
+      <div class="col-tag">教 师 端</div>
+      <div class="col-note">建课工作台 · 四步流程</div>
+      <div class="mod">
+        <div class="mod-head">① 知识图谱构建</div>
+        <div class="mod-body">
+          <div class="sub">教材导入（md / docx / pdf）</div>
+          <div class="sub">OCR 自动分章抽节</div>
+          <div class="sub">章—节知识点层级树</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">② 能力图谱构建</div>
+        <div class="mod-body">
+          <div class="sub">AI 拆分能力维度（4~10 个正交维度）</div>
+          <div class="sub">知识点挂接与权重提案</div>
+          <div class="sub">教师逐行确认落盘</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">③ 关卡任务编排</div>
+        <div class="mod-body">
+          <div class="sub">AI 按知识点出题（草稿）</div>
+          <div class="sub">12 种题型插件 · SQL 实验题</div>
+          <div class="sub">教师审核放行后入库</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">④ 5C 专区建设</div>
+        <div class="mod-body">
+          <div class="sub">联网调研外部目标</div>
+          <div class="sub">自动映射能力门槛</div>
+          <div class="sub">教师确认入库</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="col-tag">学 生 端</div>
+      <div class="col-note">选课 — 闯关 — 画像</div>
+      <div class="mod">
+        <div class="mod-head">① 选课与入班</div>
+        <div class="mod-body">
+          <div class="sub">选课中心加入课程</div>
+          <div class="sub">6 位班级码入班</div>
+          <div class="sub">按班内容投放策略</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">② 闯关式学习</div>
+        <div class="mod-body">
+          <div class="sub">蛇形关卡 · 逐题作答留痕</div>
+          <div class="sub">SQL 真实沙箱（per-user schema 隔离）</div>
+          <div class="sub">答错自动轮换同考点变式题</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">③ 能力画像生成</div>
+        <div class="mod-body">
+          <div class="sub">N 轴能力雷达图</div>
+          <div class="sub">知识图谱三态着色</div>
+          <div class="sub">成长序列回放 · 3D 跨课程能力骰</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col dashed">
+      <div class="col-tag">发 展 端（5C）</div>
+      <div class="col-note">外部标准 · 目标达成</div>
+      <div class="mod">
+        <div class="mod-head">① 五通道目标体系</div>
+        <div class="mod-body">
+          <div class="sub">课 · 进阶课程　赛 · 学科竞赛</div>
+          <div class="sub">证 · 职业认证　研 · 科研方向</div>
+          <div class="sub">岗 · 目标岗位</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">② 5C 专家团会诊</div>
+        <div class="mod-body">
+          <div class="sub">4 个专家团 × 5 席位 = 20 席位</div>
+          <div class="sub">联网情报 + 平台学情双口径分析</div>
+          <div class="sub">模拟面试 · 四项量规评审报告</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">③ 差距补齐路径</div>
+        <div class="mod-body">
+          <div class="sub">目标匹配度计算</div>
+          <div class="sub">能力差距清单</div>
+          <div class="sub">补齐任务直达闯关与资源</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="loops">
+    <div class="loops-title">三 大 闭 环</div>
+    <div class="loop red">
+      <div class="num">①</div><div class="lname">目标牵引闭环</div>
+      <div class="chain">发展端 5C 目标门槛 → 学生能力差距识别 → 生成补齐任务 → 回到闯关学习，外部标准持续牵引课程目标</div>
+    </div>
+    <div class="loop blue">
+      <div class="num">②</div><div class="lname">证据驱动闭环</div>
+      <div class="chain">逐题作答证据 → BKT-lite 贝叶斯后验更新 → 能力画像刷新 → 学生调整目标与计划 → 新一轮作答证据</div>
+    </div>
+    <div class="loop green">
+      <div class="num">③</div><div class="lname">教学优化闭环</div>
+      <div class="chain">班级学情看板（能力均值雷达 · 难点榜）→ 教师一键生成变式题 · 调整投放 → 题库与教学策略随真实学情进化</div>
+    </div>
+  </div>
+
+  <div class="base">
+    <div class="brow">
+      <div class="side">核心<br>引擎</div>
+      <div class="cells" style="grid-template-columns:repeat(4,1fr);">
+        <div class="cell">BKT-lite 能力评估<small>猜测校正 · 遗忘衰减 · Beta 后验 · 三态口径</small></div>
+        <div class="cell">RAG 三源知识库<small>教材切块 + 图谱节点 + 章节结构 · 向量×词法混合检索</small></div>
+        <div class="cell">多智能体编排<small>Lead + 4 专职子智能体 · SSE 结构化事件协议</small></div>
+        <div class="cell">受控自进化<small>生成 → 验证 → 选择 → 再生成 · 教师在验证门上</small></div>
+      </div>
+    </div>
+    <div class="brow">
+      <div class="side">模型与<br>服务基座</div>
+      <div class="cells" style="grid-template-columns:repeat(6,1fr);">
+        <div class="cell light">qwen3-32b<small>华为云 ModelArts MaaS</small></div>
+        <div class="cell light">bge-m3 向量嵌入<small>1024 维 · MaaS</small></div>
+        <div class="cell light">联网检索<small>Tavily / Serper / 博查</small></div>
+        <div class="cell light">PostgreSQL<small>关系数据 + 沙箱隔离</small></div>
+        <div class="cell light">FastAPI 后端<small>SQLAlchemy 2.0 异步</small></div>
+        <div class="cell light">Vue 3 + Three.js<small>3D 能力可视化</small></div>
+      </div>
+    </div>
+    <div class="brow">
+      <div class="side">课程<br>基座</div>
+      <div class="cells" style="grid-template-columns:repeat(4,1fr);">
+        <div class="cell light">数据库原理与应用<small>5 关 15 任务 · 8 维能力 · 36 条 5C 目标</small></div>
+        <div class="cell light">数据结构<small>5 关 10 任务 · 4 维能力</small></div>
+        <div class="cell light">算法设计与分析<small>5 关 10 任务 · 5 维能力</small></div>
+        <div class="cell light">兽医寄生虫学<small>27 章真实教材 · 5 维能力 · 学科无关建课模版</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">老师只填内容，剩下的交给智能体 ｜ 学生的每一个能力分都可追溯</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>图7 · 岗位胜任力架构图（3D专家团版）</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:"Microsoft YaHei","PingFang SC",sans-serif; }
+  body { background:#eef6f3; padding:24px 0; }
+  .board { width:1400px; margin:0 auto; }
+</style>
+</head>
+<body>
+<div class="board">
+<svg id="stage" viewBox="0 0 1400 1560" width="1400" height="1560" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7FBFA"/><stop offset="1" stop-color="#E4F3EE"/>
+    </linearGradient>
+    <linearGradient id="baseTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EDF8F4"/><stop offset="1" stop-color="#CFEAE2"/>
+    </linearGradient>
+    <linearGradient id="baseSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EBF4F0"/>
+    </linearGradient>
+    <radialGradient id="coreGrad" cx="0.5" cy="0.38" r="0.75">
+      <stop offset="0" stop-color="#F2F9FE"/><stop offset="1" stop-color="#D3E8F6"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="twinGrad" gradientUnits="userSpaceOnUse" x1="200" y1="1340" x2="1180" y2="400">
+      <stop offset="0" stop-color="#4CC2B4"/><stop offset="0.35" stop-color="#F59A57"/>
+      <stop offset="0.65" stop-color="#9B7FD4"/><stop offset="1" stop-color="#E3B341"/>
+    </linearGradient>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6FA8C9"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7A9E97"/>
+    </marker>
+  </defs>
+  <rect width="1400" height="1560" fill="url(#bgGrad)"/>
+</svg>
+</div>
+
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('stage');
+const CX = 700, CY = 620;
+const FONT = 'Microsoft YaHei, PingFang SC, sans-serif';
+
+function el(tag, attrs, parent) {
+  const n = document.createElementNS(NS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  (parent || svg).appendChild(n);
+  return n;
+}
+function polar(r, deg) {
+  const a = deg * Math.PI / 180;
+  return { x: CX + r * Math.cos(a), y: CY + r * Math.sin(a) };
+}
+function txt(parent, x, y, str, size, fill, weight, anchor) {
+  const t = el('text', { x, y, 'font-size': size, fill, 'font-family': FONT,
+    'font-weight': weight || 400, 'text-anchor': anchor || 'middle' }, parent);
+  t.textContent = str;
+  return t;
+}
+function arcPath(r, a1, a2) {
+  const p1 = polar(r, a1), p2 = polar(r, a2);
+  return `M${p1.x.toFixed(1)},${p1.y.toFixed(1)} A${r},${r} 0 0 1 ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`;
+}
+
+/* ---------- 背景装饰 ---------- */
+el('circle', { cx: 90, cy: 1260, r: 72, fill: 'none', stroke: '#BFE3DA', 'stroke-width': 2, opacity: 0.5 });
+el('circle', { cx: 1300, cy: 130, r: 46, fill: 'none', stroke: '#C9E6DD', 'stroke-width': 2, opacity: 0.6 });
+el('circle', { cx: 1340, cy: 180, r: 7, fill: '#BFE3DA', opacity: 0.7 });
+el('circle', { cx: 60, cy: 240, r: 6, fill: '#C9E6DD', opacity: 0.7 });
+el('path', { d: 'M1240,60 l0,22 M1229,71 l22,0', stroke: '#AFD8CC', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.7 });
+el('path', { d: 'M120,480 l0,18 M111,489 l18,0', stroke: '#AFD8CC', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.6 });
+
+/* ---------- 标题 ---------- */
+txt(svg, 700, 56, '岗位胜任力全景架构', 31, '#1F4E4A', 800);
+txt(svg, 700, 92, '5C 专家团托举 · 课程-竞赛-科研-证书四域协同 · 学生数字孪生成长轨迹', 14.5, '#5A7A76', 400);
+
+/* ---------- 图例 ---------- */
+const lg = el('g', {}, svg);
+el('rect', { x: 36, y: 30, width: 268, height: 104, rx: 12, fill: '#FFFFFF', opacity: 0.85, stroke: '#C9E2DA' }, lg);
+el('line', { x1: 56, y1: 56, x2: 96, y2: 56, stroke: '#7A9E97', 'stroke-width': 2.4, 'marker-end': 'url(#arrG)' }, lg);
+txt(lg, 108, 61, '段内流程推进', 12.5, '#4A6B64', 600, 'start');
+el('line', { x1: 56, y1: 86, x2: 96, y2: 86, stroke: '#6FA8C9', 'stroke-width': 2, 'stroke-dasharray': '5 4', 'marker-end': 'url(#arrB)' }, lg);
+txt(lg, 108, 91, '证据回流 · 目标下发', 12.5, '#4A6B64', 600, 'start');
+el('line', { x1: 56, y1: 116, x2: 96, y2: 116, stroke: 'url(#twinGrad)', 'stroke-width': 3.5, 'stroke-linecap': 'round' }, lg);
+txt(lg, 108, 121, '学生数字孪生成长轨迹', 12.5, '#4A6B64', 600, 'start');
+
+/* ---------- 数字孪生曲线（底层先画） ---------- */
+const twinPath = 'M200,1340 C195,1050 225,700 238,404 A510,510 0 0 1 526,141 A510,510 0 0 1 916,158 A510,510 0 0 1 1179,446 C1165,545 1010,615 890,620';
+el('path', { d: twinPath, fill: 'none', stroke: 'url(#twinGrad)', 'stroke-width': 13, 'stroke-linecap': 'round', opacity: 0.16 });
+el('path', { d: twinPath, fill: 'none', stroke: 'url(#twinGrad)', 'stroke-width': 3.6, 'stroke-linecap': 'round' });
+
+/* ---------- 半圆环四段 ---------- */
+const SEGS = [
+  { name: '课程', en: 'COURSE', color: '#4CC2B4', dark: '#3AA396', bg: '#E4F6F3',
+    mods: [['教案情报', '课标·资源检索'], ['知识拆解', '能力点映射'], ['闯关演练', 'AI出题·逐关评分'], ['课程达成', '达成度三态']] },
+  { name: '竞赛', en: 'COMPETITION', color: '#F59A57', dark: '#E08342', bg: '#FCEEE0',
+    mods: [['赛制情报', '联网检索·赛题'], ['赛题拆解', '能力点映射'], ['模拟演练', '组卷·逐题评分'], ['竞赛达成', '评审独立口径']] },
+  { name: '科研', en: 'RESEARCH', color: '#9B7FD4', dark: '#8568BE', bg: '#F0EAF9',
+    mods: [['文献情报', '前沿追踪检索'], ['课题拆解', '研究路径规划'], ['研究产出', '证据链可溯'], ['科研达成', '专家团评审']] },
+  { name: '证书', en: 'CERTIFICATE', color: '#E3B341', dark: '#CE9F2E', bg: '#FBF3DC',
+    mods: [['考纲情报', '考纲·真题检索'], ['考点拆解', '能力点映射'], ['模拟考试', '组卷·逐题评分'], ['证书达成', '达成度三态']] },
+];
+const R_IN = 380, R_OUT = 455, R_MID = 417.5;
+
+SEGS.forEach((seg, i) => {
+  const a1 = 180 + i * 45 + 1.6, a2 = 180 + (i + 1) * 45 - 1.6;
+  const p1 = polar(R_OUT, a1), p2 = polar(R_OUT, a2), p3 = polar(R_IN, a2), p4 = polar(R_IN, a1);
+  el('path', {
+    d: `M${p1.x},${p1.y} A${R_OUT},${R_OUT} 0 0 1 ${p2.x},${p2.y} L${p3.x},${p3.y} A${R_IN},${R_IN} 0 0 0 ${p4.x},${p4.y} Z`,
+    fill: seg.bg, stroke: seg.color, 'stroke-width': 1.6, opacity: 0.96
+  });
+  // 段内 4 个模块卡片
+  seg.mods.forEach((m, j) => {
+    const deg = 180 + i * 45 + 5.625 * (1 + 2 * j);
+    const pos = polar(R_MID, deg);
+    const g = el('g', { transform: `translate(${pos.x.toFixed(1)},${pos.y.toFixed(1)}) rotate(${(deg + 90).toFixed(1)})` });
+    el('rect', { x: -38, y: -25, width: 76, height: 50, rx: 9, fill: '#FFFFFF', opacity: 0.96, stroke: seg.color, 'stroke-width': 1.4 }, g);
+    el('rect', { x: -38, y: -25, width: 5, height: 50, rx: 2.5, fill: seg.color }, g);
+    txt(g, 2, -4, m[0], 12.5, '#2A4A44', 700);
+    txt(g, 2, 13, m[1], 8.5, '#7A938E', 400);
+  });
+  // 段名胶囊（环内缘）
+  const mid = 180 + i * 45 + 22.5;
+  const np = polar(352, mid);
+  const g2 = el('g', { transform: `translate(${np.x.toFixed(1)},${np.y.toFixed(1)}) rotate(${(mid + 90).toFixed(1)})` });
+  el('rect', { x: -58, y: -17, width: 116, height: 34, rx: 17, fill: '#FFFFFF', stroke: seg.color, 'stroke-width': 1.8 }, g2);
+  const tn = el('text', { x: 0, y: 5, 'font-size': 15, fill: seg.dark, 'font-family': FONT, 'font-weight': 800, 'text-anchor': 'middle' }, g2);
+  tn.textContent = seg.name + ' ';
+  const te = el('tspan', { 'font-size': 9, 'font-weight': 600, fill: seg.color }, tn);
+  te.textContent = seg.en;
+});
+
+/* ---------- 段间双向弧形箭头 + 标签 ---------- */
+const LINKS = [
+  { deg: 225, label: '课程供给赛题基础', lx: 452, ly: 384 },
+  { deg: 270, label: '赛题转化课题 · 成果反哺', lx: 700, ly: 288 },
+  { deg: 315, label: '考点映射 · 赛证互认', lx: 948, ly: 384 },
+];
+LINKS.forEach(L => {
+  el('path', { d: arcPath(R_MID, L.deg - 7, L.deg + 7), fill: 'none', stroke: '#7A9E97', 'stroke-width': 2.4, 'marker-start': 'url(#arrG)', 'marker-end': 'url(#arrG)' });
+  const w = L.label.length * 12.5 + 24;
+  el('rect', { x: L.lx - w / 2, y: L.ly - 14, width: w, height: 28, rx: 14, fill: '#FFFFFF', opacity: 0.94, stroke: '#AEC9C2' });
+  txt(svg, L.lx, L.ly + 4.5, L.label, 12.5, '#4A6B64', 700);
+});
+
+/* ---------- 中心 ↔ 四段 双向虚线 ---------- */
+[202.5, 247.5, 292.5, 337.5].forEach(deg => {
+  const a = polar(198, deg), b = polar(330, deg);
+  el('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: '#6FA8C9', 'stroke-width': 2, 'stroke-dasharray': '6 5', 'marker-start': 'url(#arrB)', 'marker-end': 'url(#arrB)', opacity: 0.9 });
+});
+
+/* ---------- 中心盘：岗位胜任力模型 ---------- */
+const core = el('g', {}, svg);
+el('circle', { cx: CX, cy: CY, r: 190, fill: 'url(#coreGrad)', stroke: '#8FB8D8', 'stroke-width': 2.2 }, core);
+el('circle', { cx: CX, cy: CY, r: 172, fill: 'none', stroke: '#B9D6EA', 'stroke-width': 1.4, 'stroke-dasharray': '3 5' }, core);
+el('ellipse', { cx: CX, cy: CY - 68, rx: 148, ry: 52, fill: '#FFFFFF', opacity: 0.35 }, core);
+el('circle', { cx: CX, cy: CY, r: 100, fill: 'none', stroke: '#C5DCEA', 'stroke-width': 1.2, 'stroke-dasharray': '2 5' }, core);
+
+const CORE_MODS = [
+  ['岗位画像', 'DBA·应用开发·数通'],
+  ['能力维度库', '知识·实践·创新·素养'],
+  ['权重引擎', '维度权重·版本管理'],
+  ['达成度三态', '未掌握·在掌握·已掌握'],
+  ['能力证据仓', '四域证据·来源可溯'],
+  ['模型校准', '证据回流·动态修正'],
+];
+CORE_MODS.forEach((m, i) => {
+  const deg = i * 60;
+  const a = deg * Math.PI / 180;
+  const x = CX + 128 * Math.cos(a), y = CY + 128 * Math.sin(a);
+  const g = el('g', { transform: `translate(${x.toFixed(1)},${y.toFixed(1)})` }, core);
+  el('rect', { x: -58, y: -19, width: 116, height: 38, rx: 9, fill: '#FFFFFF', stroke: '#9CC3DC', 'stroke-width': 1.4 }, g);
+  txt(g, 0, -2, m[0], 12, '#1F4E6E', 700);
+  txt(g, 0, 12, m[1], 8.5, '#6B8AA0', 400);
+});
+el('rect', { x: CX - 66, y: CY - 23, width: 132, height: 46, rx: 23, fill: '#FFFFFF', stroke: '#6FA8C9', 'stroke-width': 2 }, core);
+txt(core, CX, CY - 3, '岗位胜任力模型', 15, '#1F4E6E', 800);
+txt(core, CX, CY + 13, '全站唯一评分底座', 9, '#6B8AA0', 400);
+
+/* ---------- 里程碑节点 + 标签 ---------- */
+const MILES = [
+  { x: 200, y: 1340, label: '入学启航', lx: 130, ly: 1308, c: '#4CC2B4' },
+  { x: 238, y: 404, label: '首课通关', lx: 152, ly: 378, c: '#4CC2B4' },
+  { x: 526, y: 141, label: '首次参赛', lx: 436, ly: 122, c: '#F59A57' },
+  { x: 916, y: 158, label: '首篇产出', lx: 1006, ly: 138, c: '#9B7FD4' },
+  { x: 1179, y: 446, label: '首证获取', lx: 1268, ly: 428, c: '#E3B341' },
+  { x: 890, y: 620, label: '岗位就绪', lx: 922, ly: 678, c: '#5BAE8A' },
+];
+MILES.forEach(M => {
+  el('circle', { cx: M.x, cy: M.y, r: 8, fill: '#FFFFFF', stroke: M.c, 'stroke-width': 3 });
+  el('circle', { cx: M.x, cy: M.y, r: 2.8, fill: M.c });
+  const w = M.label.length * 13 + 22;
+  el('rect', { x: M.lx - w / 2, y: M.ly - 13, width: w, height: 26, rx: 13, fill: '#FFFFFF', opacity: 0.95, stroke: M.c, 'stroke-width': 1.4 });
+  txt(svg, M.lx, M.ly + 4.5, M.label, 12.5, '#2A4A44', 700);
+});
+
+/* ---------- 圆柱形课程基座 ---------- */
+el('ellipse', { cx: 700, cy: 1502, rx: 560, ry: 20, fill: '#1F4E4A', opacity: 0.07 });
+el('path', { d: 'M100,1380 L100,1462 A600,55 0 0 0 1300,1462 L1300,1380 Z', fill: 'url(#baseSide)', stroke: '#B9DDD2', 'stroke-width': 1.5 });
+el('ellipse', { cx: 700, cy: 1380, rx: 600, ry: 55, fill: 'url(#baseTop)', stroke: '#9FD4C8', 'stroke-width': 2 });
+
+const PLATES = ['openGauss 数据库', '数据结构', '算法设计与分析', 'openEuler 操作系统', '计算机网络'];
+const PERSON_X = [300, 500, 700, 900, 1100];
+PLATES.forEach((p, i) => {
+  const x = PERSON_X[i];
+  el('rect', { x: x - 92, y: 1404, width: 184, height: 42, rx: 10, fill: '#FFFFFF', stroke: '#A9D8CB', 'stroke-width': 1.6 });
+  txt(svg, x, 1430, p, 15, '#1F5F58', 700);
+});
+
+/* ---------- 五个人物（5C 专家团） ---------- */
+const PERSONS = [
+  { x: 300, name: '课程团', en: 'COURSE', color: '#4CC2B4', dark: '#3AA396', prop: 'book' },
+  { x: 500, name: '竞赛团', en: 'COMPETITION', color: '#F59A57', dark: '#E08342', prop: 'trophy' },
+  { x: 700, name: '科研团', en: 'RESEARCH', color: '#9B7FD4', dark: '#8568BE', prop: 'flask' },
+  { x: 900, name: '证书团', en: 'CERTIFICATE', color: '#E3B341', dark: '#CE9F2E', prop: 'scroll' },
+  { x: 1100, name: '岗位团', en: 'POSITION', color: '#5BAE8A', dark: '#4A9877', prop: 'flag' },
+];
+
+function drawProp(g, type, c) {
+  if (type === 'book') {
+    el('path', { d: 'M-11,-6 L0,-2 L11,-6 L11,7 L0,11 L-11,7 Z', fill: '#FFFFFF', stroke: c, 'stroke-width': 1.8 }, g);
+    el('line', { x1: 0, y1: -2, x2: 0, y2: 11, stroke: c, 'stroke-width': 1.4 }, g);
+  } else if (type === 'trophy') {
+    el('path', { d: 'M-7,-9 L7,-9 L7,-1 Q7,5 0,5 Q-7,5 -7,-1 Z', fill: '#FFFFFF', stroke: c, 'stroke-width': 1.8 }, g);
+    el('path', { d: 'M-7,-7 Q-12,-7 -11,-2 M7,-7 Q12,-7 11,-2', fill: 'none', stroke: c, 'stroke-width': 1.6 }, g);
+    el('line', { x1: 0, y1: 5, x2: 0, y2: 9, stroke: c, 'stroke-width': 2 }, g);
+    el('rect', { x: -5, y: 9, width: 10, height: 3.4, rx: 1.6, fill: c }, g);
+  } else if (type === 'flask') {
+    el('path', { d: 'M-2.5,-10 L2.5,-10 L2.5,-2 L8.5,8 Q10,11 6.5,11 L-6.5,11 Q-10,11 -8.5,8 L-2.5,-2 Z', fill: '#FFFFFF', stroke: c, 'stroke-width': 1.8 }, g);
+    el('line', { x1: -5.5, y1: 4, x2: 5.5, y2: 4, stroke: c, 'stroke-width': 1.4 }, g);
+  } else if (type === 'scroll') {
+    el('rect', { x: -10, y: -5.5, width: 20, height: 11, rx: 5.5, fill: '#FFFFFF', stroke: c, 'stroke-width': 1.8 }, g);
+    el('circle', { cx: -10, cy: 0, r: 3.4, fill: c }, g);
+    el('circle', { cx: 10, cy: 0, r: 3.4, fill: c }, g);
+  } else if (type === 'flag') {
+    el('line', { x1: 0, y1: -11, x2: 0, y2: 11, stroke: c, 'stroke-width': 2.2, 'stroke-linecap': 'round' }, g);
+    el('path', { d: 'M0,-11 L12,-6.5 L0,-2 Z', fill: c }, g);
+  }
+}
+
+PERSONS.forEach(P => {
+  const px = P.x, foot = 1356;
+  const g = el('g', {}, svg);
+  // 影子 + 墩子
+  el('ellipse', { cx: px, cy: foot + 26, rx: 44, ry: 8, fill: '#1F4E4A', opacity: 0.08 }, g);
+  el('path', { d: `M${px - 48},${foot} L${px - 48},${foot + 14} A48,10 0 0 0 ${px + 48},${foot + 14} L${px + 48},${foot} Z`, fill: '#E7F2EE', stroke: '#C9E2DA' }, g);
+  el('ellipse', { cx: px, cy: foot, rx: 48, ry: 10, fill: '#FDFEFE', stroke: '#C9E2DA', 'stroke-width': 1.4 }, g);
+  // 光柱
+  el('rect', { x: px - 8, y: 1015, width: 16, height: 165, fill: 'url(#beam)' }, g);
+  el('circle', { cx: px - 14, cy: 1000, r: 2.6, fill: '#FFFFFF', opacity: 0.8 }, g);
+  el('circle', { cx: px + 12, cy: 988, r: 2, fill: '#FFFFFF', opacity: 0.7 }, g);
+  el('circle', { cx: px + 2, cy: 1008, r: 1.8, fill: '#FFFFFF', opacity: 0.6 }, g);
+  // 腿
+  el('line', { x1: px - 9, y1: 1306, x2: px - 13, y2: foot - 2, stroke: P.dark, 'stroke-width': 9, 'stroke-linecap': 'round' }, g);
+  el('line', { x1: px + 9, y1: 1306, x2: px + 13, y2: foot - 2, stroke: P.dark, 'stroke-width': 9, 'stroke-linecap': 'round' }, g);
+  // 身体（3D 哑光：暗条 + 高光条）
+  el('rect', { x: px - 21, y: 1240, width: 42, height: 72, rx: 19, fill: P.color }, g);
+  el('rect', { x: px - 21, y: 1240, width: 10, height: 72, rx: 5, fill: P.dark, opacity: 0.5 }, g);
+  el('rect', { x: px + 12, y: 1248, width: 5, height: 56, rx: 2.5, fill: '#FFFFFF', opacity: 0.35 }, g);
+  // 双臂上举 + 掌心光点
+  el('line', { x1: px - 19, y1: 1254, x2: px - 28, y2: 1186, stroke: P.color, 'stroke-width': 8, 'stroke-linecap': 'round' }, g);
+  el('line', { x1: px + 19, y1: 1254, x2: px + 28, y2: 1186, stroke: P.color, 'stroke-width': 8, 'stroke-linecap': 'round' }, g);
+  el('circle', { cx: px - 29, cy: 1182, r: 5.5, fill: '#FFFFFF', stroke: P.color, 'stroke-width': 1.6 }, g);
+  el('circle', { cx: px + 29, cy: 1182, r: 5.5, fill: '#FFFFFF', stroke: P.color, 'stroke-width': 1.6 }, g);
+  // 头
+  el('circle', { cx: px, cy: 1214, r: 16, fill: '#FFF6EC', stroke: P.color, 'stroke-width': 2 }, g);
+  // 道具（左侧）
+  const pg = el('g', { transform: `translate(${px - 52},1188)` }, g);
+  drawProp(pg, P.prop, P.dark);
+  // 名字标签（右侧）
+  txt(g, px + 46, 1192, P.name, 14, P.dark, 800, 'start');
+  txt(g, px + 46, 1208, P.en, 9.5, '#7A938E', 600, 'start');
+});
+
+/* ---------- 注脚 ---------- */
+txt(svg, 700, 1532, '底座：华为 ICT 课程体系 ｜ 五人托举：5C 专家团（1 Lead + 4 子智能体 × 5 团） ｜ 半环：四域流水线协同 ｜ 亮线：学生成长数字孪生', 12.5, '#7A9E97', 400);
+</script>
+</body>
+</html>

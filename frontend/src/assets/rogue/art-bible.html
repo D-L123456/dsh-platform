@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知识小岛 · 肉鸽小游戏美术设定板</title>
+<style>
+  :root {
+    --paper: #f3f2ed;
+    --card: #fbfbf9;
+    --ink: #16171a;
+    --ink2: #6e7075;
+    --brand: #0c8599;
+    --brand-soft: #e9f4f6;
+    --peach: #f4c0d1;
+    --cream: #fac775;
+    --mint: #9fe1cb;
+    --line: #dad8d0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 24px 64px;
+    background: var(--paper); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.7;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  h1 { font-size: 26px; font-weight: 600; margin: 0 0 6px; }
+  h2 { font-size: 17px; font-weight: 600; margin: 36px 0 14px; }
+  .sub { color: var(--ink2); font-size: 14px; margin: 0 0 26px; }
+  .tag {
+    display: inline-block; padding: 2px 10px; border-radius: 999px;
+    background: var(--brand-soft); color: var(--brand);
+    font-size: 12px; margin-right: 6px;
+  }
+  .palette { display: flex; flex-wrap: wrap; gap: 10px; }
+  .sw { width: 132px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--card); }
+  .sw i { display: block; height: 54px; }
+  .sw span { display: block; padding: 7px 9px; font-size: 12px; color: var(--ink2); }
+  .sw b { display: block; padding: 0 9px 8px; font-size: 12px; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; overflow: hidden;
+  }
+  .card img { display: block; width: 100%; background: #faf7f0; }
+  .card .body { padding: 14px 16px 18px; }
+  .card h3 { margin: 0 0 4px; font-size: 15px; font-weight: 600; }
+  .card .file { font-size: 12px; color: var(--brand); margin-bottom: 8px; }
+  .card p { margin: 0; font-size: 13px; color: var(--ink2); }
+  .wide { grid-column: 1 / -1; }
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; }
+  .rule { display: flex; gap: 10px; font-size: 13px; align-items: baseline; }
+  .rule i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--brand); }
+  .note {
+    margin-top: 30px; padding: 16px 18px; border-radius: 14px;
+    background: var(--brand-soft); border: 1px solid #c8e2e7; font-size: 13px;
+  }
+  .note b { color: var(--brand); }
+  .note p { margin: 6px 0 0; }
+  .warn { background: #faeeda; border-color: #efd9a8; }
+  .warn b { color: #854f0b; }
+  @media (max-width: 760px) { .grid, .rules { grid-template-columns: 1fr; } .wide { grid-column: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>知识小岛 · 肉鸽小游戏美术设定板</h1>
+  <p class="sub">
+    <span class="tag">Q 版二头身</span>
+    <span class="tag">平涂粉彩</span>
+    <span class="tag">青阅主题内的游戏皮肤</span>
+    <span class="tag">纯练习不入账</span>
+  </p>
+
+  <h2>配色规范</h2>
+  <div class="palette">
+    <div class="sw"><i style="background:#0c8599"></i><span>青阅主青</span><b>#0c8599</b></div>
+    <div class="sw"><i style="background:#f3f2ed"></i><span>暖纸白</span><b>#f3f2ed</b></div>
+    <div class="sw"><i style="background:#f4c0d1"></i><span>蜜桃粉</span><b>#f4c0d1</b></div>
+    <div class="sw"><i style="background:#fac775"></i><span>奶油黄</span><b>#fac775</b></div>
+    <div class="sw"><i style="background:#9fe1cb"></i><span>薄荷绿</span><b>#9fe1cb</b></div>
+    <div class="sw"><i style="background:#16171a"></i><span>墨色描边</span><b>#16171a</b></div>
+  </div>
+
+  <h2>角色与场景设定稿</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="./hero-sheet.png" alt="主角设定稿：正面、侧面与三个表情">
+      <div class="body">
+        <h3>主角 · 学识小旅人</h3>
+        <div class="file">hero-sheet.png</div>
+        <p>青绿披风 + 圆护目镜 + 会飞的小书 + 铅笔短剑。含正面、侧面与开心／认真／惊讶三种表情差分，可直接拆成战斗中的受击、蓄力、胜利状态。</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="./mobs-sheet.png" alt="三个软萌小怪设定稿">
+      <div class="body">
+        <h3>小怪 · 迷糊三小只</h3>
+        <div class="file">mobs-sheet.png</div>
+        <p>问号史莱姆（普通答题战）、断铅笔书页蝙蝠（错题再练）、圆眼镜书页精灵（知识卡掉落）。全部软萌不吓人，对应可反复刷、不入账的练习节点。</p>
+      </div>
+    </div>
+    <div class="card">
+      <img src="./boss-npc-sheet.png" alt="Boss 混沌书灵与营地茶杯猫">
+      <div class="body">
+        <h3>Boss 与营地 NPC</h3>
+        <div class="file">boss-npc-sheet.png</div>
+        <p>「混沌书灵」是深青大书配墨渍圆眼与黄铜小皇冠，傲娇不凶；「茶杯猫」坐书堆捧热茶，作为营地复盘与回血节点的引导员。</p>
+      </div>
+    </div>
+    <div class="card wide">
+      <img src="./key-visual.png" alt="浮空书岛主视觉">
+      <div class="body">
+        <h3>主视觉 · 浮空知识小岛</h3>
+        <div class="file">key-visual.png</div>
+        <p>打开的书当平台、圆石板铺成分叉小路、问号路牌与铅笔小旗，主角站在起点挥手。用作游戏首页／开局背景；地图节点由前端 SVG 叠在这层背景上，路线与分支保持数据驱动。</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>造型与动效规范</h2>
+  <div class="rules">
+    <div class="rule"><i></i><span>二头身 Q 版比例，圆脸大眼，腮红，粗圆描边</span></div>
+    <div class="rule"><i></i><span>平涂粉彩，无渐变、无投影、无写实材质</span></div>
+    <div class="rule"><i></i><span>怪物一律软萌，Boss 傲娇但不恐怖</span></div>
+    <div class="rule"><i></i><span>界面沿用青阅的卡片、圆角与墨色文字</span></div>
+    <div class="rule"><i></i><span>动效复用 motion.css 的 fx-* 与 FxNumber</span></div>
+    <div class="rule"><i></i><span>不新增全局主题，皮肤变量只作用于 /rogue 页面</span></div>
+  </div>
+
+  <div class="note">
+    <b>玩法与数据口径（定稿：动作肉鸽 + 纯练习不入账）</b>
+    <p>俯视角移动打怪：WASD / 方向键 / 触屏摇杆走位，角色自动射击最近小怪，空格冲刺，
+      躲开橙色弹幕；5 层波次、经验升级三选一、精英怪与最终 Boss「混沌书灵」。
+      起始生命 / 攻击 / 攻速 / 移速只从 <code>GET /submit/{cid}/abilities</code> <b>读取</b>能力维度分值映射。</p>
+    <p>知识只做调味：一局只在每层结束的「知识之门」出现 <b>4 道题</b>，答对给攻击加成与回血，
+      答错不惩罚；判分走 <code>practice/eval</code>，只判分、不写 <code>stage_submissions</code>。
+      结算页给「回闯关提升能力」深链，真实学习仍是能力值增长的唯一入口。
+      战绩只存 localStorage，绝不写进 <code>compute_mastery</code>、能力分或成绩单。</p>
+    <p>数值由 <code>tools/rogue_action_balance.py</code> 时间步进模拟 1500 局验证：
+      站桩 0% 通关、普通走位约 74%、高手约 98%，单局约 3 分钟；
+      参数真源 <code>data/rogue-action-balance.json</code>。</p>
+  </div>
+
+  <div class="note warn">
+    <b>素材说明</b>
+    <p>四张概念设定稿保留作画风基准（右下角带生成工具的半透明水印）。已从中裁出可直接使用的单体立绘：
+      <code>hero.png</code>、<code>mob-slime.png</code> / <code>mob-bat.png</code> / <code>mob-paper.png</code>、
+      <code>boss-book.png</code> / <code>npc-cat.png</code>，裁切时一并去掉了水印；
+      主视觉 <code>key-visual.png</code> 在页面里用 CSS 裁掉底部 6%。</p>
+  </div>
+</div>
+</body>
+</html>

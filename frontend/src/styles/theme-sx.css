@@ -1,0 +1,168 @@
+/**
+ * 青阅主题（sx）· 2026-11-10
+ * ============================================================
+ * 来源：用户要求把「演示总入口 · 单文件」的整体质感融合成一套主题。
+ *   参考其共享令牌（claude-standards/_shared/std.css，即 f428）：
+ *   暖纸白画布 #f3f2ed、微暖白卡片 #fbfbf9、单一青色强调 #0c8599
+ *   （soft 9% / line 32% / deep #0a6d7d 三件套）、语义色 ok/warn/bad
+ *   各配 soft 底、三层大扩散低不透明度阴影、r=4/8/12/16 圆角体系、
+ *   focus 双环、cubic-bezier(0.2,0.7,0.1,1)。
+ *
+ * 架构（与 journey 换肤同路，比 duo 轻）：
+ *   theme-book.css / theme-modern.css 的组件规则前缀组已加入
+ *   [data-theme='sx']（218 + 81 处），所以本文件只做两件事：
+ *     1. 变量层 —— 全套 token 覆写在 body[data-theme='sx']，
+ *        变量名与 book 对齐，组件规则里的形制自动跟随换色；
+ *     2. sx 专属质感 —— focus 双环、选区色等少量增强。
+ *   book 的 13 处彩底白字硬编码与主题色无关，无需覆写。
+ *
+ * 保留的项目语义（不跟演示库走的部分）：
+ *   - 黄铜 --accent 仍只做序号/名次/编号小面积点缀（DESIGN.md 约定）；
+ *   - 印章/达成语义仍走 --seal，映射为 sx 的 ok 绿；
+ *   - 阴影命名沿用项目 --shadow-1/2/3/modal，值换成 sx 的三层体系。
+ *
+ * 触发：body[data-theme='sx']；切换 localStorage.setItem('dsh_theme','sx') 后刷新。
+ * 加载顺序：必须在 theme-book / theme-modern 之后（main.ts），同权重后加载胜出。
+ */
+
+body[data-theme='sx'] {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  background: #f3f2ed !important;
+  color: var(--ink-900);
+  font-family: var(--font-sans);
+
+  /* ---- 面板阶：暖纸白画布 + 微暖白卡片 ----
+     与 book 的差别：卡片不是纯白，跟画布只差半档，
+     层级靠 rule 细线 + 轻阴影，不靠白底反差。 */
+  --paper-50: #fbfbf9;    /* 卡片 / 行底 */
+  --paper-100: #f6f5f1;   /* 次级底、表头、hover */
+  --paper-200: #f3f2ed;   /* 画布（暖纸白） */
+  --paper-300: #eae9e2;   /* 分隔线 */
+  --paper-400: #dad8d0;   /* 描边 */
+  --paper-500: #c6c4ba;   /* 强调描边 / 滚动条 */
+
+  /* ---- 文字阶：墨（sx 的 ink 略偏中性黑） ---- */
+  --ink-900: #16171a;
+  --ink-700: #43454b;
+  --ink-500: #6e7075;
+  --ink-400: #9a9ca1;
+  --ink-300: #d4d5d8;
+
+  /* ---- 主色：青（唯一行动色；sx 的 ai 三件套） ---- */
+  --brand: #0c8599;
+  --brand-soft: #e9f4f6;
+  --brand-deep: #0a6d7d;
+  --brand-hover: #0a7183;
+
+  /* ---- 强调：黄铜（保留项目约定：只做序号/名次/编号） ---- */
+  --accent: #9a6b22;
+  --accent-deep: #7d5518;
+  --accent-soft: #f7f1e4;
+  --accent-rgb: 154, 107, 34;
+
+  /* ---- 印章/达成：sx 的 ok 绿 ---- */
+  --seal: #2b8a3e;
+  --seal-deep: #237234;
+  --seal-soft: #ebf4ec;
+  --seal-rgb: 43, 138, 62;
+
+  /* ---- 语义色（sx 口径） ---- */
+  --ok: #2b8a3e;
+  --ok-soft: #ebf4ec;
+  --warn: #d9480f;
+  --warn-soft: #fdf0ea;
+  --danger: #c92a2a;
+  --danger-soft: #fbeaea;
+  --info: #0c8599;
+  --info-soft: #e9f4f6;
+
+  /* ---- 题型组件的 meta 旧别名兜底 ----
+     题型渲染器（question-types/*）大量使用 var(--meta-cyan, #111827) 这类写法，
+     原先只有 book/duo/cosmos 定义了这组变量。sx 缺失时全部回退成近黑色，
+     在深色题板上直接看不见（连线题的「左栏/右栏」就是这样消失的）。
+     这里补齐；深色题板内部由 question-holo.css 再覆盖成浅色值。 */
+  --meta-bg: var(--paper-50);
+  --meta-panel: var(--paper-50);
+  --meta-text: var(--ink-900);
+  --meta-text-dim: var(--ink-400);
+  --meta-border: var(--paper-400);
+  --meta-cyan: var(--brand);
+  --meta-cyan-soft: var(--brand-soft);
+  --meta-cyan-rgb: 12, 133, 153;
+  --meta-gold: var(--accent);
+
+  /* ---- rgba 通道 ---- */
+  --brand-rgb: 12, 133, 153;
+  --ok-rgb: 43, 138, 62;
+  --warn-rgb: 217, 72, 15;
+  --danger-rgb: 201, 42, 42;
+  --ink-rgb: 22, 23, 26;
+
+  /* ---- 圆角：sx 的 4/8/12 体系 ----
+     book 是印刷近直角（2~4px），sx 放宽到卡片 8 / 浮层 12，
+     质感立刻从「打印纸」变成「产品」；胶囊仍只留给状态点与进度条。 */
+  --r-seal: 4px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-pill: 999px;
+
+  /* ---- 阴影：sx 三层（大扩散、低不透明度）----
+     book 靠 1px 线分层；sx 的卡片有极轻的「海拔」，
+     浮层阴影更柔，是演示库观感的关键之一。 */
+  --shadow-1: 0 1px 0 rgba(22, 23, 26, 0.03), 0 1px 2px rgba(22, 23, 26, 0.06);
+  --shadow-2: 0 1px 2px rgba(22, 23, 26, 0.05), 0 10px 28px -10px rgba(22, 23, 26, 0.16);
+  --shadow-3: 0 2px 4px rgba(22, 23, 26, 0.04), 0 24px 64px -16px rgba(22, 23, 26, 0.22);
+  --shadow-modal: 0 28px 72px -12px rgba(22, 23, 26, 0.32);
+  --shadow-brand: 0 8px 20px rgba(12, 133, 153, 0.26);
+  --ring-focus: 0 0 0 3px rgba(12, 133, 153, 0.2);
+  --ring-seal: 0 0 0 3px rgba(43, 138, 62, 0.22);
+
+  /* ---- 曲线：与 motion.css 同源（演示库 --ease 原值） ---- */
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ============================================================
+   sx 专属质感（增强，不推翻组件规则）
+   ============================================================ */
+
+/* focus 双环：paper 环 + 青环（演示库 --focus），键盘可见性更强 */
+body[data-theme='sx'] :focus-visible {
+  outline: none;
+  border-radius: var(--r-sm);
+  box-shadow: 0 0 0 2px var(--paper-200), 0 0 0 4px var(--brand);
+}
+
+/* 选区与滚动条跟青走，避免系统蓝突兀 */
+body[data-theme='sx'] ::selection { background: rgba(12, 133, 153, 0.18); }
+body[data-theme='sx'] ::-webkit-scrollbar-thumb { background: var(--paper-500); border-radius: 999px; }
+body[data-theme='sx'] ::-webkit-scrollbar-track { background: transparent; }
+
+/* 卡片悬浮：modern 层已给 book/journey/cosmos 悬浮反馈（引用 token），
+   sx 靠上面的阴影 token 自动获得同款；这里只把悬停投影统一到 brand 微光，
+   让「可点击」的卡片在青阅下有一致的手感。 */
+body[data-theme='sx'] .p-5c-card:hover,
+body[data-theme='sx'] .pp-match-card:hover,
+body[data-theme='sx'] .sw-team:hover,
+body[data-theme='sx'] .rw-badge:hover {
+  box-shadow: var(--shadow-2), 0 0 0 1px rgba(var(--brand-rgb), 0.14);
+}
+
+/* ---- 主按钮键程（融合 duo 的 3D 实体感，收敛为 3px/2px）----
+   只作用于青底白字的实底主按钮；描边按钮不加，避免形制混乱。
+   按压下沉 2px、投影收到 1px，是 duo 精髓的克制版。 */
+body[data-theme='sx'] .pp-guide-go,
+body[data-theme='sx'] .cd-btn.cd-primary,
+body[data-theme='sx'] .sw-primary {
+  box-shadow: 0 3px 0 var(--brand-deep), var(--shadow-1);
+  transition: transform 0.12s var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+    box-shadow 0.12s var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+body[data-theme='sx'] .pp-guide-go:active:not(:disabled),
+body[data-theme='sx'] .cd-btn.cd-primary:active:not(:disabled),
+body[data-theme='sx'] .sw-primary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--brand-deep);
+}

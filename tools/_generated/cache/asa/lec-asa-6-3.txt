@@ -1,0 +1,46 @@
+<<<CONTENT>>>
+本节将解决如何在图中寻找连接所有顶点的最小代价生成树，以及如何计算顶点间的最短路径问题。我们将重点讨论不同算法在稠密度、边权特性等场景下的适用性差异。
+
+## 最小生成树算法
+Prim算法从单个顶点出发逐步扩展生成树，每次选择与当前树相连且权值最小的边。其时间复杂度为O(V²)，适合边数较多的稠密图。Kruskal算法按边权从小到大选择，用并查集判断是否形成环，时间复杂度为O(ElogE)，适合边数较少的稀疏图。
+
+## 最短路径算法
+Dijkstra算法通过贪心策略逐步确定单源最短路径，要求边权非负，时间复杂度为O(V²)。Floyd算法采用动态规划求解所有顶点对之间的最短路径，通过三重循环更新距离矩阵，时间复杂度为O(V³)。当图中存在负权边时，需使用Bellman-Ford算法进行检测和处理。
+
+## 代码示例：Dijkstra算法实现
+```python
+import heapq
+
+def dijkstra(graph, start):
+    n = len(graph)
+    dist = [float('inf')] * n
+    dist[start] = 0
+    heap = [(0, start)]
+    
+    while heap:
+        d, u = heapq.heappop(heap)
+        if d > dist[u]:
+            continue
+        for v, w in graph[u]:
+            if dist[u] + w < dist[v]:
+                dist[v] = dist[u] + w
+                heapq.heappush(heap, (dist[v], v))
+    return dist
+
+# 示例图：顶点0到顶点1的边权为2，0到2为5，1到2为1
+graph = [[(1,2), (2,5)], [(0,2), (2,1)], [(0,5), (1,1)]]
+print(dijkstra(graph, 0))  # 输出：[0, 2, 3]
+```
+代码使用最小堆优化Dijkstra算法，每次取出当前距离最小的顶点并更新邻接顶点距离。graph以邻接表存储，每个元素为(邻接顶点, 边权)的列表。
+
+## 易错点
+1. 在含负权边的图中错误使用Dijkstra算法会导致结果不正确
+2. 实现Kruskal算法时未正确实现并查集的路径压缩可能影响效率
+3. Floyd算法中三重循环的顺序必须是k在最外层
+
+## 本节小结
+最小生成树算法中Prim适合稠密图，Kruskal适合稀疏图；最短路径算法需根据单源/全源、边权正负选择Dijkstra、Floyd或Bellman-Ford。算法选择应综合考虑图特性和问题需求。
+
+<<<QUIZ>>>
+Q|choice|对于边数极多的稠密图，最小生成树应优先选用哪种算法？|Prim算法|Kruskal算法|Dijkstra算法|Floyd算法|0|Prim算法时间复杂度为O(V²)，在稠密图中表现更优
+Q|judge|Dijkstra算法可以处理带有负权边的图的最短路径问题|false|Dijkstra要求边权非负，负权边需使用Bellman-Ford算法

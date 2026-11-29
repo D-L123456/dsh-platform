@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 平台默认主题 = 薄荷青绿（浅色）。学科包通过 course.theme 覆盖这几个变量
+   （见 src/composables/useCourseTheme.ts），所以这里只放"取不到主题时的兜底值"。 */
+:root {
+  --meta-bg: #F7FBFC;
+  --meta-cyan: #0E7490;
+  --meta-cyan-soft: #14B8A6;
+  --meta-cyan-rgb: 14, 116, 144;
+  --meta-blue: #14B8A6;
+  --meta-gold: #E8A317;
+  --meta-gold-rgb: 232, 163, 23;
+  --meta-violet: #7C6CF6;
+  --meta-text: #0F172A;
+  --meta-text-dim: #5B7183;
+  --meta-border: rgba(14, 116, 144, 0.16);
+  --meta-panel: rgba(255, 255, 255, 0.92);
+}
+
+* { box-sizing: border-box; }
+
+/* ⚠️ 这里**不要**再写 width:100vw / height:100vh / overflow:hidden。
+   旧版全屏页（MetaverseView / KnowledgeGraphView）
+   各自在 .xx-root 上锁视口，不依赖这一层；而新平台页（/play /capability /admin /courses）
+   一旦被锁死就无法上下滚 —— 内容会被裁在视口下方且永远看不到（实测 capability 页有 15 处）。 */
+html, body, #app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  background: var(--meta-bg);
+  font-family: 'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
+  color: var(--meta-text);
+}
+#app { min-height: 100vh; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: rgba(var(--meta-cyan-rgb), 0.06); }
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--meta-cyan-rgb), 0.35); border-radius: 999px;
+  border: 2px solid transparent; background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(var(--meta-cyan-rgb), 0.6); background-clip: padding-box; }
+
+
+
+/* 输入控件文字统一墨黑：主题是青色，但输入框里的字必须是黑的才读得清 */
+input, textarea, select {
+  color: #0F172A;
+  caret-color: #0F172A;
+}
+input::placeholder, textarea::placeholder { color: #94A3B8; }
+/* 深色底（知识图谱 3D 页）里的输入框除外 */
+.kg-root input, .kg-root textarea, .kg-root select { color: #E2E8F0; }
+
+/* ---- 全局细节：选中文字、键盘焦点 ---- */
+::selection { background: rgba(14, 116, 144, 0.18); color: inherit; }
+
+/* 键盘 Tab 时才显示焦点框（鼠标点击不出现），统一成主题色；
+   只用 :focus-visible，避免干扰现有的自定义 focus 样式 */
+:focus-visible {
+  outline: 2px solid rgba(14, 116, 144, 0.5);
+  outline-offset: 2px;
+}
+/* 数字类内容用等宽数字，避免进度百分数跳动时宽度抖动 */
+.tabular, .cap-dim-val, .cp-prog-text, .ad-stat-num { font-variant-numeric: tabular-nums; }

@@ -1,0 +1,40 @@
+<<<CONTENT>>>
+## 为什么需要学习数据定义
+在数据库系统中，我们需要先创建存储数据的容器（数据库和模式），才能进行数据操作。本节将学习如何使用SQL语句创建数据库和模式，并理解字符集、属主设置等关键参数的实际意义，同时掌握schema与search_path的关系以及对象命名的权限边界。
+
+## 创建数据库的关键参数
+CREATE DATABASE语句不仅可以创建数据库，还能通过可选参数指定字符集（CHARACTER SET）、数据库属主（OWNER）和连接数限制（CONNECTION LIMIT）。字符集决定了数据库中存储文本数据时使用的编码方式，如utf8支持多语言文本；属主指定了数据库的拥有者，影响后续权限管理；连接数限制可控制同时访问该数据库的最大连接数量，避免资源过载。
+
+## 理解SCHEMA与search_path
+在数据库中，SCHEMA（模式）是一个命名空间，用于组织表、视图等对象。每个数据库包含一个或多个模式，通过search_path参数可以设置模式搜索顺序。当执行SQL查询时，系统会按search_path中列出的模式顺序查找对象，这有助于实现逻辑隔离和权限管理。
+
+## 对象命名与权限边界
+数据库对象的完整名称由"模式名.对象名"组成，不同模式下的同名对象不会冲突。权限管理可以细化到模式级别，例如只允许特定用户访问某个模式中的表，而不能访问其他模式。这种设计既保证了数据组织的灵活性，又提供了安全边界。
+
+## 示例：创建数据库和模式
+```sql
+-- 创建数据库，指定字符集为utf8，属主为admin，连接数限制为100
+CREATE DATABASE company 
+    ENCODING 'utf8'
+    OWNER admin
+    CONNECTION LIMIT 100;
+
+-- 切换到company数据库后，创建hr模式
+CREATE SCHEMA hr AUTHORIZATION admin;
+
+-- 设置search_path，优先搜索hr模式
+SET search_path TO hr, public;
+```
+这个示例演示了创建数据库时指定编码、属主和连接数限制的方法，同时创建了一个hr模式并设置搜索路径。注意：属主admin需要是已存在的用户，否则会报错。
+
+## 易错点
+1. 创建数据库时必须确保指定的字符集与后续存储数据的需求匹配，否则可能出现乱码
+2. 设置属主时，指定的用户必须已经存在，否则创建语句会失败
+3. 在引用数据库对象时，如果未指定模式名，系统将按照search_path的顺序进行查找，这可能产生非预期的结果
+
+## 本节小结
+本节学习了CREATE DATABASE和CREATE SCHEMA语句的使用方法，重点掌握了字符集、属主和连接数限制等参数的设置，理解了schema作为命名空间的作用以及search_path的影响机制，同时明确了对象命名规则和权限管理的边界。
+
+<<<QUIZ>>>
+Q|choice|在CREATE DATABASE语句中，哪个参数用于限制同时访问数据库的连接数量？|CHARACTER SET|OWNER|CONNECTION LIMIT|ENCODING|2|CONNECTION LIMIT参数用于设置数据库的最大连接数
+Q|judge|search_path参数决定了系统在查找数据库对象时的搜索顺序|true|search_path确实指定了模式搜索的顺序，系统按此顺序查找对象

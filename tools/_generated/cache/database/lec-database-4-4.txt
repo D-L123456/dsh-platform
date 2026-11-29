@@ -1,0 +1,33 @@
+<<<CONTENT>>>
+## 窗口函数与报表查询解决的问题
+在数据报表和业务分析中，经常需要对数据进行排名、滚动计算或跨行比较。传统聚合函数无法满足这类需求，而窗口函数可以在不改变原始行数的情况下，对数据窗口进行灵活计算。本节将介绍如何通过ROW_NUMBER、RANK、LEAD、LAG等窗口函数实现复杂报表查询。
+
+## 核心窗口函数解析
+窗口函数通过OVER子句定义计算窗口，包含分区（PARTITION BY）和排序（ORDER BY）两个关键部分。ROW_NUMBER为每行生成唯一序号；RANK会为相同值分配相同排名并跳过后续序号；LEAD/LAG可访问当前行前后指定偏移量的数据。这些函数在金融分析、销售排名等场景尤为实用。
+
+## 账户流水与余额滚动统计案例
+以银行账户流水表(account_transactions)为例，包含交易时间(trans_time)、账户ID(account_id)、交易金额(amount)。需要计算每笔交易后的实时余额（即历史交易金额累加），并显示当前交易与前一笔交易的金额差值。
+
+```sql
+SELECT 
+    account_id,
+    trans_time,
+    amount,
+    SUM(amount) OVER (PARTITION BY account_id ORDER BY trans_time 
+                      ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS balance,
+    amount - LAG(amount, 1, 0) OVER (PARTITION BY account_id ORDER BY trans_time) AS diff_prev
+FROM account_transactions;
+```
+该查询通过PARTITION BY account_id确保按账户独立计算，ORDER BY trans_time按时间排序。SUM函数使用ROWS窗口框架实现余额滚动累加，LAG函数获取前一笔交易金额并计算差值。
+
+## 易错点
+1. 混淆ROWS与RANGE窗口框架：ROWS按物理行偏移，RANGE按逻辑值范围偏移
+2. 未指定ORDER BY时，窗口函数可能返回非预期结果（如LAG/LEAD无序）
+3. 分区字段选择不当会导致跨分区数据混合计算
+
+## 本节小结
+窗口函数通过OVER子句实现分区内有序计算，ROW_NUMBER/RANK用于排名场景，LEAD/LAG支持跨行数据访问。结合账户流水案例，展示了如何通过窗口函数实现余额滚动统计与差值分析，这类操作在金融报表和时序数据分析中具有重要应用价值。
+
+<<<QUIZ>>>
+Q|choice|在窗口函数中，以下哪个函数会为相同值的行分配相同排名并跳过后续序号？|ROW_NUMBER|RANK|LEAD|LAG|1|RANK函数对相同值赋予相同排名，且会跳过后续序号
+Q|judge|使用LAG函数时必须同时指定PARTITION BY和ORDER BY子句|false|LAG函数必须指定ORDER BY，但PARTITION BY是可选的

@@ -1,0 +1,56 @@
+<<<CONTENT>>>
+## 递归方程求解方法
+递归方程是分析递归算法时间复杂度的关键工具。本节将介绍三种主要求解方法：代入法通过假设解的形式并验证其正确性；递归树法通过绘制递归调用树并求和每层工作量；主定理则提供了一种快速求解特定形式递归方程的标准方法。
+
+## 主定理的三种情形
+主定理适用于形如 T(n) = aT(n/b) + f(n) 的递归方程，其中 a≥1, b>1。第一种情形当 f(n) = O(n^(log_b(a)-ε)) 时，解为 T(n) = Θ(n^(log_b(a)))；第二种情形当 f(n) = Θ(n^(log_b(a))) 时，解为 T(n) = Θ(n^(log_b(a)) * logn)；第三种情形当 f(n) = Ω(n^(log_b(a)+ε)) 且 af(n/b) ≤ cf(n) 时，解为 T(n) = Θ(f(n))。注意 ε>0 且 c<1 是重要条件。
+
+## 复杂度实测方法
+理论分析需通过实际测量验证。通过输入不同规模的数据，记录算法运行时间并观察增长趋势。可采用时间戳函数测量执行时间，绘制规模-时间曲线并与理论复杂度曲线对比。
+
+## 示例：归并排序复杂度实测
+```python
+import time
+import random
+
+def merge_sort(arr):
+    if len(arr) <= 1:
+        return arr
+    mid = len(arr) // 2
+    left = merge_sort(arr[:mid])
+    right = merge_sort(arr[mid:])
+    return merge(left, right)
+
+def merge(left, right):
+    result = []
+    i = j = 0
+    while i < len(left) and j < len(right):
+        if left[i] < right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+    result.extend(left[i:])
+    result.extend(right[j:])
+    return result
+
+# 测试不同规模输入
+sizes = [1000, 2000, 4000, 8000]
+for size in sizes:
+    data = [random.randint(0, 100000) for _ in range(size)]
+    start = time.time()
+    merge_sort(data)
+    end = time.time()
+    print(f"Size {size}: {end-start:.4f} seconds")
+```
+
+## 易错点
+主定理的三种情形有严格的适用条件，特别是第三种情形要求 f(n) 满足正则条件 af(n/b) ≤ cf(n)。实测复杂度时需要注意输入数据的特性，最坏情况与平均情况的测量可能产生不同结果。
+
+## 本节小结
+掌握递归方程的求解方法对于算法复杂度分析至关重要。代入法、递归树法和主定理各具特点，主定理提供了快速求解特定递归方程的途径。通过实际测量可以验证理论分析的正确性，但需要注意测试数据的代表性和测量方法的准确性。
+
+<<<QUIZ>>>
+Q|choice|主定理适用于哪种形式的递归方程？|T(n)=aT(n/b)+f(n)|T(n)=T(n-1)+f(n)|T(n)=aT(n-1)+f(n)|T(n)=T(n/2)+f(n)|0|主定理适用于形如T(n)=aT(n/b)+f(n)的递归方程
+Q|judge|主定理第三种情形要求f(n)必须满足正则条件af(n/b)≤cf(n)|true|主定理第三种情形确实要求f(n)满足正则条件，其中c<1是常数

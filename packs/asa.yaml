@@ -1,0 +1,3619 @@
+pack_version: 1
+course:
+  id: asa
+  name: 数据结构
+  direction: 计算机科学与技术
+  description: 以「逻辑结构—存储结构—操作代价」为主线，系统覆盖线性表、栈队列、树、图、查找与排序，训练面向真实问题选择数据结构并分析性能的能力。
+  institution: ''
+  term: 大二上学期 · 64 学时 · 3 学分
+  theme:
+    primary: '#0E7490'
+    secondary: '#14B8A6'
+    accent: '#E8A317'
+    background: '#F7FBFC'
+  tags:
+  - 数据结构
+  - 算法基础
+  - 计算机核心课
+  - 考研基础课
+levels:
+- lv: 1
+  title: 线性结构
+  stars: 1
+  bg: ''
+  goal: 掌握顺序/链式两种存储方式的代价差异，能针对操作频度选择线性结构
+  tasks:
+  - id: '1.1'
+    name: 数组与随机访问
+    description: 理解连续存储、下标寻址与缓存局部性，能分析随机访问与插入删除的代价
+    reward:
+      base: 100
+      bonus: 0
+    estimate_minutes: 15
+    knowledge_nodes:
+    - k-array
+  - id: '1.2'
+    name: 链表与指针操作
+    description: 掌握单/双/循环链表的插入删除、哨兵节点与边界处理
+    reward:
+      base: 100
+      bonus: 0
+    estimate_minutes: 15
+    knowledge_nodes:
+    - k-linked-list
+- lv: 2
+  title: 栈与队列
+  stars: 2
+  bg: ''
+  goal: 能用受限线性结构解决表达式、匹配、缓冲与层次遍历问题
+  tasks:
+  - id: '2.1'
+    name: 栈及其应用
+    description: 掌握 LIFO 性质、括号匹配、表达式求值与递归调用栈
+    reward:
+      base: 120
+      bonus: 0
+    estimate_minutes: 18
+    knowledge_nodes:
+    - k-stack
+  - id: '2.2'
+    name: 队列与循环队列
+    description: 掌握 FIFO、循环队列判空判满、双端队列与滑动窗口
+    reward:
+      base: 120
+      bonus: 0
+    estimate_minutes: 18
+    knowledge_nodes:
+    - k-queue
+- lv: 3
+  title: 树结构
+  stars: 3
+  bg: ''
+  goal: 掌握树与二叉树的性质、遍历、堆与哈夫曼树，能进行层次化建模
+  tasks:
+  - id: '3.1'
+    name: 二叉树与四种遍历
+    description: 掌握先/中/后/层序遍历、递归与非递归实现及遍历序列重建
+    reward:
+      base: 140
+      bonus: 0
+    estimate_minutes: 21
+    knowledge_nodes:
+    - k-tree
+    - k-binary-tree
+  - id: '3.2'
+    name: 二叉搜索树与堆
+    description: 掌握 BST 查找插入删除、堆的上浮下沉与优先队列
+    reward:
+      base: 140
+      bonus: 0
+    estimate_minutes: 21
+    knowledge_nodes:
+    - k-bst
+    - k-heap
+- lv: 4
+  title: 图与查找
+  stars: 4
+  bg: ''
+  goal: 能选择图的存储与遍历策略，理解哈希与索引结构的查找代价
+  tasks:
+  - id: '4.1'
+    name: 图的存储与遍历
+    description: 掌握邻接矩阵/邻接表、DFS/BFS、最小生成树与最短路径
+    reward:
+      base: 160
+      bonus: 0
+    estimate_minutes: 24
+    knowledge_nodes:
+    - k-graph
+  - id: '4.2'
+    name: 哈希表与冲突处理
+    description: 掌握散列函数、链地址/开放定址、装填因子与 B/B+ 树索引
+    reward:
+      base: 160
+      bonus: 0
+    estimate_minutes: 24
+    knowledge_nodes:
+    - k-hash
+- lv: 5
+  title: 综合与选型
+  stars: 5
+  bg: ''
+  goal: 能比较排序算法并完成面向场景的数据结构选型与工程实现
+  tasks:
+  - id: '5.1'
+    name: 排序算法比较
+    description: 掌握插入/交换/选择/归并/基数排序的稳定性与复杂度对比
+    reward:
+      base: 180
+      bonus: 0
+    estimate_minutes: 27
+    knowledge_nodes:
+    - k-array
+    - k-complexity
+  - id: '5.2'
+    name: 复杂度分析与结构选型
+    description: 能用渐进复杂度与实际操作频度做选型，实现 LRU 等综合结构
+    reward:
+      base: 180
+      bonus: 0
+    estimate_minutes: 27
+    knowledge_nodes:
+    - k-complexity
+ability_dims:
+- id: ab-1
+  name: 能够用线性结构组织与操作数据
+  short: 线性结构
+  desc: 能够用线性结构组织与操作数据：本课程的培养目标维度
+  color: ''
+- id: ab-3
+  name: 能够构建和操作树形结构
+  short: 树形结构
+  desc: 能够构建和操作树形结构：本课程的培养目标维度
+  color: ''
+- id: ab-4
+  name: 能够使用图结构建模与遍历
+  short: 图结构
+  desc: 能够使用图结构建模与遍历：本课程的培养目标维度
+  color: ''
+- id: ab-5
+  name: 能够设计高效的数据结构并分析性能
+  short: 结构与性能
+  desc: 能够设计高效的数据结构并分析性能：本课程的培养目标维度
+  color: ''
+task_ability:
+  '1.1':
+    ab-5: 1.0
+  '1.2':
+    ab-1: 1.0
+  '2.1':
+    ab-1: 1.0
+  '2.2':
+    ab-1: 1.0
+  '3.1':
+    ab-3: 1.0
+  '4.1':
+    ab-4: 1.0
+  '4.2':
+    ab-5: 1.0
+  '5.1':
+    ab-5: 1.0
+  '3.2':
+    ab-3: 1.0
+  '5.2':
+    ab-5: 1.0
+outcomes:
+- id: c-1
+  category: course
+  title: 掌握常用数据结构的原理与实现
+  desc: 能说明线性表、栈、队列、树、图的组织方式与典型操作
+  meta: 数据结构课程核心
+  requirements:
+    ab-1: 60
+  weights: {}
+- id: c-2
+  category: competition
+  title: 具备程序设计竞赛的基础能力
+  desc: 能在限时内选用合适结构完成入门级算法题
+  meta: 蓝桥杯 / ACM 入门
+  requirements:
+    ab-1: 60
+  weights: {}
+- id: c-3
+  category: certificate
+  title: 覆盖计算机等级考试与软考的数据结构考点
+  desc: 能应对线性表、树、查找、排序的客观题与简答题
+  meta: 全国计算机等级考试二级
+  requirements:
+    ab-1: 60
+  weights: {}
+- id: c-4
+  category: research
+  title: 理解算法复杂度的分析范式
+  desc: 能对给定代码做复杂度估算并指出瓶颈
+  meta: 算法分析基础
+  requirements:
+    ab-1: 60
+  weights: {}
+- id: c-5
+  category: position
+  title: 满足后端与算法岗位的基础要求
+  desc: 能在面试中讲清哈希、树、排序的取舍
+  meta: 后端开发 / 算法工程岗
+  requirements:
+    ab-1: 60
+  weights: {}
+- id: lec-oc-asa-1
+  category: course
+  title: 数据结构课程结业要求
+  desc: 完成 10 章讲义与 5 关任务，具备线性/树/图结构的实现与复杂度分析能力
+  meta: 专业核心课 · 64 学时 · 3 学分
+  requirements:
+    ab-1: 75
+    ab-3: 70
+    ab-4: 70
+    ab-5: 75
+  weights: {}
+  provenance:
+    agent: course-blueprint
+    researched_at: '2026-11-13'
+    source_urls:
+    - https://higher.smartedu.cn/course/66db9290711dc30c34b2eb80
+    - https://higher.smartedu.cn/course/69b5d65595df98bb27d64960
+    evidence: 依据本次联网核对的公开教学大纲/赛事与考试官方站点做课程目标映射；不含任何本校学生统计或就业率数据。
+    confidence: medium
+- id: lec-oc-asa-2
+  category: course
+  title: 数据结构与算法综合实验
+  desc: 独立完成 LRU 缓存与图路径规划两个综合实验并通过代码评测
+  meta: 实验课 · 16 学时
+  requirements:
+    ab-1: 70
+    ab-5: 80
+  weights: {}
+  provenance:
+    agent: course-blueprint
+    researched_at: '2026-11-13'
+    source_urls:
+    - https://higher.smartedu.cn/course/66db9290711dc30c34b2eb80
+    - https://higher.smartedu.cn/course/69b5d65595df98bb27d64960
+    evidence: 依据本次联网核对的公开教学大纲/赛事与考试官方站点做课程目标映射；不含任何本校学生统计或就业率数据。
+    confidence: medium
+- id: lec-oc-asa-3
+  category: course
+  title: 先修与后续课程衔接
+  desc: 衔接程序设计基础与算法设计与分析，达到考研数据结构基础要求
+  meta: 先修：程序设计；后续：算法设计与分析
+  requirements:
+    ab-1: 65
+    ab-3: 65
+    ab-5: 65
+  weights: {}
+  provenance:
+    agent: course-blueprint
+    researched_at: '2026-11-13'
+    source_urls:
+    - https://higher.smartedu.cn/course/66db9290711dc30c34b2eb80
+    - https://higher.smartedu.cn/course/69b5d65595df98bb27d64960
+    evidence: 依据本次联网核对的公开教学大纲/赛事与考试官方站点做课程目标映射；不含任何本校学生统计或就业率数据。
+    confidence: medium
+- id: lec-oc-asa-4
+  category: competition
+  title: 蓝桥杯全国大学生软件和信息技术大赛（软件赛）
+  desc: 软件赛常考数据结构与算法实现，训练链表、树、图、排序与哈希题型
+  meta: 全国性大学生学科竞赛 · 校赛/省赛/国赛三级
+  requirements:
+    ab-1: 80
+    ab-3: 80
+    ab-5: 85
+  weights: {}
+  provenance:
+    agent: course-blueprint
+    researched_at: '2026-11-13'
+    source_urls:
+    - https://dasai.lanqiao.cn/
+    - https://higher.smartedu.cn/course/66db9290711dc30c34b2eb80
+    evidence: 依据本次联网核对的公开教学大纲/赛事与考试官方站点做课程目标映射；不含任何本校学生统计或就业率数据。
+    confidence: medium
+- id: lec-oc-asa-5
+  category: competition
+  title: ACM-ICPC / CCPC 程序设计竞赛
+  desc: 团队赛要求熟练实现并查集、最短路、堆与高级数据结构
+  meta: 国际大学生程序设计竞赛及中国大学生程序设计竞赛
+  requirements:
+    ab-3: 85
+    ab-4: 85
+    ab-5: 90
+  weights: {}
+  provenance:
+    agent: course-blueprint
+    researched_at: '2026-11-13'
+    source_urls:
+    - https://dasai.lanqiao.cn/
+    - https://higher.smartedu.cn/course/66db9290711dc30c34b2eb80
+    evidence: 依据本次联网核对的公开教学大纲/赛事与考试官方站点做课程目标映射；不含任何本校学生统计或就业率数据。
+    confidence: medium
+- id: lec-oc-asa-6
+  category: competition
+  title: 中国大学生计算机设计大赛
+  desc: 以数据结构可视化作品参赛，考察结构建模与工程实现
+  meta: 教育部高校学科竞赛榜单赛事
+  requirements:
+    ab-1: 70
+    ab-3: 70
+    ab-5: 75
+  weights: {}
+  provenance:
+    agent: course-blueprint
+    researched_at: '2026-11-13'
+    source_urls:
+    - https://dasai.lanqiao.cn/
+    - https://higher.smartedu.cn/course/66db9290711dc30c34b2eb80
+    evidence: 依据本次联网核对的公开教学大纲/赛事与考试官方站点做课程目标映射；不含任何本校学生统计或就业率数据。
+    confidence: medium
+- id: lec-oc-asa-7
+  category: certificate
+  title: 全国计算机等级考试四级 · 数据结构
+  desc: 四级科目覆盖数据结构基本概念、算法设计与复杂度分析
+  meta: NCRE 四级
+  requirements:
+    ab-1: 75
+    ab-3: 70
+    ab-5: 75
+  weights: {}
+  provenance:
+    agent: course-blueprint
+    researched_at: '2026-11-13'
+    source_urls:
+    - https://www.ruankao.org.cn/
+    - https://higher.smartedu.cn/course/66db9290711dc30c34b2eb80
+    evidence: 依据本次联网核对的公开教学大纲/赛事与考试官方站点做课程目标映射；不含任何本校学生统计或就业率数据。
+    confidence: medium
+- id: lec-oc-asa-8
+  category: certificate
+  title: 计算机技术与软件专业技术资格（水平）考试
+  desc: 软件设计师等科目考察数据结构、算法与查找排序
+  meta: 人社部、工信部组织实施 · 中国计算机技术职业资格网
+  requirements:
+    ab-1: 75
+    ab-3: 70
+    ab-5: 80
+  weights: {}
+  provenance:
+    agent: course-blueprint
+    researched_at: '2026-11-13'
+    source_urls:
+    - https://www.ruankao.org.cn/
+    - https://higher.smartedu.cn/course/66db9290711dc30c34b2eb80
+    evidence: 依据本次联网核对的公开教学大纲/赛事与考试官方站点做课程目标映射；不含任何本校学生统计或就业率数据。
+    confidence: medium
+- id: lec-oc-asa-9
+  category: certificate
+  title: 计算机专业研究生入学考试 · 数据结构
+  desc: 统考 408 与自命题科目均以线性表、树、图、查找排序为核心
+  meta: 硕士研究生招生考试
+  requirements:
+    ab-1: 80
+    ab-3: 80
+    ab-4: 80
+    ab-5: 85
+  weights: {}
+  provenance:
+    agent: course-blueprint
+    researched_at: '2026-11-13'
+    source_urls:
+    - https://www.ruankao.org.cn/
+    - https://higher.smartedu.cn/course/66db9290711dc30c34b2eb80
+    evidence: 依据本次联网核对的公开教学大纲/赛事与考试官方站点做课程目标映射；不含任何本校学生统计或就业率数据。
+    confidence: medium
+- id: lec-oc-asa-10
+  category: research
+  title: 数据结构可视化教学工具开发
+  desc: 以大学生创新创业训练项目形式，实现遍历与排序过程的动态可视化
+  meta: 大创项目 / 校级教改课题
+  requirements:
+    ab-3: 70
+    ab-4: 70
+    ab-5: 75
+  weights: {}
+  provenance:
+    agent: course-blueprint
+    researched_at: '2026-11-13'
+    source_urls:
+    - https://higher.smartedu.cn/course/66db9290711dc30c34b2eb80
+    - https://higher.smartedu.cn/course/69b5d65595df98bb27d64960
+    evidence: 依据本次联网核对的公开教学大纲/赛事与考试官方站点做课程目标映射；不含任何本校学生统计或就业率数据。
+    confidence: low
+- id: lec-oc-asa-11
+  category: research
+  title: 图算法在校园路径规划中的应用研究
+  desc: 用真实路网数据比较 BFS、Dijkstra 与 A* 的性能差异
+  meta: 本科生科研训练 / 课程论文
+  requirements:
+    ab-4: 80
+    ab-5: 80
+  weights: {}
+  provenance:
+    agent: course-blueprint
+    researched_at: '2026-11-13'
+    source_urls:
+    - https://higher.smartedu.cn/course/66db9290711dc30c34b2eb80
+    - https://higher.smartedu.cn/course/69b5d65595df98bb27d64960
+    evidence: 依据本次联网核对的公开教学大纲/赛事与考试官方站点做课程目标映射；不含任何本校学生统计或就业率数据。
+    confidence: low
+- id: lec-oc-asa-12
+  category: research
+  title: 哈希表冲突处理性能实测
+  desc: 设计基准实验比较链地址与开放定址在不同装填因子下的表现
+  meta: 课程实验报告 / 小型论文
+  requirements:
+    ab-5: 75
+    ab-1: 65
+  weights: {}
+  provenance:
+    agent: course-blueprint
+    researched_at: '2026-11-13'
+    source_urls:
+    - https://higher.smartedu.cn/course/66db9290711dc30c34b2eb80
+    - https://higher.smartedu.cn/course/69b5d65595df98bb27d64960
+    evidence: 依据本次联网核对的公开教学大纲/赛事与考试官方站点做课程目标映射；不含任何本校学生统计或就业率数据。
+    confidence: low
+- id: lec-oc-asa-13
+  category: position
+  title: 后端开发工程师
+  desc: 日常使用哈希表、队列、堆与缓存结构，需理解底层代价
+  meta: 软件开发 · 后端方向
+  requirements:
+    ab-1: 80
+    ab-5: 80
+  weights: {}
+  provenance:
+    agent: course-blueprint
+    researched_at: '2026-11-13'
+    source_urls:
+    - https://higher.smartedu.cn/course/66db9290711dc30c34b2eb80
+    - https://higher.smartedu.cn/course/69b5d65595df98bb27d64960
+    evidence: 依据本次联网核对的公开教学大纲/赛事与考试官方站点做课程目标映射；不含任何本校学生统计或就业率数据。
+    confidence: low
+- id: lec-oc-asa-14
+  category: position
+  title: 算法工程师（初级）
+  desc: 要求熟练实现图、树、堆与排序并进行复杂度优化
+  meta: 人工智能 / 推荐 / 搜索方向
+  requirements:
+    ab-3: 80
+    ab-4: 80
+    ab-5: 85
+  weights: {}
+  provenance:
+    agent: course-blueprint
+    researched_at: '2026-11-13'
+    source_urls:
+    - https://higher.smartedu.cn/course/66db9290711dc30c34b2eb80
+    - https://higher.smartedu.cn/course/69b5d65595df98bb27d64960
+    evidence: 依据本次联网核对的公开教学大纲/赛事与考试官方站点做课程目标映射；不含任何本校学生统计或就业率数据。
+    confidence: low
+- id: lec-oc-asa-15
+  category: position
+  title: 数据库内核开发工程师
+  desc: 索引结构依赖 B+ 树、哈希与跳表等高级结构
+  meta: 基础软件 · 数据库方向
+  requirements:
+    ab-3: 75
+    ab-5: 85
+  weights: {}
+  provenance:
+    agent: course-blueprint
+    researched_at: '2026-11-13'
+    source_urls:
+    - https://higher.smartedu.cn/course/66db9290711dc30c34b2eb80
+    - https://higher.smartedu.cn/course/69b5d65595df98bb27d64960
+    evidence: 依据本次联网核对的公开教学大纲/赛事与考试官方站点做课程目标映射；不含任何本校学生统计或就业率数据。
+    confidence: low
+categories:
+  course:
+    label: 课
+    icon: 📚
+    color: '#111827'
+    desc: 进阶课程与学分
+    researchable: true
+  competition:
+    label: 赛
+    icon: 🏆
+    color: '#6B7280'
+    desc: 学科竞赛与获奖
+    researchable: true
+  certificate:
+    label: 证
+    icon: 🎖️
+    color: '#374151'
+    desc: 职业资格认证
+    researchable: true
+  research:
+    label: 研
+    icon: 🔬
+    color: '#6B7280'
+    desc: 科研项目与论文
+    researchable: true
+  position:
+    label: 岗
+    icon: 💼
+    color: '#F87171'
+    desc: 岗位匹配与实习
+    researchable: true
+knowledge:
+  nodes:
+  - id: k-array
+    name: 数组与顺序存储
+    short: ''
+    parent: ab-1
+    description: 用连续内存存放同类型元素，支持 O(1) 随机访问
+    goal: ''
+    resources: []
+    weight: 20.0
+  - id: k-linked-list
+    name: 链表与链式存储
+    short: ''
+    parent: ab-1
+    description: 节点通过指针相连，插入删除 O(1)、查找 O(n)
+    goal: ''
+    resources: []
+    weight: 20.0
+  - id: k-stack
+    name: 栈
+    short: ''
+    parent: ab-1
+    description: 后进先出（LIFO），用于括号匹配、表达式求值、函数调用
+    goal: ''
+    resources: []
+    weight: 20.0
+  - id: k-queue
+    name: 队列
+    short: ''
+    parent: ab-1
+    description: 先进先出（FIFO），用于任务调度、广度优先搜索
+    goal: ''
+    resources: []
+    weight: 20.0
+  - id: k-string
+    name: 字符串
+    short: ''
+    parent: ab-1
+    description: 字符序列，模式匹配是核心问题
+    goal: ''
+    resources: []
+    weight: 20.0
+  - id: k-tree
+    name: 树的基本概念
+    short: ''
+    parent: ab-3
+    description: 层次结构：根、叶子、深度、度
+    goal: ''
+    resources: []
+    weight: 33.33
+  - id: k-binary-tree
+    name: 二叉树与遍历
+    short: ''
+    parent: ab-3
+    description: 前序 / 中序 / 后序 / 层序遍历
+    goal: ''
+    resources: []
+    weight: 33.33
+  - id: k-bst
+    name: 二叉搜索树
+    short: ''
+    parent: ab-3
+    description: 左小右大，平均查找 O(log n)
+    goal: ''
+    resources: []
+    weight: 33.33
+  - id: k-heap
+    name: 堆与优先队列
+    short: ''
+    parent: ab-5
+    description: 完全二叉树，堆顶最值，插入与取顶 O(log n)
+    goal: ''
+    resources: []
+    weight: 25.0
+  - id: k-graph
+    name: 图与图的遍历
+    short: ''
+    parent: ab-4
+    description: 邻接矩阵 / 邻接表，DFS 与 BFS
+    goal: ''
+    resources: []
+    weight: 100.0
+  - id: k-hash
+    name: 哈希表
+    short: ''
+    parent: ab-5
+    description: 键映射到桶，平均 O(1) 查找，需处理冲突
+    goal: ''
+    resources: []
+    weight: 25.0
+  - id: k-complexity
+    name: 复杂度分析
+    short: ''
+    parent: ab-5
+    description: 时间与空间复杂度的大 O 表示及常见量级
+    goal: ''
+    resources: []
+    weight: 25.0
+  - id: ab-1
+    name: 能够用线性结构组织与操作数据
+    short: ''
+    description: 数组、链表、栈和队列都是线性结构，用于基本的数据组织和操作。
+    goal: ''
+    resources: []
+  - id: ab-3
+    name: 能够构建和操作树形结构
+    short: ''
+    description: 树、二叉树和二叉搜索树是典型的层次结构，用于组织具有父子关系的数据。
+    goal: ''
+    resources: []
+  - id: ab-4
+    name: 能够使用图结构建模与遍历
+    short: ''
+    description: 图用于表示复杂的关系网络，掌握其存储和遍历方式是关键。
+    goal: ''
+    resources: []
+  - id: ab-5
+    name: 能够设计高效的数据结构并分析性能
+    short: ''
+    description: 哈希表、堆和复杂度分析共同支撑数据结构的性能优化与评估。
+    goal: ''
+    resources: []
+  - id: '2'
+    name: 第1章  数据库概论
+    short: ''
+    chapter: 1
+    description: 来自教材章节「第1章  数据库概论」
+    goal: ''
+    resources: []
+  - id: '2.1'
+    name: 数据库技术概述
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「1.1  数据库技术概述」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '2.2'
+    name: 记录
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「1.1.2  记录」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '2.3'
+    name: 数据库管理系统
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「1.1.4  数据库管理系统」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '2.4'
+    name: 数据库系统
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「1.1.5  数据库系统」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '2.5'
+    name: 数据库技术发展史
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「1.2  数据库技术发展史」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '2.6'
+    name: 数据库技术的产生与发展
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「1.2.1  数据库技术的产生与发展」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '2.7'
+    name: 数据库的发展特点与优势
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「1.2.2  数据库的发展特点与优势」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '2.8'
+    name: 数据库模型发展
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「1.2.3  数据库模型发展」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '2.9'
+    name: 层次模型
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「1．层次模型」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '2.10'
+    name: 网状模型
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「2．网状模型」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '2.11'
+    name: 关系模型
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「3．关系模型」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '2.12'
+    name: 三种模型的比较
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「4．三种模型的比较」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '2.13'
+    name: 数据管理技术的新挑战
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「1.2.4  数据管理技术的新挑战」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '2.14'
+    name: 关系型数据库架构
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「1.3  关系型数据库架构」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '2.15'
+    name: 数据库架构的发展
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「1.3.1  数据库架构的发展」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '2.16'
+    name: 单机架构
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「1.3.2  单机架构」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '2.17'
+    name: 分组架构——主备
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「1.3.3  分组架构——主备」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '2.18'
+    name: 分组架构——主从
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「1.3.4  分组架构——主从」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '2.19'
+    name: 分组架构——多主
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「1.3.5 分组架构——多主」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '2.20'
+    name: 共享存储多活架构
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「1.3.6  共享存储多活架构」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '2.21'
+    name: 分片架构
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「1.3.7  分片架构」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '2.22'
+    name: 无共享架构
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「1.3.8  无共享架构」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '2.23'
+    name: 大规模并行处理架构
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「1.3.9  大规模并行处理架构」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '2.24'
+    name: 数据库架构特点对比
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「1.3.10  数据库架构特点对比」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '2.25'
+    name: 关系型数据库主流应用场景
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「1.4  关系型数据库主流应用场景」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '2.26'
+    name: 联机事务处理
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「1.4.1  联机事务处理」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '2.27'
+    name: 联机分析处理
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「1.4.2  联机分析处理」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '2.28'
+    name: 数据库性能衡量指标
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「1.4.3  数据库性能衡量指标」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '2.29'
+    name: 本章小结
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「1.5  本章小结」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '2.30'
+    name: 课后习题
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「1.6  课后习题」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '2.31'
+    name: OLAP系统适用下面哪些场景 （     ）
+    short: ''
+    chapter: 1
+    parent: '2'
+    description: 来自教材小节「12．OLAP系统适用下面哪些场景 （     ）」
+    goal: ''
+    resources: []
+    weight: 3.23
+  - id: '3'
+    name: 第3章openGauss数据表管理
+    short: ''
+    chapter: 3
+    parent: ab-5
+    description: 来自教材章节「第3章openGauss数据表管理」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第3章openGauss数据表管理 · 说明
+      url: /api/v1/courses/asa/textbook/第3章openGauss数据表管理-说明
+      description: 本章简介： 当成功创建数据库后，用户通过数据库管理大量的数据，这就需要数据表来存储并管理用户输入的各种数据。此外，数据库还需要对用户的各种请求做出响应，所以数据表是数据库中最重要的…
+    weight: 25.0
+  - id: '3.1'
+    name: openGauss数据类型
+    short: ''
+    chapter: 3
+    parent: '3'
+    description: 来自教材小节「3.1 openGauss数据类型」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第3章openGauss数据表管理 · 3.1 openGauss数据类型
+      url: /api/v1/courses/asa/textbook/第3章openGauss数据表管理-3-1-openGauss数据类型
+      description: 数据类型是数据的一个基本属性，用于区分不同类型的数据，包括常用数据类型和非常用数据类型。数据类型包括数值类型、字符类型、日期类型、几何类型、货币类型、布尔类型、二进制类型、位串类型…
+    weight: 5.56
+  - id: '3.2'
+    name: 数值类型
+    short: ''
+    chapter: 3
+    parent: '3'
+    description: 来自教材小节「3.1.1 数值类型」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第3章openGauss数据表管理 · 3.1.1 数值类型
+      url: /api/v1/courses/asa/textbook/第3章openGauss数据表管理-3-1-1-数值类型
+      description: （1）整型类型 openGauss支持的整型类型及其属性见表3-1。 表3-1 整数类型 整数类型 描述 存储空间 范围 TINYINT
+        微整数，别名为INT1 1字节 0~255…
+    weight: 5.56
+  - id: '3.3'
+    name: 字符类型
+    short: ''
+    chapter: 3
+    parent: '3'
+    description: 来自教材小节「3.1.2 字符类型」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第3章openGauss数据表管理 · 3.1.2 字符类型
+      url: /api/v1/courses/asa/textbook/第3章openGauss数据表管理-3-1-2-字符类型
+      description: openGauss支持的字符类型及其属性见表3-3。 表3-3 字符类型 字符类型 描述 存储空间 CHAR(n) CHARACTER(n)
+        NCHAR(n) 定长字符串，不足补空…
+    weight: 5.56
+  - id: '3.4'
+    name: 日期/时间类型
+    short: ''
+    chapter: 3
+    parent: '3'
+    description: 来自教材小节「3.1.3 日期/时间类型」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第3章openGauss数据表管理 · 3.1.3 日期/时间类型
+      url: /api/v1/courses/asa/textbook/第3章openGauss数据表管理-3-1-3-日期-时间类型
+      description: openGauss支持的日期/时间类型及其属性见表3-4。 表3-4 日期/时间类型 日期/时间类型 描述 存储空间 date
+        日期和时间, 输入必须为有效日期，不支持月份或者天数…
+    weight: 5.56
+  - id: '3.5'
+    name: 几何类型
+    short: ''
+    chapter: 3
+    parent: '3'
+    description: 来自教材小节「3.1.4 几何类型」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第3章openGauss数据表管理 · 3.1.4 几何类型
+      url: /api/v1/courses/asa/textbook/第3章openGauss数据表管理-3-1-4-几何类型
+      description: 为了存储和处理空间数据，openGauss支持几何数据类型,其中最基本的类型是“点”，是其它类型的基础。表3-5列出了具体的几何数据类型及其属性。
+        表3-5 几何数据类型 几何类型…
+    weight: 5.56
+  - id: '3.6'
+    name: 字节
+    short: ''
+    chapter: 3
+    parent: '3'
+    description: 来自教材小节「24 字节」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第3章openGauss数据表管理 · 24 字节
+      url: /api/v1/courses/asa/textbook/第3章openGauss数据表管理-24-字节
+      description: 圆 <(x,y),r> （圆心和半径）
+    weight: 5.56
+  - id: '3.7'
+    name: 其他类型
+    short: ''
+    chapter: 3
+    parent: '3'
+    description: 来自教材小节「3.1.5 其他类型」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第3章openGauss数据表管理 · 3.1.5 其他类型
+      url: /api/v1/courses/asa/textbook/第3章openGauss数据表管理-3-1-5-其他类型
+      description: （1）货币类型 货币类型存储带有固定小数精度的货币金额，货币金额可以以任意格式输入，如整型、浮点类型或者典型的货币格式（如“$1000.00”）。货币类型及其属性见表3-6。
+        表3…
+    weight: 5.56
+  - id: '3.8'
+    name: 数据表分类
+    short: ''
+    chapter: 3
+    parent: '3'
+    description: 来自教材小节「3.2 数据表分类」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第3章openGauss数据表管理 · 3.2 数据表分类
+      url: /api/v1/courses/asa/textbook/第3章openGauss数据表管理-3-2-数据表分类
+      description: 在关系型数据库中，数据库表是一系列的二维数组的集合，代表了和存储数据对象之间的关系。表中的每一行称为一个记录，由若干个字段组成。字段也叫作域，表中的每一列可以称为是一个字段，字段包…
+    weight: 5.56
+  - id: '3.9'
+    name: 行存表
+    short: ''
+    chapter: 3
+    parent: '3'
+    description: 来自教材小节「3.2.1 行存表」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第3章openGauss数据表管理 · 3.2.1 行存表
+      url: /api/v1/courses/asa/textbook/第3章openGauss数据表管理-3-2-1-行存表
+      description: 行存表是默认创建表的类型，表中数据按行进行存储，即一行数据紧挨着存储，它支持完整的增删改查，适用于对数据需要经常更新的场景。
+        图3.1 中的展示的表为行存表，行存表按照每一行的内容…
+    weight: 5.56
+  - id: '3.10'
+    name: 列存表
+    short: ''
+    chapter: 3
+    parent: '3'
+    description: 来自教材小节「3.2.2 列存表」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第3章openGauss数据表管理 · 3.2.2 列存表
+      url: /api/v1/courses/asa/textbook/第3章openGauss数据表管理-3-2-2-列存表
+      description: 列存储表会把数据按列存放，也就是说，每一列的数据是连续存储的。这样一来，查询某一列时需要的 I/O 操作比较少，占用的存储空间也相对较少。这种存储方式适合需要做大量数据分析和统计的…
+    weight: 5.56
+  - id: '3.11'
+    name: 分区表
+    short: ''
+    chapter: 3
+    parent: '3'
+    description: 来自教材小节「3.2.3 分区表」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第3章openGauss数据表管理 · 3.2.3 分区表
+      url: /api/v1/courses/asa/textbook/第3章openGauss数据表管理-3-2-3-分区表
+      description: 分区表是把逻辑上的一张表根据某种方案分成几张物理块进行存储。这张逻辑上的表称之为分区表，物理块称之为分区。分区表是一张逻辑表，不存储数据，数据实际是存储在分区上的。
+        分区表和普通表…
+    weight: 5.56
+  - id: '3.12'
+    name: 数据表管理
+    short: ''
+    chapter: 3
+    parent: '3'
+    description: 来自教材小节「3.3 数据表管理」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第3章openGauss数据表管理 · 3.3 数据表管理
+      url: /api/v1/courses/asa/textbook/第3章openGauss数据表管理-3-3-数据表管理
+      description: ''
+    weight: 5.56
+  - id: '3.13'
+    name: 数据完整性
+    short: ''
+    chapter: 3
+    parent: '3'
+    description: 来自教材小节「3.3.1 数据完整性」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第3章openGauss数据表管理 · 3.3.1 数据完整性
+      url: /api/v1/courses/asa/textbook/第3章openGauss数据表管理-3-3-1-数据完整性
+      description: 数据完整性用于保证数据库中数据的正确性、一致性和可靠性，防止数据库中存在不符合语义规定的数据以及因错误信息的输入输出导致无效操作或产生错误信息。例如在存储学生信息表中，如果允许任意…
+    weight: 5.56
+  - id: '3.14'
+    name: 主键和外键
+    short: ''
+    chapter: 3
+    parent: '3'
+    description: 来自教材小节「3.3.2 主键和外键」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第3章openGauss数据表管理 · 3.3.2 主键和外键
+      url: /api/v1/courses/asa/textbook/第3章openGauss数据表管理-3-3-2-主键和外键
+      description: 如果一张表中存储了很多行的数据，就会引发这样一个问题：如何判断表中有没有重复的数据行？如何判断一个学生信息没有被录入两次？这就需要有一个列，这个列中不同的值能够表示这一行数据属于不…
+    weight: 5.56
+  - id: '3.15'
+    name: 标识列
+    short: ''
+    chapter: 3
+    parent: '3'
+    description: 来自教材小节「3.3.3 标识列」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第3章openGauss数据表管理 · 3.3.3 标识列
+      url: /api/v1/courses/asa/textbook/第3章openGauss数据表管理-3-3-3-标识列
+      description: 在很多情况下，存储的信息中很难找到不重复的信息作为列的主键。比如学生表中，以姓名为主键，则一个班不允许有同名的学生，这显然不现实。
+        openGauss提供了一个标识列，特意对列进行…
+    weight: 5.56
+  - id: '3.16'
+    name: 表关系
+    short: ''
+    chapter: 3
+    parent: '3'
+    description: 来自教材小节「3.3.4 表关系」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第3章openGauss数据表管理 · 3.3.4 表关系
+      url: /api/v1/courses/asa/textbook/第3章openGauss数据表管理-3-3-4-表关系
+      description: 在数据库中，表关系描述了不同数据库表之间的连接方式和互动情况。这种连接通常通过主键和外键来实现。 以下是几种常见的表关系类型。
+        （1）一对一关系 每个行在表A中最多只能有一个相关联…
+    weight: 5.56
+  - id: '3.17'
+    name: 约束
+    short: ''
+    chapter: 3
+    parent: '3'
+    description: 来自教材小节「3.3.5 约束」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第3章openGauss数据表管理 · 3.3.5 约束
+      url: /api/v1/courses/asa/textbook/第3章openGauss数据表管理-3-3-5-约束
+      description: 约束子句用于声明约束，新行或者更新的行必须满足这些约束才能成功插入或更新。如果存在违反约束的数据行为，行为会被约束终止。 约束可以在创建表时规定（通过
+        CREATE TABLE 语…
+    - type: doc
+      title: 第3章openGauss数据表管理 · 3.4.3 创建课程表并添加约束练习
+      url: /api/v1/courses/asa/textbook/第3章openGauss数据表管理-3-4-3-创建课程表并添加约束练习
+      description: 上机练习3.3：使用SQL语句设计课程表并添加相应约束 训练要点： 使用SQL语句创建表并添加约束。 需求说明： 根据数据库设计，为学生成绩管理系统创建课程表Subject，要求如…
+    - type: doc
+      title: 第3章openGauss数据表管理 · 3.4.4 创建成绩表并添加约束练习
+      url: /api/v1/courses/asa/textbook/第3章openGauss数据表管理-3-4-4-创建成绩表并添加约束练习
+      description: 上机练习3.4：使用SQL语句设计成绩表并添加相应约束 训练要点： 使用SQL语句创建表并添加约束。 需求说明： 根据数据库设计，为学生成绩管理系统创建成绩表Result，要求如下…
+    weight: 5.56
+  - id: '3.18'
+    name: 修改与删除表
+    short: ''
+    chapter: 3
+    parent: '3'
+    description: 来自教材小节「3.3.6 修改与删除表」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第3章openGauss数据表管理 · 3.3.6 修改与删除表
+      url: /api/v1/courses/asa/textbook/第3章openGauss数据表管理-3-3-6-修改与删除表
+      description: 对表进行创建后，可能需要更新表的信息，这时候我们需要用到修改表功能。 修改表的语法如下。 增加表信息： ALTER TABLE
+        表名 ADD 字段名 数据类型; 删除表信息： AL…
+    weight: 5.56
+  - id: lec-root-asa
+    name: 课程讲义 · 数据结构
+    short: 数字讲义
+    description: 本课程 10 章 40 节数字讲义对应的知识点树，与既有能力树并列，不影响原有权重口径。
+    goal: ''
+    resources: []
+  - id: k-lec-asa-1-1
+    name: 数据结构与抽象数据类型
+    short: 数据结构与抽
+    chapter: 1
+    parent: lec-asa-ch-1
+    description: 数据元素/数据项/数据对象的层次；逻辑结构分集合线性树图、存储结构分顺序链式索引散列；ADT 用数据对象、数据关系、基本操作三要素描述
+    goal: 能复述「数据结构与抽象数据类型」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第1章 绪论与算法分析 · 1.1 数据结构与抽象数据类型
+      url: /api/v1/courses/asa/textbook/lec-asa-1-1
+      description: 本节要解决的问题 本节将系统介绍数据结构的基本概念与层次关系，重点阐明数据元素、数据项与数据对象的区别与联系。我们将分析数据的逻辑结构和存储结构分类，并深入讲解抽象数据类型（ADT）的三要素描述方法，为后续具体数据结
+    weight: 25.0
+  - id: k-lec-asa-1-2
+    name: 算法与算法评价
+    short: 算法与算法评
+    chapter: 1
+    parent: lec-asa-ch-1
+    description: 算法五特性：有穷、确定、可行、输入、输出；正确性、可读性、健壮性、时空效率四类评价指标；同一问题不同算法的代价差异示例
+    goal: 能复述「算法与算法评价」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第1章 绪论与算法分析 · 1.2 算法与算法评价
+      url: /api/v1/courses/asa/textbook/lec-asa-1-2
+      description: 算法是什么 算法是解决特定问题的一系列清晰指令。它描述了从初始状态到目标状态的计算过程，是计算机程序的核心。一个有效的算法必须具备五个基本特性：有穷性（步骤有限）、确定性（无二义性）、可行性（可执行）、有输入（零个或
+    weight: 25.0
+  - id: k-lec-asa-1-3
+    name: 渐进复杂度与大 O 表示
+    short: 渐进复杂度与
+    chapter: 1
+    parent: lec-asa-ch-1
+    description: 只保留增长最快的项并忽略常数系数；O(1)<O(log n)<O(n)<O(n log n)<O(n²)<O(2ⁿ)；最好/最坏/平均情况与摊还分析的区别
+    goal: 能复述「渐进复杂度与大 O 表示」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第1章 绪论与算法分析 · 1.3 渐进复杂度与大 O 表示
+      url: /api/v1/courses/asa/textbook/lec-asa-1-3
+      description: 本节我们要解决一个关键问题：如何科学地描述算法的时间效率？当输入规模增大时，不同算法的执行时间增长趋势差异巨大，我们需要一种统一的数学工具来比较这种增长关系。  大
+        O 表示法的核心思想 大 O 表示法描述的是算法在最坏
+    weight: 25.0
+  - id: k-lec-asa-1-4
+    name: 空间复杂度与递归代价
+    short: 空间复杂度与
+    chapter: 1
+    parent: lec-asa-ch-1
+    description: 原地算法与辅助空间；递归调用栈深度计入空间代价；时间—空间权衡的典型例子
+    goal: 能复述「空间复杂度与递归代价」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第1章 绪论与算法分析 · 1.4 空间复杂度与递归代价
+      url: /api/v1/courses/asa/textbook/lec-asa-1-4
+      description: 空间复杂度与算法效率 本节我们将探讨算法设计中另一个关键性能指标——空间复杂度。与时间复杂度关注运行时间不同，空间复杂度衡量的是算法执行过程中所需的内存空间大小。理解空间复杂度对于设计高效算法至关重要，特别是在内存资
+    weight: 25.0
+  - id: lec-asa-ch-1
+    name: 第1章 绪论与算法分析
+    short: 绪论与算法分
+    chapter: 1
+    parent: lec-root-asa
+    description: 数字讲义第 1 章，对应能力维度 ab-5，含 4 个知识点。
+    goal: ''
+    resources: []
+    weight: 10.0
+  - id: k-lec-asa-2-1
+    name: 线性表的定义与基本操作
+    short: 线性表的定义
+    chapter: 2
+    parent: lec-asa-ch-2
+    description: 相同类型元素的有限序列、位序从 1 起；InitList/ListInsert/ListDelete/LocateElem 等操作语义；抽象操作与具体实现分离
+    goal: 能复述「线性表的定义与基本操作」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第2章 线性表 · 2.1 线性表的定义与基本操作
+      url: /api/v1/courses/asa/textbook/lec-asa-2-1
+      description: 本节要解决的问题 本节将介绍线性表的基本概念和核心操作。我们需要理解什么是线性表，它包含哪些基本操作，以及这些操作的抽象语义如何与具体实现分离。这是学习后续线性表实现方式（顺序表、链表）的重要基础。  线性表的定义
+    weight: 25.0
+  - id: k-lec-asa-2-2
+    name: 顺序表与随机访问
+    short: 顺序表与随机
+    chapter: 2
+    parent: lec-asa-ch-2
+    description: 连续内存首地址加偏移直接定位、访问 O(1)；插入删除需搬移元素、平均 O(n)；动态扩容的倍乘策略与摊还 O(1)
+    goal: 能复述「顺序表与随机访问」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第2章 线性表 · 2.2 顺序表与随机访问
+      url: /api/v1/courses/asa/textbook/lec-asa-2-2
+      description: 本节我们将探讨顺序表的核心特性：如何通过连续内存实现随机访问，分析插入删除操作的效率瓶颈，以及动态扩容策略如何保证操作的高效性。  连续内存与随机访问
+        顺序表将元素存储在连续的内存空间中，每个元素占用相同大小的内存单元。
+    weight: 25.0
+  - id: k-lec-asa-2-3
+    name: 单链表与指针操作
+    short: 单链表与指针
+    chapter: 2
+    parent: lec-asa-ch-2
+    description: 节点由数据域与指针域组成、访问需从头遍历；插入删除在已知前驱时 O(1)；头插、尾插、反转与快慢指针
+    goal: 能复述「单链表与指针操作」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第2章 线性表 · 2.3 单链表与指针操作
+      url: /api/v1/courses/asa/textbook/lec-asa-2-3
+      description: 本节将重点讲解单链表的基本结构与核心操作。我们需要理解节点如何通过指针域连接形成链式结构，掌握插入删除操作的时间复杂度特性，以及学会头插法、尾插法、反转链表和快慢指针等典型操作。  节点结构与遍历特性
+        单链表的每个节点包
+    weight: 25.0
+  - id: k-lec-asa-2-4
+    name: 双链表、循环链表与有序表
+    short: 双链表、循环
+    chapter: 2
+    parent: lec-asa-ch-2
+    description: 双向指针支持 O(1) 找前驱；循环链表判空与尾指针优势；有序表合并与一元多项式相加
+    goal: 能复述「双链表、循环链表与有序表」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第2章 线性表 · 2.4 双链表、循环链表与有序表
+      url: /api/v1/courses/asa/textbook/lec-asa-2-4
+      description: 双链表的结构优势 线性表的链式存储结构中，双链表通过为每个结点增加一个指向前驱结点的指针，实现了双向遍历能力。与单链表只能单向访问不同，双链表支持在O(1)时间复杂度内直接访问任意结点的前驱结点，这一特性在需要频繁前
+    weight: 25.0
+  - id: lec-asa-ch-2
+    name: 第2章 线性表
+    short: 线性表
+    chapter: 2
+    parent: lec-root-asa
+    description: 数字讲义第 2 章，对应能力维度 ab-1，含 4 个知识点。
+    goal: ''
+    resources: []
+    weight: 10.0
+  - id: k-lec-asa-3-1
+    name: 栈的定义与顺序/链式实现
+    short: 栈的定义与顺
+    chapter: 3
+    parent: lec-asa-ch-3
+    description: 限定仅在一端插入删除的 LIFO 线性表；top 指针与入栈出栈的边界条件；链栈无需预设容量
+    goal: 能复述「栈的定义与顺序/链式实现」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第3章 栈与队列 · 3.1 栈的定义与顺序/链式实现
+      url: /api/v1/courses/asa/textbook/lec-asa-3-1
+      description: 栈的定义与特性 栈是一种限定仅在表尾进行插入和删除操作的线性表，具有后进先出（LIFO）的特性。表尾称为栈顶（top），表头称为栈底（bottom）。所有操作都集中在栈顶进行，包括入栈（push）和出栈（pop）。栈
+    weight: 25.0
+  - id: k-lec-asa-3-2
+    name: 栈的典型应用
+    short: 栈的典型应用
+    chapter: 3
+    parent: lec-asa-ch-3
+    description: 括号匹配的逐字符压栈弹栈；中缀表达式转后缀与表达式求值；函数调用栈与递归转非递归
+    goal: 能复述「栈的典型应用」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第3章 栈与队列 · 3.2 栈的典型应用
+      url: /api/v1/courses/asa/textbook/lec-asa-3-2
+      description: 栈在括号匹配中的应用 括号匹配是栈的经典应用场景。我们需要检查一个字符串中的括号是否成对出现且嵌套正确。核心思路是：遇到左括号时压栈，遇到右括号时弹栈并检查是否匹配。若栈为空时遇到右括号，或最终栈不为空，则匹配失败。
+    weight: 25.0
+  - id: k-lec-asa-3-3
+    name: 队列与循环队列
+    short: 队列与循环队
+    chapter: 3
+    parent: lec-asa-ch-3
+    description: 队头出队队尾入队的 FIFO 结构；循环队列用取模解决假溢出；判空 front==rear、判满留一空位或加 size
+    goal: 能复述「队列与循环队列」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第3章 栈与队列 · 3.3 队列与循环队列
+      url: /api/v1/courses/asa/textbook/lec-asa-3-3
+      description: 队列的基本概念 队列是一种先进先出（FIFO）的线性结构，所有插入操作在队尾进行，所有删除操作在队头进行。这种特性使得队列天然适合模拟排队场景，比如任务调度、消息传递等需要按顺序处理的场景。队列的两个基本操作是入队（
+    weight: 25.0
+  - id: k-lec-asa-3-4
+    name: 双端队列与单调队列
+    short: 双端队列与单
+    chapter: 3
+    parent: lec-asa-ch-3
+    description: 两端均可插删的 deque；滑动窗口最大值用单调队列 O(n)；优先队列与队列的语义差别
+    goal: 能复述「双端队列与单调队列」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第3章 栈与队列 · 3.4 双端队列与单调队列
+      url: /api/v1/courses/asa/textbook/lec-asa-3-4
+      description: 双端队列的概念与特性 双端队列（deque）是一种允许在队列两端进行插入和删除操作的线性数据结构。它突破了普通队列只能在队尾插入、队首删除的限制，提供了更灵活的数据操作方式。双端队列既支持先进先出（FIFO）的队列特
+    weight: 25.0
+  - id: lec-asa-ch-3
+    name: 第3章 栈与队列
+    short: 栈与队列
+    chapter: 3
+    parent: lec-root-asa
+    description: 数字讲义第 3 章，对应能力维度 ab-1，含 4 个知识点。
+    goal: ''
+    resources: []
+    weight: 10.0
+  - id: k-lec-asa-4-1
+    name: 串的表示与存储
+    short: 串的表示与存
+    chapter: 4
+    parent: lec-asa-ch-4
+    description: 串是字符的有限序列、空串与子串；定长顺序存储、堆分配与块链存储；串比较与拼接的代价
+    goal: 能复述「串的表示与存储」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第4章 串、数组与广义表 · 4.1 串的表示与存储
+      url: /api/v1/courses/asa/textbook/lec-asa-4-1
+      description: 本节要解决的问题 本节将介绍串的基本概念及其存储结构。我们需要理解串作为字符序列的特殊性，掌握空串与子串的定义，并重点分析三种典型存储方式的特点。最后需要探讨串操作（如比较和拼接）在不同存储结构下的性能代价。  串的
+    weight: 25.0
+  - id: k-lec-asa-4-2
+    name: 模式匹配与 KMP
+    short: '模式匹配与 '
+    chapter: 4
+    parent: lec-asa-ch-4
+    description: 朴素匹配最坏 O(mn)；KMP 用 next 数组避免主串指针回退；预处理 O(m)、匹配 O(n+m)
+    goal: 能复述「模式匹配与 KMP」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第4章 串、数组与广义表 · 4.2 模式匹配与 KMP
+      url: /api/v1/courses/asa/textbook/lec-asa-4-2
+      description: 模式匹配问题 模式匹配是在主串中查找子串出现位置的过程。朴素匹配算法虽然直观，但在最坏情况下时间复杂度高达O(mn)，效率较低。本节将介绍KMP算法，通过预处理模式串构建next数组，实现主串指针不回退的高效匹配。
+    weight: 25.0
+  - id: k-lec-asa-4-3
+    name: 数组的顺序存储与压缩
+    short: 数组的顺序存
+    chapter: 4
+    parent: lec-asa-ch-4
+    description: 多维数组按行优先/列优先映射为一维；对称矩阵、三角矩阵只存一半；稀疏矩阵三元组与十字链表
+    goal: 能复述「数组的顺序存储与压缩」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第4章 串、数组与广义表 · 4.3 数组的顺序存储与压缩
+      url: /api/v1/courses/asa/textbook/lec-asa-4-3
+      description: 多维数组的存储映射 多维数组在计算机内存中实际上是以一维方式存储的，这就需要将多维索引映射到一维地址。最常见的映射方式有按行优先和按列优先两种。按行优先存储时，先存储第一行的所有元素，接着第二行，以此类推；按列优先则
+    weight: 25.0
+  - id: k-lec-asa-4-4
+    name: 广义表与递归结构
+    short: 广义表与递归
+    chapter: 4
+    parent: lec-asa-ch-4
+    description: 广义表元素可以是原子或子表；表头表尾与深度长度；递归求深度与复制
+    goal: 能复述「广义表与递归结构」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第4章 串、数组与广义表 · 4.4 广义表与递归结构
+      url: /api/v1/courses/asa/textbook/lec-asa-4-4
+      description: 什么是广义表 广义表是一种扩展的线性表结构，其元素不仅可以是单个数据元素（称为原子），还可以是另一个广义表（称为子表）。这种嵌套特性使得广义表能够表示层次化、递归的数据结构，广泛应用于人工智能、符号处理等领域。本节将
+    weight: 25.0
+  - id: lec-asa-ch-4
+    name: 第4章 串、数组与广义表
+    short: 串、数组与广
+    chapter: 4
+    parent: lec-root-asa
+    description: 数字讲义第 4 章，对应能力维度 ab-1，含 4 个知识点。
+    goal: ''
+    resources: []
+    weight: 10.0
+  - id: k-lec-asa-5-1
+    name: 树的基本概念与性质
+    short: 树的基本概念
+    chapter: 5
+    parent: lec-asa-ch-5
+    description: 根、双亲、孩子、兄弟、度、深度、森林；节点数 = 总度数 + 1；树的双亲/孩子/孩子兄弟三种存储
+    goal: 能复述「树的基本概念与性质」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第5章 树与二叉树 · 5.1 树的基本概念与性质
+      url: /api/v1/courses/asa/textbook/lec-asa-5-1
+      description: 树的基本概念与性质 树是一种重要的非线性数据结构，用于表示具有层次关系的数据集合。本节将介绍树的基本术语和性质，帮助大家建立对树结构的系统认识。  树的基本术语
+        树由节点和边组成，每个节点包含数据元素及指向其子节点的
+    weight: 25.0
+  - id: k-lec-asa-5-2
+    name: 二叉树性质与存储
+    short: 二叉树性质与
+    chapter: 5
+    parent: lec-asa-ch-5
+    description: 第 i 层最多 2^(i-1) 个节点、深度 k 最多 2^k-1；n0 = n2 + 1；完全二叉树顺序存储的下标关系
+    goal: 能复述「二叉树性质与存储」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第5章 树与二叉树 · 5.2 二叉树性质与存储
+      url: /api/v1/courses/asa/textbook/lec-asa-5-2
+      description: 本节要解决的问题 本节将深入探讨二叉树的基本性质及其数学规律，重点分析节点数量与层级关系的内在联系。同时需要掌握完全二叉树的特殊性质及其在顺序存储中的实现方式，为后续遍历算法打下理论基础。  二叉树的基本性质
+        二叉树
+    weight: 25.0
+  - id: k-lec-asa-5-3
+    name: 四种遍历与重建
+    short: 四种遍历与重
+    chapter: 5
+    parent: lec-asa-ch-5
+    description: 先根/中根/后根/层次遍历的访问次序；递归与非递归（栈/队列）实现；先序+中序可唯一重建二叉树
+    goal: 能复述「四种遍历与重建」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第5章 树与二叉树 · 5.3 四种遍历与重建
+      url: /api/v1/courses/asa/textbook/lec-asa-5-3
+      description: 本节将重点讲解二叉树的四种遍历方式及其实现方法，并探讨如何通过遍历序列重建二叉树结构。我们将分析先根、中根、后根遍历的递归与非递归实现，层次遍历的队列实现，以及先序+中序序列重建二叉树的原理。  遍历次序与实现
+        先根遍历
+    weight: 25.0
+  - id: k-lec-asa-5-4
+    name: 线索二叉树、森林与哈夫曼树
+    short: 线索二叉树、
+    chapter: 5
+    parent: lec-asa-ch-5
+    description: 利用空指针指向前驱后继形成线索；森林与二叉树的左孩子右兄弟转换；哈夫曼树带权路径长度最小与变长编码
+    goal: 能复述「线索二叉树、森林与哈夫曼树」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第5章 树与二叉树 · 5.4 线索二叉树、森林与哈夫曼树
+      url: /api/v1/courses/asa/textbook/lec-asa-5-4
+      description: 本节将重点探讨三种特殊的树结构：线索二叉树通过利用空指针提升遍历效率，森林与二叉树的转换实现树结构的规范化处理，哈夫曼树则通过最优带权路径长度实现高效编码。  线索二叉树的原理
+        在标准二叉树中，每个结点包含左右孩子指针，
+    weight: 25.0
+  - id: lec-asa-ch-5
+    name: 第5章 树与二叉树
+    short: 树与二叉树
+    chapter: 5
+    parent: lec-root-asa
+    description: 数字讲义第 5 章，对应能力维度 ab-3，含 4 个知识点。
+    goal: ''
+    resources: []
+    weight: 10.0
+  - id: k-lec-asa-6-1
+    name: 图的术语与存储
+    short: 图的术语与存
+    chapter: 6
+    parent: lec-asa-ch-6
+    description: 有向/无向、度、连通分量、完全图；邻接矩阵适合稠密图、邻接表适合稀疏图；十字链表与邻接多重表
+    goal: 能复述「图的术语与存储」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第6章 图 · 6.1 图的术语与存储
+      url: /api/v1/courses/asa/textbook/lec-asa-6-1
+      description: 图的定义与基本术语 图是由顶点集合和边集合组成的数据结构，用于表示多对多关系。根据边的方向性，图可分为有向图和无向图：有向图的边具有方向（用箭头表示），无向图的边没有方向（用线段表示）。顶点的度是指与该顶点相连的边数
+    weight: 25.0
+  - id: k-lec-asa-6-2
+    name: DFS 与 BFS 遍历
+    short: 'DFS 与 '
+    chapter: 6
+    parent: lec-asa-ch-6
+    description: DFS 用栈/递归、BFS 用队列；遍历生成树与生成森林；连通性、二分图判定与迷宫寻路
+    goal: 能复述「DFS 与 BFS 遍历」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第6章 图 · 6.2 DFS 与 BFS 遍历
+      url: /api/v1/courses/asa/textbook/lec-asa-6-2
+      description: 深度优先搜索与广度优先搜索 本节将解决图的两种基本遍历方法：深度优先搜索（DFS）和广度优先搜索（BFS），以及它们在生成树、连通性判定和实际问题中的应用。我们将重点讲解两种遍历的核心数据结构差异，以及如何通过遍历解
+    weight: 25.0
+  - id: k-lec-asa-6-3
+    name: 最小生成树与最短路径
+    short: 最小生成树与
+    chapter: 6
+    parent: lec-asa-ch-6
+    description: Prim 适合稠密图、Kruskal 用并查集适合稀疏图；Dijkstra 单源非负权、Floyd 全源最短路；负权边需 Bellman-Ford
+    goal: 能复述「最小生成树与最短路径」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第6章 图 · 6.3 最小生成树与最短路径
+      url: /api/v1/courses/asa/textbook/lec-asa-6-3
+      description: 本节将解决如何在图中寻找连接所有顶点的最小代价生成树，以及如何计算顶点间的最短路径问题。我们将重点讨论不同算法在稠密度、边权特性等场景下的适用性差异。  最小生成树算法
+        Prim算法从单个顶点出发逐步扩展生成树，每次选择
+    weight: 25.0
+  - id: k-lec-asa-6-4
+    name: 拓扑排序与关键路径
+    short: 拓扑排序与关
+    chapter: 6
+    parent: lec-asa-ch-6
+    description: AOV 网用入度为 0 的顶点序列判定有向无环；AOE 网求最早/最晚发生时间；关键活动决定工期
+    goal: 能复述「拓扑排序与关键路径」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第6章 图 · 6.4 拓扑排序与关键路径
+      url: /api/v1/courses/asa/textbook/lec-asa-6-4
+      description: 拓扑排序与关键路径解决的问题 本节主要解决两个工程管理中的核心问题：如何确定任务执行的合理顺序（拓扑排序），以及如何计算项目最短工期并识别关键任务（关键路径分析）。这两个问题分别对应AOV网和AOE网的典型应用场景。
+    weight: 25.0
+  - id: lec-asa-ch-6
+    name: 第6章 图
+    short: 图
+    chapter: 6
+    parent: lec-root-asa
+    description: 数字讲义第 6 章，对应能力维度 ab-4，含 4 个知识点。
+    goal: ''
+    resources: []
+    weight: 10.0
+  - id: k-lec-asa-7-1
+    name: 查找的基本概念与静态表
+    short: 查找的基本概
+    chapter: 7
+    parent: lec-asa-ch-7
+    description: 查找长度 ASL 与成功/失败平均查找长度；顺序查找 O(n)、折半查找要求有序且 O(log n)；分块查找的索引表结构
+    goal: 能复述「查找的基本概念与静态表」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第7章 查找与索引 · 7.1 查找的基本概念与静态表
+      url: /api/v1/courses/asa/textbook/lec-asa-7-1
+      description: 查找的基本概念 查找是在数据集合中定位特定元素的过程，其效率直接影响算法性能。衡量查找效率的核心指标是平均查找长度（ASL），分为成功情况下的ASL（查找目标存在时）和失败情况下的ASL（查找目标不存在时）。ASL的
+    weight: 25.0
+  - id: k-lec-asa-7-2
+    name: 二叉排序树与平衡二叉树
+    short: 二叉排序树与
+    chapter: 7
+    parent: lec-asa-ch-7
+    description: BST 左小右大、中序有序；插入删除与最坏退化成链；AVL 的平衡因子与四种旋转
+    goal: 能复述「二叉排序树与平衡二叉树」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第7章 查找与索引 · 7.2 二叉排序树与平衡二叉树
+      url: /api/v1/courses/asa/textbook/lec-asa-7-2
+      description: 二叉排序树的基本特性 二叉排序树（BST）是一种特殊的二叉树结构，其核心特性是"左小右大"：对于任意节点，其左子树所有节点值均小于该节点值，右子树所有节点值均大于该节点值。这一特性使得BST的中序遍历结果必然是一个有
+    weight: 25.0
+  - id: k-lec-asa-7-3
+    name: B 树与 B+ 树
+    short: B 树与 B
+    chapter: 7
+    parent: lec-asa-ch-7
+    description: 多路平衡查找树降低磁盘 I/O 次数；B+ 树所有数据落在叶层且叶层链表相连；数据库索引为何偏爱 B+ 树
+    goal: 能复述「B 树与 B+ 树」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第7章 查找与索引 · 7.3 B 树与 B+ 树
+      url: /api/v1/courses/asa/textbook/lec-asa-7-3
+      description: 多路平衡查找树与磁盘I/O优化 在数据库和大规模数据存储场景中，数据通常存储在磁盘上，而磁盘I/O操作相比内存访问要慢得多。传统的二叉查找树虽然查找效率较高，但由于每个节点最多只有两个子节点，树的高度会随着数据量增加
+    weight: 25.0
+  - id: k-lec-asa-7-4
+    name: 散列表与冲突处理
+    short: 散列表与冲突
+    chapter: 7
+    parent: lec-asa-ch-7
+    description: 散列函数需均匀、计算简单；链地址法与开放定址线性探测；装填因子 α 决定平均查找长度
+    goal: 能复述「散列表与冲突处理」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第7章 查找与索引 · 7.4 散列表与冲突处理
+      url: /api/v1/courses/asa/textbook/lec-asa-7-4
+      description: 散列表的基本原理 散列表是一种通过散列函数将关键字映射到存储位置的数据结构，能够实现接近常数时间的查找操作。本节需要解决两个核心问题：如何设计高效的散列函数，以及如何处理不同关键字映射到同一位置的冲突情况。散列函数需
+    weight: 25.0
+  - id: lec-asa-ch-7
+    name: 第7章 查找与索引
+    short: 查找与索引
+    chapter: 7
+    parent: lec-root-asa
+    description: 数字讲义第 7 章，对应能力维度 ab-5，含 4 个知识点。
+    goal: ''
+    resources: []
+    weight: 10.0
+  - id: k-lec-asa-8-1
+    name: 排序的分类与稳定性
+    short: 排序的分类与
+    chapter: 8
+    parent: lec-asa-ch-8
+    description: 内部/外部排序、比较/非比较排序；稳定排序保持相等元素相对次序；时间与空间代价的比较维度
+    goal: 能复述「排序的分类与稳定性」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第8章 内部排序 · 8.1 排序的分类与稳定性
+      url: /api/v1/courses/asa/textbook/lec-asa-8-1
+      description: 排序的分类维度 本节主要解决如何系统地对排序算法进行分类，以及理解排序稳定性这一重要概念。我们需要从存储位置、比较方式、稳定性等不同维度认识排序算法的特性，为后续具体算法的学习奠定基础。  内部排序与外部排序
+        根据数
+    weight: 25.0
+  - id: k-lec-asa-8-2
+    name: 插入类与交换类排序
+    short: 插入类与交换
+    chapter: 8
+    parent: lec-asa-ch-8
+    description: 直接插入、折半插入、希尔排序的增量序列；冒泡与快速排序的划分；快排基准选择与最坏 O(n²) 退化
+    goal: 能复述「插入类与交换类排序」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第8章 内部排序 · 8.2 插入类与交换类排序
+      url: /api/v1/courses/asa/textbook/lec-asa-8-2
+      description: 本节将解决如何通过插入和交换操作实现高效排序的问题，重点分析插入类排序（直接插入、折半插入、希尔排序）和交换类排序（冒泡排序、快速排序）的核心原理与性能特点。  插入类排序原理
+        直接插入排序通过将未排序元素逐个插入已排序
+    weight: 25.0
+  - id: k-lec-asa-8-3
+    name: 选择类与归并类排序
+    short: 选择类与归并
+    chapter: 8
+    parent: lec-asa-ch-8
+    description: 简单选择、堆排序与大顶堆；二路归并的分治与辅助空间；归并适合外部排序
+    goal: 能复述「选择类与归并类排序」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第8章 内部排序 · 8.3 选择类与归并类排序
+      url: /api/v1/courses/asa/textbook/lec-asa-8-3
+      description: 本节将重点讲解选择类排序中的简单选择排序和堆排序，以及归并类排序中的二路归并排序。我们需要理解这些排序算法的核心思想、实现原理以及它们各自的时间复杂度和适用场景。  简单选择排序
+        简单选择排序的基本思想是：每次从待排序序
+    weight: 25.0
+  - id: k-lec-asa-8-4
+    name: 基数排序与综合比较
+    short: 基数排序与综
+    chapter: 8
+    parent: lec-asa-ch-8
+    description: 按位分配收集、非比较排序 O(d·n)；各算法最好/最坏/平均复杂度总表；按数据规模、分布与稳定性选型
+    goal: 能复述「基数排序与综合比较」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第8章 内部排序 · 8.4 基数排序与综合比较
+      url: /api/v1/courses/asa/textbook/lec-asa-8-4
+      description: 基数排序的基本原理 基数排序是一种非比较型整数排序算法，其核心思想是“按位分配收集”。该算法将整数按位数切割成不同的数字，然后从最低位开始，依次对每一位进行排序（通常使用稳定的计数排序作为子程序）。通过多轮的分配和收
+    weight: 25.0
+  - id: lec-asa-ch-8
+    name: 第8章 内部排序
+    short: 内部排序
+    chapter: 8
+    parent: lec-root-asa
+    description: 数字讲义第 8 章，对应能力维度 ab-5，含 4 个知识点。
+    goal: ''
+    resources: []
+    weight: 10.0
+  - id: k-lec-asa-9-1
+    name: 并查集与等价类
+    short: 并查集与等价
+    chapter: 9
+    parent: lec-asa-ch-9
+    description: MakeSet/Find/Union 三操作；路径压缩与按秩合并接近 O(α(n))；连通分量与 Kruskal 中的应用
+    goal: 能复述「并查集与等价类」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第9章 高级结构与并查集 · 9.1 并查集与等价类
+      url: /api/v1/courses/asa/textbook/lec-asa-9-1
+      description: 什么是并查集 并查集是一种用于处理不相交集合合并与查询问题的数据结构，特别适合解决等价类划分和连通分量问题。本节将重点介绍并查集的三个核心操作：MakeSet、Find和Union，以及两种优化方法：路径压缩和按秩合
+    weight: 25.0
+  - id: k-lec-asa-9-2
+    name: 优先队列与堆的实现
+    short: 优先队列与堆
+    chapter: 9
+    parent: lec-asa-ch-9
+    description: 二叉堆的数组下标关系；上浮/下沉与建堆 O(n)；Top-K 问题为何用堆而非全排序
+    goal: 能复述「优先队列与堆的实现」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第9章 高级结构与并查集 · 9.2 优先队列与堆的实现
+      url: /api/v1/courses/asa/textbook/lec-asa-9-2
+      description: 本节将重点讲解优先队列的高效实现方式——二叉堆。我们需要解决三个核心问题：如何用数组存储堆结构并维护父子节点关系，如何通过上浮和下沉操作保证堆性质，以及为什么在Top-K问题中堆比全排序更具优势。  二叉堆的数组表示
+        二
+    weight: 25.0
+  - id: k-lec-asa-9-3
+    name: 跳表与有序索引
+    short: 跳表与有序索
+    chapter: 9
+    parent: lec-asa-ch-9
+    description: 多层链表以空间换查找时间；期望 O(log n) 的查找插入；与红黑树、B+ 树的工程取舍
+    goal: 能复述「跳表与有序索引」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第9章 高级结构与并查集 · 9.3 跳表与有序索引
+      url: /api/v1/courses/asa/textbook/lec-asa-9-3
+      description: 跳表解决的问题 在有序链表中查找元素需要O(n)时间复杂度，插入和删除操作也需要线性时间。跳表通过构建多层索引结构，以额外的空间为代价，将查找、插入和删除的时间复杂度优化到期望O(log
+        n)级别，为有序数据的快速检
+    weight: 25.0
+  - id: k-lec-asa-9-4
+    name: 哈希的高级冲突策略
+    short: 哈希的高级冲
+    chapter: 9
+    parent: lec-asa-ch-9
+    description: 再散列、公共溢出区与一致性哈希；布隆过滤器的误判率与用途；扩容与渐进式 rehash
+    goal: 能复述「哈希的高级冲突策略」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第9章 高级结构与并查集 · 9.4 哈希的高级冲突策略
+      url: /api/v1/courses/asa/textbook/lec-asa-9-4
+      description: 本节要解决的问题 哈希表在解决冲突时，除了基本的链地址法和开放定址法，还有哪些更高效的策略？如何应对大规模数据存储时的扩容问题？如何设计既能快速查询又能容忍一定误差的数据结构？本节将重点探讨再散列、公共溢出区、一致性
+    weight: 25.0
+  - id: lec-asa-ch-9
+    name: 第9章 高级结构与并查集
+    short: 高级结构与并
+    chapter: 9
+    parent: lec-root-asa
+    description: 数字讲义第 9 章，对应能力维度 ab-3，含 4 个知识点。
+    goal: ''
+    resources: []
+    weight: 10.0
+  - id: k-lec-asa-10-1
+    name: LRU 缓存的结构组合
+    short: LRU 缓存
+    chapter: 10
+    parent: lec-asa-ch-10
+    description: 哈希表 O(1) 定位 + 双链表 O(1) 移动；get/put 的边界与容量淘汰；为什么单靠哈希表或链表都不够
+    goal: 能复述「LRU 缓存的结构组合」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第10章 综合设计与工程实践 · 10.1 LRU 缓存的结构组合
+      url: /api/v1/courses/asa/textbook/lec-asa-10-1
+      description: 什么是 LRU 缓存 LRU（Least Recently Used）缓存是一种常用的缓存淘汰策略，其核心思想是当缓存空间不足时，优先淘汰最久未被使用的数据。在实际应用中，我们需要设计一个数据结构，能够高效地支持数据
+    weight: 25.0
+  - id: k-lec-asa-10-2
+    name: 结构选型的决策框架
+    short: 结构选型的决
+    chapter: 10
+    parent: lec-asa-ch-10
+    description: 先列操作频度再算加权代价；访问模式、数据规模、内存与缓存局部性；读写比例决定顺序表还是链表
+    goal: 能复述「结构选型的决策框架」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第10章 综合设计与工程实践 · 10.2 结构选型的决策框架
+      url: /api/v1/courses/asa/textbook/lec-asa-10-2
+      description: 结构选型要解决什么问题 在实际工程中，我们需要根据具体场景选择最合适的数据结构。盲目选择可能导致性能低下或资源浪费。本节将介绍一个基于量化分析的决策框架，帮助大家在设计系统时做出科学的数据结构选型。  操作频度与加权
+    weight: 25.0
+  - id: k-lec-asa-10-3
+    name: 算法复杂度实测方法
+    short: 算法复杂度实
+    chapter: 10
+    parent: lec-asa-ch-10
+    description: 用不同规模输入计时验证增长阶；摊还分析与常数因子的实际影响；基准测试的预热与噪声控制
+    goal: 能复述「算法复杂度实测方法」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第10章 综合设计与工程实践 · 10.3 算法复杂度实测方法
+      url: /api/v1/courses/asa/textbook/lec-asa-10-3
+      description: 算法复杂度实测的意义 理论分析的时间复杂度往往基于渐进符号，但实际性能受常数因子、硬件特性等因素影响。通过实测不同规模输入的运行时间，可以验证算法的实际增长趋势，发现理论分析与实际表现的差异，为工程选型提供依据。
+    weight: 25.0
+  - id: k-lec-asa-10-4
+    name: 课程综合案例：路径规划
+    short: 课程综合案例
+    chapter: 10
+    parent: lec-asa-ch-10
+    description: 用邻接表建图、BFS/Dijkstra 求最短路；堆优化优先队列；把复杂度分析写进设计说明
+    goal: 能复述「课程综合案例：路径规划」的关键原理，并独立完成本节自测题
+    resources:
+    - type: doc
+      title: 第10章 综合设计与工程实践 · 10.4 课程综合案例：路径规划
+      url: /api/v1/courses/asa/textbook/lec-asa-10-4
+      description: 本节将解决如何在实际场景中实现路径规划算法的问题，重点包括图的存储结构、最短路径算法的选择与实现，以及复杂度分析在工程实践中的重要性。我们将通过邻接表构建图结构，分别使用BFS和Dijkstra算法求解最短路径，并引入堆
+    weight: 25.0
+  - id: lec-asa-ch-10
+    name: 第10章 综合设计与工程实践
+    short: 综合设计与工
+    chapter: 10
+    parent: lec-root-asa
+    description: 数字讲义第 10 章，对应能力维度 ab-5，含 4 个知识点。
+    goal: ''
+    resources: []
+    weight: 10.0
+  edges: []
+  task_node_map:
+    '1.1':
+    - k-array
+    - k-lec-asa-1-4
+    '1.2':
+    - k-linked-list
+    - k-lec-asa-2-4
+    '2.1':
+    - k-stack
+    - k-lec-asa-3-4
+    '2.2':
+    - k-queue
+    - k-lec-asa-4-4
+    '3.1':
+    - k-tree
+    - k-binary-tree
+    - k-lec-asa-5-4
+    '3.2':
+    - k-bst
+    - k-heap
+    - k-lec-asa-9-4
+    '4.1':
+    - k-graph
+    - k-lec-asa-6-4
+    '4.2':
+    - k-hash
+    - k-lec-asa-7-4
+    '5.1':
+    - k-array
+    - k-complexity
+    - k-lec-asa-8-4
+    '5.2':
+    - k-complexity
+    - k-lec-asa-10-4
+stages:
+  '1.1':
+  - stage: 0
+    title: 基础
+    description: ''
+    items:
+    - id: 1.1-0-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 数组按下标访问的时间复杂度是：
+        options:
+        - O(1)
+        - O(log n)
+        - O(n)
+        - O(n log n)
+        answer: 0
+        explain: 数组元素在内存中连续存放，地址可由首地址加下标乘元素大小直接算出。
+      tags: []
+      draft: false
+      deleted: false
+    - id: 1.1-0-1-v1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 若使用直接寻址方式访问线性表中的某个元素，其时间复杂度为：
+        options:
+        - A. O(1)
+        - B. O(log n)
+        - C. O(n)
+        - D. O(n²)
+        answer: 0
+        explain: 线性表中采用直接寻址（如数组）的访问方式，其元素地址可通过首地址和下标直接计算得出，因此时间复杂度为常数级别。
+      tags:
+      - variant
+      - from:1.1-0-1
+      generated_by: variant-agent
+      draft: false
+      deleted: false
+    - id: 1.1-0-1-v2
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 在一种数据结构中，若要获取第 k 个元素的值，所需时间与数据规模无关，该结构可能是：
+        options:
+        - A. 单链表
+        - B. 栈
+        - C. 数组
+        - D. 队列
+        answer: 2
+        explain: 数组支持通过下标直接访问元素，其访问时间复杂度为 O(1)，与数据规模无关，符合题意。
+      tags:
+      - variant
+      - from:1.1-0-1
+      generated_by: variant-agent
+      draft: false
+      deleted: false
+    - id: 1.1-0-1-v3
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 如果一个程序员需要在包含100万个元素的数组中直接定位并访问第999999个元素，他需要的时间复杂度是：
+        options:
+        - A. O(1)
+        - B. O(log n)
+        - C. O(n)
+        - D. O(n²)
+        answer: 0
+        explain: 数组的内存是连续的，访问任意位置的元素只需要计算偏移地址，与数组长度无关，因此时间复杂度为O(1)。
+      tags:
+      - variant
+      - from:1.1-0-1
+      generated_by: variant-agent
+      draft: false
+      deleted: false
+    - id: 1.1-0-1-v4
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 假设你正在开发一个图像处理程序，图像被存储为一个二维数组。当你需要访问图像中某个像素点的值时，该操作的时间复杂度是：
+        options:
+        - A. O(1)
+        - B. O(log n)
+        - C. O(n)
+        - D. O(n²)
+        answer: 0
+        explain: 二维数组在内存中依然是连续存储的，通过行和列的索引可以计算出对应的物理地址，因此访问任意像素点的时间复杂度为O(1)。
+      tags:
+      - variant
+      - from:1.1-0-1
+      generated_by: variant-agent
+      draft: false
+      deleted: false
+  - stage: 1
+    title: 教材同步练习
+    description: 配套《数字讲义》的自测题，做完即完成本节知识点证据采集
+    items:
+    - id: lec-q-asa-1-1-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 以下关于数据组织层次的说法正确的是
+        options:
+        - 数据对象由数据元素组成
+        - 数据元素由数据项组成
+        - 数据项是最大的数据单位
+        - 数据对象是最小的数据单位
+        answer: 1
+        explain: 数据元素由若干数据项组成，数据对象是数据元素的集合
+      tags:
+      - textbook-sync
+      - k-lec-asa-1-1
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-1-1-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 抽象数据类型的描述必须包含数据对象、数据关系和基本操作三个要素
+        answer: true
+        explain: ADT的三要素包括数据对象、数据关系和基本操作
+      tags:
+      - textbook-sync
+      - k-lec-asa-1-1
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-1-2-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 以下哪项不属于算法的基本特性？
+        options:
+        - 有穷性
+        - 确定性
+        - 高效性
+        - 可行性
+        answer: 2
+        explain: 高效性是评价标准而非基本特性，算法五特性为有穷、确定、可行、输入、输出
+      tags:
+      - textbook-sync
+      - k-lec-asa-1-2
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-1-2-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 算法的时间复杂度主要衡量算法执行时间与问题规模的增长关系
+        answer: true
+        explain: 时间复杂度描述算法执行时间随输入规模增长的变化趋势
+      tags:
+      - textbook-sync
+      - k-lec-asa-1-2
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-1-3-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 大 O 表示法主要描述算法的什么特性
+        options:
+        - 最好情况时间复杂度
+        - 最坏情况时间复杂度
+        - 平均情况时间复杂度
+        - 空间复杂度
+        answer: 1
+        explain: 大 O 表示法描述的是算法在最坏情况下执行时间的上限
+      tags:
+      - textbook-sync
+      - k-lec-asa-1-3
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-1-3-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 摊还分析与平均情况分析针对的是相同的分析对象
+        answer: false
+        explain: 摊还分析针对一系列操作的整体成本，平均情况针对不同输入数据的期望值
+      tags:
+      - textbook-sync
+      - k-lec-asa-1-3
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-1-4-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 下列关于原地算法的描述，哪项是正确的？
+        options:
+        - 原地算法的时间复杂度必须为O(1)
+        - 原地算法不需要任何额外存储空间
+        - 原地算法的辅助空间复杂度为常数级别
+        - 原地算法只能处理规模固定的输入
+        answer: 2
+        explain: 原地算法是指除了输入数据外只需要常数级别额外空间的算法
+      tags:
+      - textbook-sync
+      - k-lec-asa-1-4
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-1-4-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 递归算法的空间复杂度只取决于问题规模，与递归深度无关
+        answer: false
+        explain: 递归算法的空间复杂度与递归调用栈深度直接相关，需要存储每个递归调用的栈帧信息
+      tags:
+      - textbook-sync
+      - k-lec-asa-1-4
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+  '1.2':
+  - stage: 0
+    title: 基础
+    description: ''
+    items:
+    - id: 1.2-0-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 单链表中查找某个值的时间复杂度是：
+        options:
+        - O(1)
+        - O(log n)
+        - O(n)
+        - O(n²)
+        answer: 2
+        explain: 链表不支持随机访问，必须从头结点逐个比较，最坏要走完整个链表。
+      tags: []
+      draft: false
+      deleted: false
+  - stage: 1
+    title: 教材同步练习
+    description: 配套《数字讲义》的自测题，做完即完成本节知识点证据采集
+    items:
+    - id: lec-q-asa-2-1-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 线性表中元素的位序从什么数字开始？
+        options:
+        - '0'
+        - '1'
+        - '2'
+        - 由具体实现决定
+        answer: 1
+        explain: 线性表的定义明确规定位序从1开始计数
+      tags:
+      - textbook-sync
+      - k-lec-asa-2-1
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-2-1-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: ListInsert操作在线性表指定位置插入元素后，该位置之后的元素位序保持不变
+        answer: false
+        explain: 插入操作会导致插入位置及之后的元素位序都后移一位
+      tags:
+      - textbook-sync
+      - k-lec-asa-2-1
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-2-2-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 顺序表实现随机访问的时间复杂度是多少？
+        options:
+        - O(1)
+        - O(n)
+        - O(log n)
+        - O(n^2)
+        answer: 0
+        explain: 顺序表通过首地址加偏移直接定位元素，访问时间为常数级
+      tags:
+      - textbook-sync
+      - k-lec-asa-2-2
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-2-2-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 顺序表在插入操作时总是需要移动元素
+        answer: false
+        explain: 只有在非尾部插入时才需要移动元素，尾部插入不需要移动
+      tags:
+      - textbook-sync
+      - k-lec-asa-2-2
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-2-3-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 在单链表中，已知前驱节点的情况下执行插入操作的时间复杂度是？
+        options:
+        - O(n)
+        - O(1)
+        - O(nlogn)
+        - O(logn)
+        answer: 1
+        explain: 已知前驱时插入只需修改指针指向，无需遍历
+      tags:
+      - textbook-sync
+      - k-lec-asa-2-3
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-2-3-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 单链表的节点包含数据域和指针域两个部分
+        answer: true
+        explain: 每个节点由数据域和指向下一个节点的指针域组成
+      tags:
+      - textbook-sync
+      - k-lec-asa-2-3
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-2-4-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 在双链表中，访问某个结点的前驱结点的时间复杂度是多少？
+        options:
+        - O(n)
+        - O(1)
+        - O(log n)
+        - O(n^2)
+        answer: 1
+        explain: 双链表通过前驱指针实现了O(1)时间复杂度的前驱访问
+      tags:
+      - textbook-sync
+      - k-lec-asa-2-4
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-2-4-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 循环链表判空的条件是头结点的next指针指向自身
+        answer: true
+        explain: 循环链表通过头结点的next指针是否指向自身来判断是否为空
+      tags:
+      - textbook-sync
+      - k-lec-asa-2-4
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+  '2.1':
+  - stage: 0
+    title: 基础
+    description: ''
+    items:
+    - id: 2.1-0-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 以下场景最适合用栈的是：
+        options:
+        - 任务排队等待处理
+        - 括号匹配检查
+        - 按优先级取最小元素
+        - 图的广度优先遍历
+        answer: 1
+        explain: 括号匹配要求最近打开的括号最先闭合，正好是后进先出。
+      tags: []
+      draft: false
+      deleted: false
+  - stage: 5
+    title: 教材同步练习
+    description: 配套《数字讲义》的自测题，做完即完成本节知识点证据采集
+    items:
+    - id: lec-q-asa-3-1-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 下列关于栈的叙述正确的是？
+        options:
+        - 栈底元素是最先入栈的元素
+        - 栈顶指针始终指向最后一个入栈的元素
+        - 链栈需要预先设置存储容量
+        - 顺序栈的入栈操作时间复杂度为O(n)
+        answer: 0
+        explain: 栈底元素确实是最先入栈的，其他选项均与栈的特性不符
+      tags:
+      - textbook-sync
+      - k-lec-asa-3-1
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-3-1-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 链栈不需要预先分配固定存储空间
+        answer: true
+        explain: 链栈使用动态分配的节点，无需预设容量
+      tags:
+      - textbook-sync
+      - k-lec-asa-3-1
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-3-2-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 在括号匹配算法中，当遇到右括号时应该执行什么操作？
+        options:
+        - 直接压入栈中
+        - 弹出栈顶元素并检查匹配
+        - 跳过不处理
+        - 输出错误信息
+        answer: 1
+        explain: 遇到右括号需要弹栈检查是否与栈顶左括号匹配
+      tags:
+      - textbook-sync
+      - k-lec-asa-3-2
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-3-2-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 中缀表达式转后缀表达式时，遇到数字应该直接输出
+        answer: true
+        explain: 转换规则明确规定：遇到数字直接输出，不进行栈操作
+      tags:
+      - textbook-sync
+      - k-lec-asa-3-2
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-3-3-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 循环队列解决的是什么问题？
+        options:
+        - 内存不足问题
+        - 数据排序问题
+        - 假溢出问题
+        - 数据丢失问题
+        answer: 2
+        explain: 循环队列通过取模运算解决数组实现的假溢出问题
+      tags:
+      - textbook-sync
+      - k-lec-asa-3-3
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-3-3-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 循环队列中，当front等于rear时，队列一定为空
+        answer: true
+        explain: 采用预留空位法时，front==rear是判空条件
+      tags:
+      - textbook-sync
+      - k-lec-asa-3-3
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-3-4-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 以下关于双端队列的描述正确的是？
+        options:
+        - 只能在队尾插入元素
+        - 只能在队首删除元素
+        - 两端均可进行插入和删除操作
+        - 元素必须按优先级排序
+        answer: 2
+        explain: 双端队列允许在两端进行插入和删除操作。
+      tags:
+      - textbook-sync
+      - k-lec-asa-3-4
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-3-4-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 优先队列的出队顺序由元素的优先级决定，与入队顺序无关。
+        answer: true
+        explain: 优先队列根据优先级出队，不遵循先进先出原则。
+      tags:
+      - textbook-sync
+      - k-lec-asa-3-4
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+  - stage: 6
+    title: 编程实操
+    description: 在 Python3 实验环境中完成并自动评测
+    items:
+    - id: lec-code-asa-is_valid_parentheses
+      type: code_run
+      title: 编程实操
+      points: 100
+      payload:
+        stem: 编写 Python 函数 `is_valid_parentheses(s)`，判断字符串中的 () [] {} 是否成对且正确嵌套。返回
+          True 或 False。
+        language: python
+        judge_mode: return
+        function_name: is_valid_parentheses
+        scaffold: "def is_valid_parentheses(s):\n    # 在此实现：用栈检查括号匹配\n    pass\n"
+        solution: "def is_valid_parentheses(s):\n    pairs = {')': '(', ']': '[',\
+          \ '}': '{'}\n    stack = []\n    for ch in s:\n        if ch in '([{':\n\
+          \            stack.append(ch)\n        elif ch in pairs:\n            if\
+          \ not stack or stack.pop() != pairs[ch]:\n                return False\n\
+          \    return not stack\n"
+        testcases:
+        - input: '["()[]{}"]'
+          expected: 'True'
+          hidden: false
+          weight: 1
+        - input: '["(]"]'
+          expected: 'False'
+          hidden: true
+          weight: 1
+        - input: '["([{}])"]'
+          expected: 'True'
+          hidden: true
+          weight: 1
+        - input: '["((("]'
+          expected: 'False'
+          hidden: true
+          weight: 1
+        - input: '[""]'
+          expected: 'True'
+          hidden: true
+          weight: 1
+        time_limit_ms: 5000
+        env_id: python3
+      tags:
+      - textbook-sync
+      - practical
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+  '2.2':
+  - stage: 0
+    title: 基础
+    description: ''
+    items:
+    - id: 2.2-0-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 循环队列中判断队满通常需要：
+        options:
+        - 只比较 front 与 rear 是否相等
+        - 牺牲一个空位或额外记录元素个数
+        - 每次入队都重新分配空间
+        - 用链表代替数组
+        answer: 1
+        explain: front 等于 rear 同时表示空和满，所以要牺牲一个位置或用计数器区分。
+      tags: []
+      draft: false
+      deleted: false
+  - stage: 1
+    title: 教材同步练习
+    description: 配套《数字讲义》的自测题，做完即完成本节知识点证据采集
+    items:
+    - id: lec-q-asa-4-1-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 下列关于串的存储结构的描述中，正确的是？
+        options:
+        - 定长顺序存储必然会产生存储浪费
+        - 堆分配存储不需要考虑内存管理
+        - 块链存储的存储密度通常最高
+        - 空串在三种存储结构中都需要占用存储空间
+        answer: 3
+        explain: 空串作为特殊串，在任何存储方式下都需要表示其存在性
+      tags:
+      - textbook-sync
+      - k-lec-asa-4-1
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-4-1-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 串的比较操作时间复杂度与两串长度的最小值成正比
+        answer: true
+        explain: 串比较需要逐个字符对比，直到出现不同或较短串结束
+      tags:
+      - textbook-sync
+      - k-lec-asa-4-1
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-4-2-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: KMP算法相比朴素匹配的主要改进是什么
+        options:
+        - 避免了主串指针的回退
+        - 减少了模式串的比较次数
+        - 优化了空间复杂度
+        - 提高了匹配精度
+        answer: 0
+        explain: KMP通过next数组避免主串指针回退
+      tags:
+      - textbook-sync
+      - k-lec-asa-4-2
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-4-2-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: KMP算法的预处理阶段时间复杂度为O(m)
+        answer: true
+        explain: next数组构建需要遍历模式串一次
+      tags:
+      - textbook-sync
+      - k-lec-asa-4-2
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-4-3-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 对于二维数组a[6][8]，按行优先存储时，元素a[3][4]是第几个元素（从0开始计数）？
+        options:
+        - 第26个
+        - 第27个
+        - 第28个
+        - 第29个
+        answer: 2
+        explain: 按行优先计算公式为i×n+j=3×8+4=28，从0开始计数即为第28个元素
+      tags:
+      - textbook-sync
+      - k-lec-asa-4-3
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-4-3-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 对称矩阵压缩存储时只需存储主对角线及以下的元素
+        answer: true
+        explain: 对称矩阵中a[i][j]=a[j][i]，因此只需存储一半元素，通常选择存储下三角部分
+      tags:
+      - textbook-sync
+      - k-lec-asa-4-3
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-4-4-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 广义表的表尾一定是什么？
+        options:
+        - 原子
+        - 子表
+        - 空表
+        - 整数
+        answer: 1
+        explain: 表尾是除第一个元素外剩余部分构成的子表，因此一定是广义表（子表）。
+      tags:
+      - textbook-sync
+      - k-lec-asa-4-4
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-4-4-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 广义表的深度是指其最外层元素的个数。
+        answer: false
+        explain: 深度是指括号嵌套的最大层数，而不是元素个数。
+      tags:
+      - textbook-sync
+      - k-lec-asa-4-4
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+  '3.1':
+  - stage: 0
+    title: 基础
+    description: ''
+    items:
+    - id: 3.1-0-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 对二叉搜索树做中序遍历，得到的序列是：
+        options:
+        - 随机的
+        - 递增有序的
+        - 递减有序的
+        - 层次有序的
+        answer: 1
+        explain: 中序是左-根-右，而二叉搜索树满足左小右大，因此输出递增。
+      tags: []
+      draft: false
+      deleted: false
+  - stage: 1
+    title: 教材同步练习
+    description: 配套《数字讲义》的自测题，做完即完成本节知识点证据采集
+    items:
+    - id: lec-q-asa-5-1-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 下列关于树的性质的描述中，正确的是？
+        options:
+        - 树中节点数等于所有节点度数之和
+        - 树中节点数等于所有节点度数之和减1
+        - 树中节点数等于所有节点度数之和加1
+        - 树中节点数与度数之和无关
+        answer: 2
+        explain: 根据树的性质，节点总数等于总度数加1
+      tags:
+      - textbook-sync
+      - k-lec-asa-5-1
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-5-1-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 在树结构中，每个节点都有且仅有一个双亲节点（除根节点外）
+        answer: true
+        explain: 根节点没有双亲，其他每个节点都恰好有一个双亲节点
+      tags:
+      - textbook-sync
+      - k-lec-asa-5-1
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-5-2-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 深度为k的二叉树最多有多少个节点？
+        options:
+        - 2^k
+        - 2^(k-1)
+        - 2^k-1
+        - 2^(k+1)-1
+        answer: 2
+        explain: 根据二叉树性质，深度为k的二叉树最多有2^k-1个节点
+      tags:
+      - textbook-sync
+      - k-lec-asa-5-2
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-5-2-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 对于任意二叉树，度为0的节点数总是比度为2的节点数多1
+        answer: true
+        explain: 根据节点数量关系定理，n0=n2+1恒成立
+      tags:
+      - textbook-sync
+      - k-lec-asa-5-2
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-5-3-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 以下哪种遍历序列组合可以唯一确定一棵二叉树？
+        options:
+        - 先序+后序
+        - 先序+层次
+        - 中序+后序
+        - 先序+中序
+        answer: 3
+        explain: 先序确定根节点，中序划分左右子树，可唯一重建二叉树
+      tags:
+      - textbook-sync
+      - k-lec-asa-5-3
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-5-3-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 使用非递归方法实现二叉树遍历时，后序遍历需要额外的状态标记来避免重复访问
+        answer: true
+        explain: 后序遍历需要记录节点的访问状态，防止重复处理
+      tags:
+      - textbook-sync
+      - k-lec-asa-5-3
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-5-4-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 线索二叉树的主要目的是什么？
+        options:
+        - 增加存储容量
+        - 提高遍历效率
+        - 减少树的高度
+        - 简化插入操作
+        answer: 1
+        explain: 线索化利用空指针指向遍历前驱后继，实现高效线性遍历
+      tags:
+      - textbook-sync
+      - k-lec-asa-5-4
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-5-4-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 哈夫曼树的带权路径长度是所有叶结点权值与路径长度乘积之和
+        answer: true
+        explain: 哈夫曼树的WPL正是叶结点权值与到根路径长度乘积的总和
+      tags:
+      - textbook-sync
+      - k-lec-asa-5-4
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+  '3.2':
+  - stage: 0
+    title: 基础
+    description: ''
+    items:
+    - id: 3.2-0-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 堆这种结构最适合解决的问题是：
+        options:
+        - 快速查找任意元素
+        - 反复取出最大或最小元素
+        - 范围查询
+        - 字符串匹配
+        answer: 1
+        explain: 堆只保证堆顶是最值，取顶 O(1)、调整 O(log n)，正适合优先队列。
+      tags: []
+      draft: false
+      deleted: false
+  - stage: 1
+    title: 教材同步练习
+    description: 配套《数字讲义》的自测题，做完即完成本节知识点证据采集
+    items:
+    - id: lec-q-asa-9-1-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 在并查集的优化中，路径压缩主要改善哪个操作的时间复杂度？
+        options:
+        - MakeSet
+        - Find
+        - Union
+        - 按秩合并
+        answer: 1
+        explain: 路径压缩通过在Find操作中 flatten 树结构来优化查询效率
+      tags:
+      - textbook-sync
+      - k-lec-asa-9-1
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-9-1-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 在Kruskal算法中，并查集用于判断加入边是否会形成环
+        answer: true
+        explain: 通过Find操作判断边的两个顶点是否属于同一集合（连通）来检测环
+      tags:
+      - textbook-sync
+      - k-lec-asa-9-1
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-9-2-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 在二叉堆的数组表示中，下标为i的节点的左子节点下标是多少？
+        options:
+        - i+1
+        - 2i
+        - 2i+1
+        - 2i+2
+        answer: 2
+        explain: 根据二叉堆的数组存储规则，左子节点下标为2i+1
+      tags:
+      - textbook-sync
+      - k-lec-asa-9-2
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-9-2-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 使用堆方法解决Top-K问题的时间复杂度总是优于全排序方法
+        answer: false
+        explain: 当k接近n时，堆方法的时间复杂度可能接近甚至超过全排序
+      tags:
+      - textbook-sync
+      - k-lec-asa-9-2
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-9-3-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 跳表通过什么方式实现O(log n)的时间复杂度？
+        options:
+        - 增加节点存储容量
+        - 建立多层索引结构
+        - 使用哈希函数
+        - 采用递归算法
+        answer: 1
+        explain: 跳表通过构建多层索引结构，以空间换时间实现高效查找
+      tags:
+      - textbook-sync
+      - k-lec-asa-9-3
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-9-3-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 跳表在最坏情况下的时间复杂度是O(1)
+        answer: false
+        explain: 跳表最坏情况下可能退化为O(n)时间复杂度
+      tags:
+      - textbook-sync
+      - k-lec-asa-9-3
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-9-4-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 关于布隆过滤器的特性，以下说法正确的是？
+        options:
+        - 可以保证100%准确判断元素是否存在
+        - 支持直接删除已插入的元素
+        - 查询结果可能出现误判但不会漏判
+        - 需要存储完整元素信息才能工作
+        answer: 2
+        explain: 布隆过滤器是概率型数据结构，可能存在假阳性但不会假阴性
+      tags:
+      - textbook-sync
+      - k-lec-asa-9-4
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-9-4-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 一致性哈希在节点扩容时需要重新分配所有数据
+        answer: false
+        explain: 一致性哈希仅需重新分配相邻节点的数据，避免全局重新哈希
+      tags:
+      - textbook-sync
+      - k-lec-asa-9-4
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+  '4.1':
+  - stage: 0
+    title: 基础
+    description: ''
+    items:
+    - id: 4.1-0-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 稀疏图更适合用哪种方式存储？
+        options:
+        - 邻接矩阵
+        - 邻接表
+        - 完全二叉树
+        - 哈希表
+        answer: 1
+        explain: 邻接矩阵的空间是 O(n²)，稀疏图边少，用邻接表只需 O(n+e)。
+      tags: []
+      draft: false
+      deleted: false
+  - stage: 1
+    title: 教材同步练习
+    description: 配套《数字讲义》的自测题，做完即完成本节知识点证据采集
+    items:
+    - id: lec-q-asa-6-1-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 对于有向图，一个顶点的度是指？
+        options:
+        - 入度与出度之和
+        - 与该顶点相连的边数
+        - 指向该顶点的边数
+        - 从该顶点指出的边数
+        answer: 0
+        explain: 有向图中顶点的度是入度和出度的总和。
+      tags:
+      - textbook-sync
+      - k-lec-asa-6-1
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-6-1-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 邻接矩阵存储方式适合稀疏图。
+        answer: false
+        explain: 邻接矩阵空间复杂度高，适合边数多的稠密图。
+      tags:
+      - textbook-sync
+      - k-lec-asa-6-1
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-6-2-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 以下关于DFS和BFS数据结构的说法正确的是？
+        options:
+        - DFS使用队列实现
+        - BFS使用栈实现
+        - DFS使用栈或递归实现
+        - BFS使用优先队列实现
+        answer: 2
+        explain: DFS基于栈结构（显式栈或递归调用栈），BFS基于队列结构
+      tags:
+      - textbook-sync
+      - k-lec-asa-6-2
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-6-2-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 使用BFS遍历图一定能得到从起点到各节点的最短路径
+        answer: true
+        explain: 在无权图中BFS按层次遍历，天然保证找到的是最短路径
+      tags:
+      - textbook-sync
+      - k-lec-asa-6-2
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-6-3-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 对于边数极多的稠密图，最小生成树应优先选用哪种算法？
+        options:
+        - Prim算法
+        - Kruskal算法
+        - Dijkstra算法
+        - Floyd算法
+        answer: 0
+        explain: Prim算法时间复杂度为O(V²)，在稠密图中表现更优
+      tags:
+      - textbook-sync
+      - k-lec-asa-6-3
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-6-3-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: Dijkstra算法可以处理带有负权边的图的最短路径问题
+        answer: false
+        explain: Dijkstra要求边权非负，负权边需使用Bellman-Ford算法
+      tags:
+      - textbook-sync
+      - k-lec-asa-6-3
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-6-4-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 下列关于AOV网的描述正确的是
+        options:
+        - 顶点表示活动
+        - 边表示活动
+        - 顶点表示事件
+        - 边表示事件
+        answer: 0
+        explain: AOV网中顶点表示活动，有向边表示优先关系
+      tags:
+      - textbook-sync
+      - k-lec-asa-6-4
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-6-4-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 关键路径上的所有活动都是关键活动
+        answer: true
+        explain: 关键活动的最早开始时间等于最晚开始时间，这些活动组成的路径就是关键路径
+      tags:
+      - textbook-sync
+      - k-lec-asa-6-4
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+  '4.2':
+  - stage: 0
+    title: 基础
+    description: ''
+    items:
+    - id: 4.2-0-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 哈希表在理想情况下查找的时间复杂度是：
+        options:
+        - O(1)
+        - O(log n)
+        - O(n)
+        - O(n log n)
+        answer: 0
+        explain: 哈希函数直接把键映射到桶，冲突不严重时均摊 O(1)。
+      tags: []
+      draft: false
+      deleted: false
+  - stage: 5
+    title: 教材同步练习
+    description: 配套《数字讲义》的自测题，做完即完成本节知识点证据采集
+    items:
+    - id: lec-q-asa-7-1-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 折半查找对数据表的基本要求是什么？
+        options:
+        - 表元素必须数值型
+        - 表必须有序
+        - 表长度必须为2的幂
+        - 表必须连续存储
+        answer: 1
+        explain: 折半查找要求数据表有序，这是保证算法正确性的前提
+      tags:
+      - textbook-sync
+      - k-lec-asa-7-1
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-7-1-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 分块查找中，块内元素必须保持有序排列
+        answer: false
+        explain: 分块查找只要求块间有序，块内元素可以无序
+      tags:
+      - textbook-sync
+      - k-lec-asa-7-1
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-7-2-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 二叉排序树的中序遍历结果具有什么特性？
+        options:
+        - 完全无序
+        - 降序排列
+        - 升序排列
+        - 随机排列
+        answer: 2
+        explain: BST的左小右大特性保证中序遍历结果为升序序列
+      tags:
+      - textbook-sync
+      - k-lec-asa-7-2
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-7-2-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 当向AVL树插入新节点后，所有节点的平衡因子绝对值必须不超过1
+        answer: true
+        explain: AVL树通过平衡因子约束和旋转操作维持平衡
+      tags:
+      - textbook-sync
+      - k-lec-asa-7-2
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-7-3-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: B+树与B树的主要区别是什么？
+        options:
+        - B+树内部节点存储数据
+        - B+树叶子节点不存储数据
+        - B+树叶子节点通过链表连接
+        - B+树不支持范围查询
+        answer: 2
+        explain: B+树叶子节点通过指针连接成链表，支持高效范围查询。
+      tags:
+      - textbook-sync
+      - k-lec-asa-7-3
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-7-3-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: B+树的所有数据记录仅存储在叶子节点中。
+        answer: true
+        explain: B+树的设计特点是内部节点仅存储键值，实际数据全部落在叶子层。
+      tags:
+      - textbook-sync
+      - k-lec-asa-7-3
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-7-4-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 以下关于装填因子α的描述，正确的是？
+        options:
+        - α越小，平均查找长度越大
+        - α越大，散列冲突概率越低
+        - α等于表中已存元素数与表长度的比值
+        - α与冲突处理方式无关
+        answer: 2
+        explain: 装填因子定义为表中元素数与表长度的比值，直接影响冲突概率
+      tags:
+      - textbook-sync
+      - k-lec-asa-7-4
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-7-4-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 线性探测法处理冲突时，每次探测的步长是固定的
+        answer: true
+        explain: 线性探测按固定步长（通常为1）顺序查找空闲位置
+      tags:
+      - textbook-sync
+      - k-lec-asa-7-4
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+  - stage: 6
+    title: 编程实操
+    description: 在 Python3 实验环境中完成并自动评测
+    items:
+    - id: lec-code-asa-binary_search
+      type: code_run
+      title: 编程实操
+      points: 100
+      payload:
+        stem: 编写 Python 函数 `binary_search(arr, target)`，在升序数组 arr 中查找 target，返回其下标；不存在返回
+          -1。
+        language: python
+        judge_mode: return
+        function_name: binary_search
+        scaffold: "def binary_search(arr, target):\n    # 在此实现：折半查找\n    pass\n"
+        solution: "def binary_search(arr, target):\n    lo, hi = 0, len(arr) - 1\n\
+          \    while lo <= hi:\n        mid = (lo + hi) // 2\n        if arr[mid]\
+          \ == target:\n            return mid\n        if arr[mid] < target:\n  \
+          \          lo = mid + 1\n        else:\n            hi = mid - 1\n    return\
+          \ -1\n"
+        testcases:
+        - input: '[[1, 3, 5, 7, 9], 7]'
+          expected: '3'
+          hidden: false
+          weight: 1
+        - input: '[[1, 3, 5, 7, 9], 4]'
+          expected: '-1'
+          hidden: true
+          weight: 1
+        - input: '[[], 1]'
+          expected: '-1'
+          hidden: true
+          weight: 1
+        - input: '[[2], 2]'
+          expected: '0'
+          hidden: true
+          weight: 1
+        time_limit_ms: 5000
+        env_id: python3
+      tags:
+      - textbook-sync
+      - practical
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+  '5.1':
+  - stage: 0
+    title: 基础
+    description: ''
+    items:
+    - id: 5.1-0-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 关于快速排序，下列说法正确的是：
+        options:
+        - 是稳定排序
+        - 最坏时间复杂度 O(n²)
+        - 空间复杂度 O(n)
+        - 只能排整数
+        answer: 1
+        explain: 快排在近乎有序且基准选得差时退化为 O(n²)；它不稳定，平均额外空间 O(log n)。
+      tags: []
+      draft: false
+      deleted: false
+  - stage: 1
+    title: 教材同步练习
+    description: 配套《数字讲义》的自测题，做完即完成本节知识点证据采集
+    items:
+    - id: lec-q-asa-8-1-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 以下哪种排序算法属于非比较排序？
+        options:
+        - 冒泡排序
+        - 快速排序
+        - 归并排序
+        - 基数排序
+        answer: 3
+        explain: 基数排序利用数字的位数进行排序，属于非比较排序
+      tags:
+      - textbook-sync
+      - k-lec-asa-8-1
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-8-1-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 稳定排序算法能保持关键字相等元素的原始相对次序
+        answer: true
+        explain: 稳定排序的定义就是保持相等元素的相对顺序不变
+      tags:
+      - textbook-sync
+      - k-lec-asa-8-1
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-8-2-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 快速排序最坏时间复杂度发生在什么情况下？
+        options:
+        - 输入序列完全随机时
+        - 输入序列已排序且总选首元素作基准
+        - 增量序列选择不当时
+        - 使用折半查找优化插入时
+        answer: 1
+        explain: 最坏情况发生在每次划分极度不平衡时，如已排序序列选取首元素作基准
+      tags:
+      - textbook-sync
+      - k-lec-asa-8-2
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-8-2-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 希尔排序的增量序列必须最终减小到1才能完成排序
+        answer: true
+        explain: 希尔排序通过逐步减小增量至1，最终进行一次完整的插入排序
+      tags:
+      - textbook-sync
+      - k-lec-asa-8-2
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-8-3-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 以下哪种排序算法在最坏情况下时间复杂度为O(nlogn)且不需要额外辅助空间？
+        options:
+        - 简单选择排序
+        - 堆排序
+        - 二路归并排序
+        - 冒泡排序
+        answer: 1
+        explain: 堆排序的时间复杂度为O(nlogn)且空间复杂度为O(1)
+      tags:
+      - textbook-sync
+      - k-lec-asa-8-3
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-8-3-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 二路归并排序由于需要额外辅助空间，因此不适合外部排序
+        answer: false
+        explain: 归并排序正是因为需要较少的辅助空间和稳定的性能，特别适合外部排序
+      tags:
+      - textbook-sync
+      - k-lec-asa-8-3
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-8-4-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 基数排序的时间复杂度主要取决于什么因素？
+        options:
+        - 数据规模n
+        - 数据取值范围k
+        - 最大数字的位数d
+        - 数据初始有序程度
+        answer: 2
+        explain: 基数排序时间复杂度为O(d·n)，d是最大位数
+      tags:
+      - textbook-sync
+      - k-lec-asa-8-4
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-8-4-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 基数排序是一种基于比较的排序算法
+        answer: false
+        explain: 基数排序通过按位分配收集实现，属于非比较排序
+      tags:
+      - textbook-sync
+      - k-lec-asa-8-4
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+  '5.2':
+  - stage: 0
+    title: 基础
+    description: ''
+    items:
+    - id: 5.2-0-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 需要频繁插入删除、且很少随机访问时，优先选择：
+        options:
+        - 数组
+        - 链表
+        - 静态哈希表
+        - 邻接矩阵
+        answer: 1
+        explain: 链表插入删除只需改指针 O(1)，代价是不支持 O(1) 随机访问。
+      tags: []
+      draft: false
+      deleted: false
+  - stage: 1
+    title: 教材同步练习
+    description: 配套《数字讲义》的自测题，做完即完成本节知识点证据采集
+    items:
+    - id: lec-q-asa-10-1-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: LRU 缓存中，为什么需要同时使用哈希表和双链表？
+        options:
+        - 哈希表用于存储键值对
+        - 双链表用于维护访问顺序
+        - 单独使用任一种结构无法同时实现 O(1) 的查找和顺序维护
+        - 哈希表用于快速查找，双链表用于快速插入删除
+        answer: 2
+        explain: 单独使用哈希表无法维护顺序，单独使用链表查找效率低。
+      tags:
+      - textbook-sync
+      - k-lec-asa-10-1
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-10-1-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 在 LRU 缓存中，当执行 put 操作且键已存在时，需要先移除旧节点再添加新节点到链表头部。
+        answer: true
+        explain: 如果键已存在，直接更新值会导致链表节点重复，必须重新调整顺序。
+      tags:
+      - textbook-sync
+      - k-lec-asa-10-1
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-10-2-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 在选择顺序表或链表时，最重要的考虑因素是什么？
+        options:
+        - 数据规模大小
+        - 操作的时间复杂度
+        - 各种操作的执行频度
+        - 编程语言的特性
+        answer: 2
+        explain: 根据操作频度计算加权代价是结构选型的核心方法
+      tags:
+      - textbook-sync
+      - k-lec-asa-10-2
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-10-2-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 在读写比例较高的场景中，应该优先选择链表结构
+        answer: true
+        explain: 高写低读场景适合链表，因为插入删除操作效率更高
+      tags:
+      - textbook-sync
+      - k-lec-asa-10-2
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-10-3-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 进行算法复杂度实测时，为什么要对输入规模按几何级数增长？
+        options:
+        - 为了减少测量次数
+        - 为了更清晰观察增长趋势
+        - 为了降低硬件要求
+        - 为了简化代码实现
+        answer: 1
+        explain: 几何级数增长能凸显不同复杂度算法的增长差异
+      tags:
+      - textbook-sync
+      - k-lec-asa-10-3
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-10-3-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: 基准测试时首次运行时间通常最长，主要是因为JIT编译等冷启动因素
+        answer: true
+        explain: 首次运行涉及代码编译和缓存未命中，需要预热消除影响
+      tags:
+      - textbook-sync
+      - k-lec-asa-10-3
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-10-4-1
+      type: choice
+      title: 单选题
+      points: 100
+      payload:
+        stem: 以下哪种数据结构最适合存储稀疏图？
+        options:
+        - 邻接矩阵
+        - 邻接表
+        - 二叉树
+        - 哈希表
+        answer: 1
+        explain: 邻接表空间复杂度低，适合稀疏图。
+      tags:
+      - textbook-sync
+      - k-lec-asa-10-4
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+    - id: lec-q-asa-10-4-2
+      type: judge
+      title: 判断题
+      points: 100
+      payload:
+        stem: Dijkstra算法可以处理带有负权边的图。
+        answer: false
+        explain: Dijkstra算法要求边权非负，负权边会导致错误结果。
+      tags:
+      - textbook-sync
+      - k-lec-asa-10-4
+      generated_by: textbook-blueprint
+      draft: false
+      deleted: false
+env_templates:
+- id: python3
+  kind: python
+  image: ''
+  language: python3
+  packages: []
+  description: Python3 标准运行时，用于数据结构与算法代码题
+agents:
+  search_providers:
+  - tavily
+  - serper
+  - offline
+  outcome_cache_days: 30
+  min_outcomes_per_category: 4
+  require_review: true
+  audience: 本科生
+  research_hints: []

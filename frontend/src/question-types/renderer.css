@@ -1,0 +1,489 @@
+/**
+ * 题型渲染器共享样式（深色「元宇宙」主题）。
+ *
+ * 组件只写自己的差异样式，通用外观集中在这里，保证 12 个题型视觉一致。
+ * 颜色取自 src/assets/styles/main.css 的 --meta-* 变量。
+ */
+
+.qt {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--meta-text, #111827);
+  font-size: 13px;
+}
+
+/* ---------- 头部 / 题干 ---------- */
+
+.qt-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.qt-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--meta-cyan, #111827);
+  text-shadow: 0 0 12px rgba(var(--pp-green-rgb, 16, 185, 129), 0.25);
+}
+
+.qt-points {
+  font-size: 11px;
+  color: var(--meta-gold, #6B7280);
+  border: 1px solid rgba(var(--pp-gold-rgb, 245, 158, 11), 0.45);
+  border-radius: 999px;
+  padding: 1px 8px;
+  white-space: nowrap;
+}
+
+.qt-badge {
+  font-size: 11px;
+  color: var(--meta-cyan-soft, #6B7280);
+  border: 1px solid var(--meta-border, rgba(var(--pp-green-rgb, 16, 185, 129), 0.4));
+  background: rgba(var(--pp-green-rgb, 16, 185, 129), 0.08);
+  border-radius: 999px;
+  padding: 1px 8px;
+  white-space: nowrap;
+}
+
+.qt-stem {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--meta-text, #111827);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.qt-bg {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--ink-500);
+  background: var(--paper-100);
+  border-left: 3px solid rgba(var(--brand-rgb), 0.45);
+  border-radius: var(--r-sm);
+  padding: 8px 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.qt-hint {
+  font-size: 12px;
+  color: var(--ink-400);
+}
+
+/* ---------- 选项 ---------- */
+/* 选项 = 可点的一整行卡片：左侧圆形序号 + 正文。
+   状态只有四种：默认（白底描边）/ hover 与选中（靛蓝）/ 正确（墨绿）/ 错误（朱红）。 */
+
+.qt-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.qt-options-row {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.qt-option {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 11px 14px;
+  /* 选项放在白卡里，靠「浅纸底 + 透明描边」分层，hover/选中才描墨蓝。
+     底色用 paper-200 而不是 paper-100：paper-100 改成暖白后几乎和卡片底同色，
+     选项会"溶"进背景里，看不出哪里可以点。 */
+  border: 1px solid transparent;
+  border-radius: var(--r-sm);
+  background: var(--paper-200);
+  color: var(--ink-900);
+  font-size: 13.5px;
+  line-height: 1.65;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-1) var(--ease-std), background var(--dur-1) var(--ease-std);
+}
+
+.qt-option:hover:not(:disabled) {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+
+.qt-option.selected {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  box-shadow: inset 0 0 0 1px var(--brand);
+}
+
+.qt-option.ok {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  color: var(--ink-900);
+}
+
+.qt-option.bad {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.qt-option:disabled {
+  cursor: default;
+  opacity: 0.92;
+}
+
+/* 序号：圆形，选中 / 判定后整枚变实心，一眼看出选了哪个 */
+.qt-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--paper-50);
+  color: var(--ink-500);
+  font-size: 11.5px;
+  font-weight: 600;
+  flex: 0 0 22px;
+  box-shadow: inset 0 0 0 1px var(--paper-400);
+  transition: background var(--dur-1) var(--ease-std), color var(--dur-1) var(--ease-std);
+}
+
+.qt-option.selected .qt-tag { background: var(--brand); color: #fff; }
+.qt-option.ok .qt-tag { background: var(--ok); color: #fff; }
+.qt-option.bad .qt-tag { background: var(--danger); color: #fff; }
+
+.qt-option-text {
+  flex: 1;
+  word-break: break-word;
+}
+
+/* ---------- 输入控件 ---------- */
+
+.qt-input,
+.qt-select {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(var(--pp-green-rgb, 16, 185, 129), 0.28);
+  border-radius: 6px;
+  padding: 6px 9px;
+  color: var(--meta-text, #111827);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.18s;
+}
+
+.qt-input:focus,
+.qt-select:focus {
+  border-color: var(--meta-cyan, #111827);
+  box-shadow: 0 0 0 2px rgba(var(--pp-green-rgb, 16, 185, 129), 0.14);
+}
+
+.qt-input:disabled,
+.qt-select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.qt-input::placeholder {
+  color: rgba(107, 138, 130, 0.75);
+}
+
+.qt-input.blank {
+  display: inline-block;
+  min-width: 110px;
+  margin: 0 4px;
+  border: none;
+  border-bottom: 2px solid rgba(var(--pp-green-rgb, 16, 185, 129), 0.5);
+  border-radius: 0;
+  background: rgba(var(--pp-green-rgb, 16, 185, 129), 0.06);
+  font-family: Consolas, 'Courier New', monospace;
+  text-align: center;
+}
+
+.qt-input.blank:focus {
+  border-bottom-color: var(--meta-cyan, #111827);
+  box-shadow: none;
+}
+
+.qt-input.blank.ok {
+  border-bottom-color: #374151;
+  background: rgba(var(--pp-green-rgb, 16, 185, 129), 0.12);
+}
+
+.qt-input.blank.bad {
+  border-bottom-color: #ef4444;
+  background: rgba(239, 68, 68, 0.12);
+}
+
+/* ---------- 按钮 ---------- */
+
+.qt-btn {
+  align-self: flex-start;
+  /* 主操作按钮：跟随全站青绿主题（原来是灰黑渐变，看起来像禁用态） */
+  background: linear-gradient(135deg, #0E7490, #14B8A6);
+  border: none;
+  border-radius: 7px;
+  padding: 8px 20px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.3px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.qt-btn:hover:not(:disabled) {
+  box-shadow: 0 6px 18px rgba(14, 116, 144, 0.28);
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.qt-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.qt-btn-ghost {
+  align-self: flex-start;
+  background: transparent;
+  border: 1px solid rgba(var(--pp-green-rgb, 16, 185, 129), 0.35);
+  border-radius: 6px;
+  padding: 5px 12px;
+  color: var(--meta-cyan-soft, #6B7280);
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.qt-btn-ghost:hover:not(:disabled) {
+  border-color: var(--meta-cyan, #111827);
+  background: rgba(var(--pp-green-rgb, 16, 185, 129), 0.08);
+}
+
+.qt-btn-ghost:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.qt-btn-icon {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(var(--pp-green-rgb, 16, 185, 129), 0.3);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--meta-cyan-soft, #6B7280);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.qt-btn-icon:hover:not(:disabled) {
+  border-color: var(--meta-cyan, #111827);
+  background: rgba(var(--pp-green-rgb, 16, 185, 129), 0.1);
+}
+
+.qt-btn-icon:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ---------- 代码 / 编辑器 ---------- */
+
+.qt-editor {
+  width: 100%;
+  min-height: 180px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(var(--pp-green-rgb, 16, 185, 129), 0.3);
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: #0f172a;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  tab-size: 2;
+  resize: vertical;
+  outline: none;
+  transition: all 0.18s;
+}
+
+.qt-editor:focus {
+  border-color: var(--meta-cyan, #111827);
+  box-shadow: 0 0 0 2px rgba(var(--pp-green-rgb, 16, 185, 129), 0.15);
+}
+
+.qt-editor:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.qt-editor::placeholder {
+  color: #94a3b8;
+}
+
+.qt-code {
+  margin: 0;
+  background: #060d18;
+  border: 1px solid rgba(var(--pp-green-rgb, 16, 185, 129), 0.2);
+  border-radius: 8px;
+  padding: 10px 0;
+  overflow-x: auto;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: #b8e8f5;
+}
+
+.qt-code-line {
+  display: flex;
+  gap: 10px;
+  padding: 0 12px;
+  white-space: pre;
+}
+
+.qt-code-line.hit {
+  background: rgba(239, 68, 68, 0.14);
+  box-shadow: inset 3px 0 0 #ef4444;
+}
+
+.qt-code-no {
+  width: 26px;
+  flex-shrink: 0;
+  text-align: right;
+  color: rgba(107, 138, 130, 0.45);
+  user-select: none;
+}
+
+.qt-code-text {
+  flex: 1;
+}
+
+/* ---------- 判题结果 ---------- */
+
+.qt-verdict {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+}
+
+.qt-verdict.ok {
+  background: rgba(var(--pp-green-rgb, 16, 185, 129), 0.12);
+  border-color: rgba(var(--pp-green-rgb, 16, 185, 129), 0.45);
+  color: #047857;
+}
+
+.qt-verdict.partial {
+  background: rgba(var(--pp-gold-rgb, 245, 158, 11), 0.12);
+  border-color: rgba(var(--pp-gold-rgb, 245, 158, 11), 0.45);
+  color: #fcd34d;
+}
+
+.qt-verdict.bad {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #B91C1C;
+}
+
+.qt-verdict-head {
+  font-weight: 700;
+}
+
+.qt-verdict-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  opacity: 0.95;
+  word-break: break-word;
+}
+
+.qt-explain {
+  font-size: 12px;
+  line-height: 1.7;
+  opacity: 0.9;
+  white-space: pre-wrap;
+}
+
+.qt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.qt-chip {
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 11.5px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--pp-green-rgb, 16, 185, 129), 0.35);
+  background: rgba(var(--pp-green-rgb, 16, 185, 129), 0.08);
+  color: var(--meta-cyan-soft, #6B7280);
+}
+
+.qt-chip.warn {
+  border-color: rgba(var(--pp-gold-rgb, 245, 158, 11), 0.5);
+  background: rgba(var(--pp-gold-rgb, 245, 158, 11), 0.1);
+  color: #fcd34d;
+}
+
+.qt-chip.bad {
+  border-color: rgba(239, 68, 68, 0.5);
+  background: rgba(239, 68, 68, 0.1);
+  color: #B91C1C;
+}
+
+.qt-chip.ok {
+  border-color: rgba(var(--pp-green-rgb, 16, 185, 129), 0.5);
+  background: rgba(var(--pp-green-rgb, 16, 185, 129), 0.1);
+  color: #047857;
+}
+
+/* ---------- 结果表 ---------- */
+
+.qt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-family: Consolas, 'Courier New', monospace;
+}
+
+.qt-table th,
+.qt-table td {
+  border: 1px solid rgba(var(--pp-green-rgb, 16, 185, 129), 0.18);
+  padding: 4px 8px;
+  text-align: left;
+  color: var(--meta-text, #111827);
+}
+
+.qt-table th {
+  background: rgba(var(--pp-green-rgb, 16, 185, 129), 0.08);
+  color: var(--meta-cyan-soft, #6B7280);
+  font-weight: 600;
+}
+
+/* ---------- 未注册题型 ---------- */
+
+.qt-missing {
+  border: 1px dashed rgba(var(--pp-gold-rgb, 245, 158, 11), 0.6);
+  background: rgba(var(--pp-gold-rgb, 245, 158, 11), 0.08);
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: #fcd34d;
+  font-size: 13px;
+  line-height: 1.7;
+}

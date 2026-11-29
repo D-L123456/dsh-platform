@@ -1,0 +1,362 @@
+# 学科包：系统分析与设计（演示）（sad-demo）
+# 由 DSH 学科通用平台管理；可视化编辑请使用老师后台，勿手工破坏结构。
+
+pack_version: 1
+course:
+  id: sad-demo
+  name: 系统分析与设计（演示）
+  direction: ''
+  description: ''
+  institution: ''
+  term: ''
+  theme:
+    primary: '#111827'
+    secondary: '#374151'
+    accent: '#6B7280'
+    background: '#FFFFFF'
+  tags: []
+levels:
+- lv: 1
+  title: 第一关 · 入门
+  stars: 1
+  bg: linear-gradient(135deg,#374151 0%,#6EE7B7 100%)
+  goal: 掌握基础概念，完成入门操作
+  tasks:
+  - id: '1.1'
+    name: 任务一
+    description: 请在此填写任务的业务场景与要求
+    reward:
+      base: 100
+      bonus: 0
+    estimate_minutes: 15
+    knowledge_nodes: []
+  - id: '1.2'
+    name: 任务二
+    description: 请在此填写任务的业务场景与要求
+    reward:
+      base: 100
+      bonus: 0
+    estimate_minutes: 15
+    knowledge_nodes: []
+- lv: 2
+  title: 第二关 · 进阶
+  stars: 2
+  bg: linear-gradient(135deg,#374151 0%,#5EEAD4 100%)
+  goal: 综合运用所学知识解决实际问题
+  tasks:
+  - id: '2.1'
+    name: 任务三
+    description: 请在此填写任务的业务场景与要求
+    reward:
+      base: 120
+      bonus: 20
+    estimate_minutes: 20
+    knowledge_nodes: []
+ability_dims: []
+task_ability: {}
+outcomes: []
+categories:
+  course:
+    label: 课
+    icon: 📚
+    color: '#111827'
+    desc: 进阶课程与学分
+    researchable: true
+  competition:
+    label: 赛
+    icon: 🏆
+    color: '#6B7280'
+    desc: 学科竞赛与获奖
+    researchable: true
+  certificate:
+    label: 证
+    icon: 🎖️
+    color: '#374151'
+    desc: 职业资格认证
+    researchable: true
+  research:
+    label: 研
+    icon: 🔬
+    color: '#6B7280'
+    desc: 科研项目与论文
+    researchable: true
+  position:
+    label: 岗
+    icon: 💼
+    color: '#F87171'
+    desc: 岗位匹配与实习
+    researchable: true
+knowledge:
+  nodes:
+  - id: '1'
+    name: 软件过程与生命周期
+    chapter: 1
+    description: 来自教材章节「第 1 章 软件过程与生命周期」
+    goal: ''
+    resources: []
+  - id: '1.1'
+    name: 软件生命周期
+    chapter: 1
+    parent: '1'
+    description: 来自教材小节「软件生命周期」
+    goal: ''
+    resources:
+    - type: doc
+      title: 高一生物-知识库
+      url: /static/uploads/sad-demo/60b585e4_高一生物-知识库.md
+      description: ''
+    - type: doc
+      title: 第 1 章 软件过程与生命周期 · 软件生命周期
+      url: /api/v1/courses/sad-demo/textbook/第-1-章-软件过程与生命周期-软件生命周期
+      description: 软件生命周期描述一个软件从想法到退役的完整过程，通常划分为可行性研究、需求分析、概要设计、详细设计、编码实现、测试、运行与维护七个阶段。每个阶段都有明确的输入、活动和交付物：可行性…
+  - id: '1.2'
+    name: 软件过程模型
+    chapter: 1
+    parent: '1'
+    description: 来自教材小节「软件过程模型」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 1 章 软件过程与生命周期 · 软件过程模型
+      url: /api/v1/courses/sad-demo/textbook/第-1-章-软件过程与生命周期-软件过程模型
+      description: 过程模型是对生命周期的具体组织方式，决定各阶段如何衔接、迭代几次、反馈如何回流。 瀑布模型按阶段顺序推进，每阶段完成并评审后才进入下一阶段。优点是文档完整、便于合同与审计；缺点是对…
+    - type: ppt
+      title: 数据库原理与应用-基于openGauss数字教材建设
+      url: /static/uploads/sad-demo/f0358a26_数据库原理与应用-基于openGauss数字教材建设.pptx
+      description: ''
+  - id: '1.3'
+    name: 敏捷与迭代
+    chapter: 1
+    parent: '1'
+    description: 来自教材小节「敏捷与迭代」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 1 章 软件过程与生命周期 · 敏捷与迭代
+      url: /api/v1/courses/sad-demo/textbook/第-1-章-软件过程与生命周期-敏捷与迭代
+      description: 敏捷不是「不写文档」，而是一组价值观：个体与交互重于流程与工具、可工作的软件重于详尽的文档、客户合作重于合同谈判、响应变化重于遵循计划。 落地形态通常是迭代增量：把整个交付切成 1…
+  - id: '2'
+    name: 需求工程
+    chapter: 2
+    description: 来自教材章节「第 2 章 需求工程」
+    goal: ''
+    resources: []
+  - id: '2.1'
+    name: 需求分类
+    chapter: 2
+    parent: '2'
+    description: 来自教材小节「需求分类」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 2 章 需求工程 · 需求分类
+      url: /api/v1/courses/sad-demo/textbook/第-2-章-需求工程-需求分类
+      description: 需求通常分为三类，混在一起会导致后期扯皮。 功能需求描述系统「做什么」：用户可以下单、管理员可以导出报表、系统在支付成功后发送通知。功能需求应当有明确的触发条件、输入、处理与输出。…
+  - id: '2.2'
+    name: 需求获取
+    chapter: 2
+    parent: '2'
+    description: 来自教材小节「需求获取」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 2 章 需求工程 · 需求获取
+      url: /api/v1/courses/sad-demo/textbook/第-2-章-需求工程-需求获取
+      description: 需求获取的核心难点不是「问用户要什么」，而是用户说的往往不是他真正需要的。 常用手段各有适用面。访谈适合了解业务目标与痛点，但要避免只访谈管理层——他们说的是期望，一线人员说的才是…
+  - id: '2.3'
+    name: 用例建模
+    chapter: 2
+    parent: '2'
+    description: 来自教材小节「用例建模」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 2 章 需求工程 · 用例建模
+      url: /api/v1/courses/sad-demo/textbook/第-2-章-需求工程-用例建模
+      description: 用例建模从参与者（Actor）的视角描述系统提供什么服务。参与者是系统边界之外、与系统交互的角色，可以是人，也可以是外部系统。 一个用例代表一段对参与者有价值的完整交互，而不是一个…
+  - id: '2.4'
+    name: 需求规格说明
+    chapter: 2
+    parent: '2'
+    description: 来自教材小节「需求规格说明」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 2 章 需求工程 · 需求规格说明
+      url: /api/v1/courses/sad-demo/textbook/第-2-章-需求工程-需求规格说明
+      description: 需求规格说明书（SRS）是需求阶段的正式交付物，也是后续设计、开发、测试的共同依据。 一份合格的 SRS 应当满足：可验证——每条需求都能设计出判定其是否达成的测试；无歧义——不同…
+  - id: '3'
+    name: 分析建模
+    chapter: 3
+    description: 来自教材章节「第 3 章 分析建模」
+    goal: ''
+    resources: []
+  - id: '3.1'
+    name: 数据流图
+    chapter: 3
+    parent: '3'
+    description: 来自教材小节「数据流图」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 3 章 分析建模 · 数据流图
+      url: /api/v1/courses/sad-demo/textbook/第-3-章-分析建模-数据流图
+      description: 数据流图（DFD）从数据流动的角度描述系统，与「怎么做」无关，只关心数据从哪来、经过什么处理、存到哪里、到哪去。 四种基本元素：外部实体（系统边界外的人或系统，方框）、处理（对数据…
+  - id: '3.2'
+    name: 数据字典
+    chapter: 3
+    parent: '3'
+    description: 来自教材小节「数据字典」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 3 章 分析建模 · 数据字典
+      url: /api/v1/courses/sad-demo/textbook/第-3-章-分析建模-数据字典
+      description: 数据字典是对 DFD 中出现的每一个数据元素、数据流、数据存储的精确定义，是 DFD 的配套说明。 对数据流，要说明它由哪些数据项组成，例如「借书申请 = 读者编号 + 图书条码 …
+  - id: '3.3'
+    name: 类图与关系
+    chapter: 3
+    parent: '3'
+    description: 来自教材小节「类图与关系」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 3 章 分析建模 · 类图与关系
+      url: /api/v1/courses/sad-demo/textbook/第-3-章-分析建模-类图与关系
+      description: 类图是面向对象分析的核心，描述系统的静态结构：有哪些类、每个类有什么属性和操作、类之间是什么关系。 类之间的关系由弱到强： 依赖是最弱的临时关系，一个类仅在方法参数、局部变量或返回…
+  - id: '3.4'
+    name: 行为建模
+    chapter: 3
+    parent: '3'
+    description: 来自教材小节「行为建模」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 3 章 分析建模 · 行为建模
+      url: /api/v1/courses/sad-demo/textbook/第-3-章-分析建模-行为建模
+      description: 结构模型回答「系统由什么组成」，行为模型回答「系统怎么动」。UML 提供三种主要的行为图，选用取决于你要表达什么。 时序图（Sequence Diagram）按时间轴展示一次场景中…
+  - id: '4'
+    name: 设计
+    chapter: 4
+    description: 来自教材章节「第 4 章 设计」
+    goal: ''
+    resources: []
+  - id: '4.1'
+    name: 架构风格
+    chapter: 4
+    parent: '4'
+    description: 来自教材小节「架构风格」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 4 章 设计 · 架构风格
+      url: /api/v1/courses/sad-demo/textbook/第-4-章-设计-架构风格
+      description: 架构风格是一组经过验证的结构范式，决定了系统的组件划分、交互方式与部署形态。 分层架构把系统横向切为表现层、应用层、领域层、基础设施层，每层只依赖下一层。优点是职责清晰、便于替换某…
+  - id: '4.2'
+    name: 分层与边界
+    chapter: 4
+    parent: '4'
+    description: 来自教材小节「分层与边界」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 4 章 设计 · 分层与边界
+      url: /api/v1/courses/sad-demo/textbook/第-4-章-设计-分层与边界
+      description: 分层的关键不在「分几层」，而在依赖方向和边界职责。 表现层只负责协议转换与输入校验，不应包含业务规则。应用层编排用例流程，负责事务边界，但业务规则应在领域层。领域层承载业务规则与不…
+  - id: '4.3'
+    name: 模块化设计
+    chapter: 4
+    parent: '4'
+    description: 来自教材小节「模块化设计」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 4 章 设计 · 模块化设计
+      url: /api/v1/courses/sad-demo/textbook/第-4-章-设计-模块化设计
+      description: 模块化的目标是高内聚、低耦合。 内聚衡量模块内部元素的相关程度。从高到低依次是：功能内聚（所有元素为同一个功能服务）、顺序内聚（输出作为下一个的输入）、通信内聚（操作同一份数据）、…
+  - id: '4.4'
+    name: 面向对象设计原则
+    chapter: 4
+    parent: '4'
+    description: 来自教材小节「面向对象设计原则」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 4 章 设计 · 面向对象设计原则
+      url: /api/v1/courses/sad-demo/textbook/第-4-章-设计-面向对象设计原则
+      description: SOLID 是五个面向对象设计原则的缩写。 单一职责（SRP）：一个类应当只有一个引起它变化的原因。如果一个类同时处理参数校验、库存扣减、发通知、写日志，它有四个变化原因，任何一方…
+  - id: '4.5'
+    name: 实体关系建模
+    chapter: 4
+    parent: '4'
+    description: 来自教材小节「实体关系建模」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 4 章 设计 · 实体关系建模
+      url: /api/v1/courses/sad-demo/textbook/第-4-章-设计-实体关系建模
+      description: ER 模型从数据角度描述业务：有哪些实体、实体有哪些属性、实体之间有什么联系、联系的基数是多少。 实体是业务中需要独立记录的对象，如学生、课程、订单。属性是实体的特征。联系表达实体…
+  - id: '4.6'
+    name: 关系模式与范式
+    chapter: 4
+    parent: '4'
+    description: 来自教材小节「关系模式与范式」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 4 章 设计 · 关系模式与范式
+      url: /api/v1/courses/sad-demo/textbook/第-4-章-设计-关系模式与范式
+      description: 范式是减少数据冗余与更新异常的设计规则。 第一范式（1NF）：每个字段都是不可再分的原子值。一列里存「数学,语文,英语」违反 1NF。 第二范式（2NF）：在 1NF 基础上，非主…
+  - id: '5'
+    name: 测试与交付
+    chapter: 5
+    description: 来自教材章节「第 5 章 测试与交付」
+    goal: ''
+    resources: []
+  - id: '5.1'
+    name: 测试层次与策略
+    chapter: 5
+    parent: '5'
+    description: 来自教材小节「测试层次与策略」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 5 章 测试与交付 · 测试层次与策略
+      url: /api/v1/courses/sad-demo/textbook/第-5-章-测试与交付-测试层次与策略
+      description: 测试按层次分为四级，每一级拦截不同类型的问题。 单元测试针对单个函数或类，验证其逻辑正确性，通常由开发者编写，运行快、定位准。它拦截的是实现级错误。 集成测试验证模块组装后接口能否…
+  - id: '5.2'
+    name: 质量属性
+    chapter: 5
+    parent: '5'
+    description: 来自教材小节「质量属性」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 5 章 测试与交付 · 质量属性
+      url: /api/v1/courses/sad-demo/textbook/第-5-章-测试与交付-质量属性
+      description: 质量属性是系统的非功能特征，决定系统「好不好用、稳不稳、贵不贵」。 性能关注响应时间与吞吐量，度量如「P95 响应时间」「每秒事务数」。设计手段包括缓存、索引、读写分离、异步化、连…
+  - id: '5.3'
+    name: 估算与风险管理
+    chapter: 5
+    parent: '5'
+    description: 来自教材小节「估算与风险管理」
+    goal: ''
+    resources:
+    - type: doc
+      title: 第 5 章 测试与交付 · 估算与风险管理
+      url: /api/v1/courses/sad-demo/textbook/第-5-章-测试与交付-估算与风险管理
+      description: 估算的目标不是精确，而是给出有依据的区间。 三点估算（PERT）用乐观值 O、最可能值 M、悲观值 P 计算期望：E = (O + 4M + P) / 6。它通过加权平均降低单点估…
+  edges: []
+  task_node_map: {}
+stages: {}
+env_templates: []
+agents:
+  search_providers:
+  - tavily
+  - serper
+  - offline
+  outcome_cache_days: 30
+  min_outcomes_per_category: 4
+  require_review: true
+  audience: 本科生
+  research_hints: []

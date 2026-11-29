@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>总体技术架构 · 岗位胜任力</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:"Microsoft YaHei","PingFang SC",sans-serif; }
+  body { background:#e8eef7; padding:26px 0; }
+  .board { width:1500px; margin:0 auto; background:linear-gradient(180deg,#ffffff,#f2f7ff); border:1px solid #cfdef3; border-radius:12px; padding:26px 30px 22px; }
+  .title { text-align:center; font-size:30px; font-weight:800; color:#16325c; letter-spacing:2px; }
+  .subtitle { text-align:center; font-size:15px; color:#5b76a0; margin-top:6px; }
+  .cols { display:grid; grid-template-columns:1fr 1fr 1fr; gap:40px; margin-top:22px; }
+  .col { border:1.8px solid #1e50a2; border-radius:10px; background:#ffffff; padding:12px; }
+  .col.dashed { border-style:dashed; border-color:#2470c7; background:#f8fcff; }
+  .col-tag { text-align:center; font-size:20px; font-weight:800; color:#ffffff; background:#1e50a2; border-radius:7px; padding:8px 0; letter-spacing:3px; }
+  .col.dashed .col-tag { background:#2470c7; }
+  .mod { margin-top:12px; }
+  .mod-head { background:#2b63b8; color:#ffffff; text-align:center; font-size:16.5px; font-weight:700; padding:7px 4px; border-radius:6px 6px 0 0; }
+  .mod-body { border:1.4px solid #b9cdee; border-top:none; border-radius:0 0 6px 6px; background:#eef4fd; padding:7px 8px; display:flex; flex-direction:column; gap:5px; }
+  .sub { background:#ffffff; border:1px solid #cfdef3; border-radius:5px; text-align:center; font-size:13.5px; color:#28486f; padding:5px 4px; line-height:1.4; }
+  .arr { width:2px; height:14px; background:#2b63b8; margin:7px auto 0; position:relative; }
+  .arr::after { content:""; position:absolute; left:-5px; bottom:-1px; border:6px solid transparent; border-top:8px solid #2b63b8; border-bottom:none; }
+  .loops { margin-top:20px; }
+  .loops-title { font-size:15px; font-weight:800; color:#16325c; letter-spacing:2px; margin-bottom:8px; }
+  .loop { display:flex; align-items:center; gap:12px; border-radius:7px; padding:7px 14px; margin-top:7px; border:1.6px solid; background:#ffffff; }
+  .loop .num { flex:none; width:26px; height:26px; border-radius:50%; color:#ffffff; font-size:16px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+  .loop .lname { flex:none; font-size:15px; font-weight:800; }
+  .loop .chain { font-size:14px; color:#33455f; }
+  .loop.red { border-color:#d2362c; } .loop.red .num { background:#d2362c; } .loop.red .lname { color:#d2362c; }
+  .loop.blue { border-color:#2470c7; } .loop.blue .num { background:#2470c7; } .loop.blue .lname { color:#2470c7; }
+  .loop.green { border-color:#1d8a4e; } .loop.green .num { background:#1d8a4e; } .loop.green .lname { color:#1d8a4e; }
+  .base { margin-top:20px; border:1.8px solid #1e50a2; border-radius:10px; background:#ffffff; padding:12px 16px; }
+  .brow { display:grid; grid-template-columns:90px 1fr; gap:12px; align-items:stretch; margin-top:10px; }
+  .brow:first-child { margin-top:0; }
+  .side { background:#1e50a2; color:#ffffff; border-radius:7px; display:flex; align-items:center; justify-content:center; text-align:center; font-size:15px; font-weight:800; letter-spacing:2px; padding:6px 4px; line-height:1.5; }
+  .cells { display:grid; gap:10px; }
+  .cell { background:#2b63b8; color:#ffffff; border-radius:6px; text-align:center; padding:10px 6px; font-size:14.5px; font-weight:700; line-height:1.4; display:flex; align-items:center; justify-content:center; }
+  .cell.light { background:#eef4fd; color:#28486f; border:1.3px solid #b9cdee; font-weight:600; }
+  .cell.redtag { background:#0e7d8a; color:#ffffff; }
+  .tech-note { margin-top:14px; text-align:center; font-size:13px; color:#5b76a0; }
+  .footer { margin-top:14px; text-align:center; font-size:30px; font-weight:800; color:#16325c; letter-spacing:6px; }
+</style>
+</head>
+<body>
+<div class="board">
+  <div class="title">总体技术架构：三端协同 · 三大闭环 · 一个中枢</div>
+  <div class="subtitle">以岗位胜任力为中枢，多智能体协同育人，外部标准、能力培养、胜任力评审贯通</div>
+
+  <div class="cols">
+    <div class="col">
+      <div class="col-tag">教 师 端</div>
+      <div class="mod">
+        <div class="mod-head">教材导入建课</div>
+        <div class="mod-body">
+          <div class="sub">教材 OCR 自动分章</div>
+          <div class="sub">知识点层级抽取</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">能力图谱构建</div>
+        <div class="mod-body">
+          <div class="sub">AI 维度与挂接提案</div>
+          <div class="sub">教师确认落盘</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">关卡与目标编排</div>
+        <div class="mod-body">
+          <div class="sub">AI 出题 · 教师审草稿</div>
+          <div class="sub">5C 目标确认入库</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="col-tag">学 生 端</div>
+      <div class="mod">
+        <div class="mod-head">闯关学习留痕</div>
+        <div class="mod-body">
+          <div class="sub">逐题作答证据</div>
+          <div class="sub">SQL 真实沙箱</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">能力画像认知</div>
+        <div class="mod-body">
+          <div class="sub">能力雷达</div>
+          <div class="sub">知识图谱三态着色</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">对标补齐提升</div>
+        <div class="mod-body">
+          <div class="sub">能力差距清单</div>
+          <div class="sub">补齐路径直达关卡</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col dashed">
+      <div class="col-tag">产 业 端</div>
+      <div class="mod">
+        <div class="mod-head">外部标准采集</div>
+        <div class="mod-body">
+          <div class="sub">岗位招聘要求</div>
+          <div class="sub">赛 / 证 / 研公开考纲</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">五团协同育人</div>
+        <div class="mod-body">
+          <div class="sub">课赛证研岗专家团</div>
+          <div class="sub">多智能体分工协作</div>
+        </div>
+      </div>
+      <div class="arr"></div>
+      <div class="mod">
+        <div class="mod-head">胜任力评审输出</div>
+        <div class="mod-body">
+          <div class="sub">模拟面试</div>
+          <div class="sub">评审报告与证据链</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="loops">
+    <div class="loops-title">三 大 闭 环</div>
+    <div class="loop red">
+      <div class="num">①</div><div class="lname">人才需求闭环</div>
+      <div class="chain">外部标准 → 能力门槛 → 课程目标对齐，产业需求持续进入课堂</div>
+    </div>
+    <div class="loop blue">
+      <div class="num">②</div><div class="lname">能力画像闭环</div>
+      <div class="chain">作答证据 → 能力画像 → 目标调整 · 计划调整 → 新一轮学习证据</div>
+    </div>
+    <div class="loop green">
+      <div class="num">③</div><div class="lname">教学优化闭环</div>
+      <div class="chain">班级学情 → 教学调整与优化 → 题库与教学策略随真实学情进化</div>
+    </div>
+  </div>
+
+  <div class="base">
+    <div class="brow">
+      <div class="side">关键<br>接口</div>
+      <div class="cells" style="grid-template-columns:repeat(3,1fr);">
+        <div class="cell">能力与岗位匹配分析</div>
+        <div class="cell">岗位胜任力测评</div>
+        <div class="cell">学习差距清单生成</div>
+      </div>
+    </div>
+    <div class="brow">
+      <div class="side">核心<br>模型</div>
+      <div class="cells" style="grid-template-columns:repeat(3,1fr);">
+        <div class="cell">能力图谱建模</div>
+        <div class="cell">BKT-lite 能力评估</div>
+        <div class="cell">多智能体协同编排</div>
+      </div>
+    </div>
+    <div class="brow">
+      <div class="side">课程<br>基座</div>
+      <div class="cells" style="grid-template-columns:repeat(6,1fr);">
+        <div class="cell light">数据库原理与应用</div>
+        <div class="cell light">数据结构</div>
+        <div class="cell light">算法设计与分析</div>
+        <div class="cell light">操作系统</div>
+        <div class="cell light">计算机网络</div>
+        <div class="cell light">软件工程</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tech-note">qwen3-32b（华为云 ModelArts MaaS）· bge-m3 向量嵌入 ｜ FastAPI + PostgreSQL ｜ Vue 3 + Three.js</div>
+  <div class="footer">岗 位 胜 任 力</div>
+</div>
+</body>
+</html>

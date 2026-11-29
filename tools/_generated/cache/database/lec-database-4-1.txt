@@ -1,0 +1,39 @@
+<<<CONTENT>>>
+## 本节要解决的问题
+本节将学习如何通过SQL对单个数据表进行精确查询。重点包括如何选择特定列、设置查询条件、对结果排序，以及如何处理特殊查询条件和分组统计操作。
+
+## SELECT与WHERE基础
+SELECT语句用于从表中选取数据，通过列名指定需要查询的字段（列裁剪）。WHERE子句用于设置过滤条件，只有满足条件的记录才会被返回。例如查询年龄大于20岁的学生姓名，可以使用`SELECT name FROM students WHERE age > 20`。
+
+## 特殊条件表达式
+BETWEEN用于范围查询（如`age BETWEEN 18 AND 22`），IN用于匹配多个值（如`department IN ('CS','Math')`），LIKE用于模式匹配（如`name LIKE '张%'`匹配张姓人员）。特别注意NULL值处理：与NULL比较必须使用IS NULL或IS NOT NULL，因为NULL参与运算时会产生三值逻辑（真/假/未知）。
+
+## 聚合与分组
+聚合函数（COUNT, SUM, AVG, MAX, MIN）用于对数据进行统计计算。GROUP BY子句将数据按指定列分组，HAVING子句对分组后的结果进行条件过滤（与WHERE的区别：WHERE在分组前过滤行，HAVING在分组后过滤组）。
+
+## 代码示例
+```sql
+SELECT department, 
+       AVG(score) as avg_score,
+       COUNT(*) as student_count
+FROM students
+WHERE age BETWEEN 18 AND 22
+  AND name LIKE '王%'
+GROUP BY department
+HAVING AVG(score) > 80
+ORDER BY avg_score DESC;
+```
+该查询首先筛选18-22岁且姓王的学生，然后按院系分组计算平均分和人数，最后只保留平均分大于80的组并按平均分降序排列。
+
+## 易错点
+1. WHERE条件中误用=判断NULL（应使用IS NULL）
+2. 混淆WHERE和HAVING的使用时机
+3. GROUP BY后SELECT只能出现分组字段或聚合函数
+4. LIKE模糊查询时未正确使用通配符%（任意字符）和_（单个字符）
+
+## 本节小结
+单表查询是SQL最基础也是最重要的操作，需要掌握列选择、条件过滤、排序和分组统计的语法规则，特别注意NULL值的特殊性和分组查询的逻辑顺序。
+
+<<<QUIZ>>>
+Q|choice|以下关于NULL值的说法正确的是？|NULL=0的结果为真|NULL与任何值比较都返回未知|WHERE条件中应使用=NULL判断空值|聚合函数会自动忽略NULL值|3|聚合函数计算时确实会忽略NULL值
+Q|judge|HAVING子句可以在分组前对行记录进行过滤|false|HAVING用于分组后过滤，WHERE用于分组前过滤

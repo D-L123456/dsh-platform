@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>方案一 · 现代教务 — 设计评审示意图</title>
+<style>
+  /* ============ 设计 Token ============ */
+  :root {
+    /* 画布与卡片 */
+    --bg:            #f4f6fb;   /* 冷调浅灰蓝画布 */
+    --card:          #ffffff;
+    --border:        #e4e9f1;
+    --radius:        12px;
+    --radius-sm:     8px;
+
+    /* 品牌色 */
+    --primary:       #4f46e5;   /* 靛蓝：唯一点击色 */
+    --primary-soft:  #eef2ff;
+    --accent:        #7c3aed;   /* 紫：仅渐变/编号点缀 */
+    --success:       #059669;   /* 翠绿：达成 */
+    --success-soft:  #ecfdf5;
+    --warning:       #b45309;   /* 琥珀：待办 */
+    --warning-soft:  #fffbeb;
+
+    /* 文字 */
+    --text:          #334155;
+    --text-strong:   #0f172a;
+    --text-2:        #64748b;
+    --text-3:        #94a3b8;
+
+    /* 阴影：默认贴底轻阴影，hover 加深 */
+    --shadow:        0 1px 2px rgba(15,23,42,.05);
+    --shadow-hover:  0 8px 24px rgba(15,23,42,.10), 0 2px 6px rgba(15,23,42,.06);
+
+    /* 渐变 */
+    --grad-brand:    linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+
+    --page-w:        1200px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                 "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 40px 0 80px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ============ 通用元素 ============ */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .card.hoverable:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 36px; padding: 0 18px;
+    border-radius: var(--radius-sm);
+    font-size: 13px; font-weight: 600;
+    cursor: default; user-select: none;
+    transition: transform .18s ease, box-shadow .18s ease;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--primary); color: #fff; border: 1px solid var(--primary);
+    box-shadow: var(--shadow);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(79,70,229,.28); }
+  .btn-ghost {
+    background: transparent; color: var(--text-2);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); color: var(--text); }
+
+  .divider {
+    width: var(--page-w); margin: 64px auto;
+    border: none; border-top: 1px solid var(--border);
+  }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    height: 24px; padding: 0 10px;
+    border-radius: 999px;
+    font-size: 12px; font-weight: 600;
+  }
+  .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .badge-success { background: var(--success-soft); color: var(--success); }
+  .badge-warning { background: var(--warning-soft); color: var(--warning); }
+  .badge-muted   { background: #f1f5f9; color: var(--text-3); }
+
+  .tag {
+    display: inline-block; height: 22px; line-height: 22px; padding: 0 8px;
+    border-radius: 6px; font-size: 12px; font-weight: 500;
+    background: var(--primary-soft); color: var(--primary);
+  }
+
+  .progress {
+    height: 6px; border-radius: 999px; background: #eef2f7; overflow: hidden;
+  }
+  .progress > i { display: block; height: 100%; border-radius: 999px; background: var(--grad-brand); }
+
+  /* ============ 设计说明条 ============ */
+  .brief {
+    width: var(--page-w); margin: 0 auto 64px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px 32px;
+    display: flex; align-items: center; gap: 40px;
+  }
+  .brief-title { flex-shrink: 0; }
+  .brief-title h1 { font-size: 20px; font-weight: 700; color: var(--text-strong); letter-spacing: .5px; }
+  .brief-title p  { font-size: 13px; color: var(--text-2); margin-top: 4px; }
+  .brief-keywords { display: flex; gap: 10px; flex-shrink: 0; }
+  .brief-keywords span {
+    padding: 6px 14px; border-radius: 999px;
+    background: var(--primary-soft); color: var(--primary);
+    font-size: 13px; font-weight: 600;
+  }
+  .palette { display: flex; gap: 14px; margin-left: auto; }
+  .swatch { text-align: center; }
+  .swatch i {
+    display: block; width: 44px; height: 44px; border-radius: 10px;
+    border: 1px solid var(--border); margin-bottom: 6px;
+  }
+  .swatch span { display: block; font-size: 11px; color: var(--text-2); font-family: ui-monospace, "SF Mono", Consolas, monospace; }
+
+  /* ============ 页面区块 ============ */
+  .screen { width: var(--page-w); margin: 0 auto; }
+  .screen-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px; }
+  .screen-head .no {
+    font-size: 13px; font-weight: 700; color: #fff;
+    background: var(--grad-brand);
+    width: 28px; height: 28px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .screen-head h2 { font-size: 18px; font-weight: 700; color: var(--text-strong); }
+  .screen-head p  { font-size: 13px; color: var(--text-2); }
+
+  .note {
+    margin-top: 16px; padding: 14px 18px;
+    border-left: 3px solid var(--primary);
+    background: var(--card); border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    color: var(--text-2); font-size: 13px; line-height: 1.8;
+  }
+  .note b { color: var(--text); font-weight: 600; }
+
+  /* ============ A. 门户登录页 ============ */
+  .portal { display: flex; gap: 24px; height: 480px; }
+  .portal-brand {
+    flex: 1.2; padding: 48px 44px;
+    background: var(--grad-brand); color: #fff;
+    border-radius: var(--radius);
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .portal-brand::after {
+    content: ""; position: absolute; right: -80px; top: -80px;
+    width: 260px; height: 260px; border-radius: 50%;
+    background: rgba(255,255,255,.08);
+  }
+  .portal-brand::before {
+    content: ""; position: absolute; right: 40px; bottom: -60px;
+    width: 160px; height: 160px; border-radius: 50%;
+    background: rgba(255,255,255,.06);
+  }
+  .portal-brand .logo-row { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+  .portal-brand .logo {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: rgba(255,255,255,.18);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 700;
+  }
+  .portal-brand h3 { font-size: 26px; font-weight: 700; letter-spacing: 1px; }
+  .portal-brand .slogan { font-size: 15px; opacity: .88; margin-bottom: 36px; }
+  .portal-brand ul { list-style: none; position: relative; z-index: 1; }
+  .portal-brand li { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font-size: 14px; }
+  .portal-brand li .dot {
+    width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
+    background: rgba(255,255,255,.16);
+    display: flex; align-items: center; justify-content: center; font-size: 13px;
+  }
+
+  .portal-login {
+    width: 420px; padding: 44px 40px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .portal-login h4 { font-size: 20px; font-weight: 700; color: var(--text-strong); margin-bottom: 6px; }
+  .portal-login .sub { font-size: 13px; color: var(--text-2); margin-bottom: 28px; }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 7px; }
+  .field .input {
+    height: 42px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+    display: flex; align-items: center; padding: 0 14px; gap: 10px;
+    color: var(--text-3); font-size: 13px; background: #fbfcfe;
+  }
+  .field .input .ic { font-size: 14px; }
+  .portal-login .btn-primary { width: 100%; height: 42px; font-size: 14px; margin-top: 8px; }
+  .portal-login .foot { margin-top: 20px; text-align: center; font-size: 12px; color: var(--text-3); }
+  .portal-login .foot b { color: var(--primary); font-weight: 600; }
+
+  /* ============ B. 课程中心 ============ */
+  .topnav {
+    height: 52px; padding: 0 24px;
+    display: flex; align-items: center; gap: 28px;
+    margin-bottom: 24px;
+  }
+  .topnav .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text-strong); font-size: 15px; }
+  .topnav .brand .logo {
+    width: 28px; height: 28px; border-radius: 8px; background: var(--grad-brand);
+    color: #fff; font-size: 13px; display: flex; align-items: center; justify-content: center;
+  }
+  .topnav nav { display: flex; gap: 4px; }
+  .topnav nav a {
+    padding: 6px 14px; border-radius: var(--radius-sm);
+    font-size: 13px; color: var(--text-2); font-weight: 500;
+  }
+  .topnav nav a.active { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+  .topnav .user { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-2); }
+  .topnav .avatar {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--grad-brand); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600;
+  }
+
+  .section-title {
+    display: flex; align-items: baseline; gap: 10px;
+    margin: 28px 0 14px;
+  }
+  .section-title h5 { font-size: 15px; font-weight: 700; color: var(--text-strong); }
+  .section-title span { font-size: 12px; color: var(--text-3); }
+
+  .course-row {
+    display: flex; align-items: center; gap: 20px;
+    padding: 18px 22px; margin-bottom: 12px;
+  }
+  .course-row .idx {
+    width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0;
+    background: var(--primary-soft); color: var(--primary);
+    font-weight: 700; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .course-row .idx.violet { background: #f5f3ff; color: var(--accent); }
+  .course-row .info { flex: 1; min-width: 0; }
+  .course-row .info .name { font-size: 15px; font-weight: 600; color: var(--text-strong); }
+  .course-row .info .meta { font-size: 12px; color: var(--text-2); margin-top: 2px; }
+  .course-row .prog { width: 220px; flex-shrink: 0; }
+  .course-row .prog .nums { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-2); margin-bottom: 6px; }
+  .course-row .prog .nums b { color: var(--text); font-weight: 600; }
+  .course-row .actions { display: flex; gap: 10px; flex-shrink: 0; }
+
+  /* ============ C. 闯关页 ============ */
+  .quest { display: flex; gap: 24px; align-items: flex-start; }
+
+  .level-list { width: 300px; flex-shrink: 0; padding: 18px; }
+  .level-list h6 { font-size: 13px; font-weight: 700; color: var(--text-2); letter-spacing: 1px; margin: 4px 6px 14px; }
+  .level-chip {
+    display: flex; align-items: center; gap: 12px;
+    padding: 13px 14px; border-radius: var(--radius-sm);
+    margin-bottom: 8px; border: 1px solid transparent;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .level-chip .ln {
+    width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
+    background: #f1f5f9; color: var(--text-2);
+    font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .level-chip .lt { flex: 1; min-width: 0; }
+  .level-chip .lt .t1 { font-size: 13px; font-weight: 600; color: var(--text); }
+  .level-chip .lt .t2 { font-size: 11px; color: var(--text-3); margin-top: 1px; }
+  .level-chip .stars { font-size: 12px; color: #f59e0b; letter-spacing: 1px; }
+  .level-chip.selected {
+    background: var(--primary-soft); border-color: #c7d2fe;
+  }
+  .level-chip.selected .ln { background: var(--grad-brand); color: #fff; }
+  .level-chip.done .ln { background: var(--success-soft); color: var(--success); }
+  .level-chip.locked { opacity: .55; }
+
+  .quest-main { flex: 1; min-width: 0; }
+  .goal-block { padding: 22px 26px; margin-bottom: 16px; }
+  .goal-block .gt { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .goal-block .gt .flag { color: var(--accent); font-size: 15px; }
+  .goal-block .gt h6 { font-size: 14px; font-weight: 700; color: var(--text-strong); }
+  .goal-block p { font-size: 13px; color: var(--text-2); line-height: 1.8; }
+
+  .task-grid { display: flex; flex-direction: column; gap: 12px; }
+  .task-card { display: flex; align-items: center; gap: 18px; padding: 18px 22px; }
+  .task-card .tic {
+    width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 700;
+  }
+  .task-card.s-done  .tic { background: var(--success-soft); color: var(--success); }
+  .task-card.s-doing .tic { background: var(--warning-soft); color: var(--warning); }
+  .task-card.s-lock  .tic { background: #f1f5f9; color: var(--text-3); }
+  .task-card .tinfo { flex: 1; min-width: 0; }
+  .task-card .tinfo .tn { font-size: 14px; font-weight: 600; color: var(--text-strong); display: flex; align-items: center; gap: 10px; }
+  .task-card .tinfo .td { font-size: 12px; color: var(--text-2); margin-top: 3px; }
+  .task-card.s-lock .tn, .task-card.s-lock .td { color: var(--text-3); }
+</style>
+</head>
+<body>
+
+<!-- ================= 设计说明条 ================= -->
+<header class="brief">
+  <div class="brief-title">
+    <h1>方案一 · 现代教务</h1>
+    <p>Modern Academic — 成熟 SaaS 美学（Linear / Vercel / Notion / Stripe）</p>
+  </div>
+  <div class="brief-keywords">
+    <span>克制</span><span>信息密度</span><span>专业感</span>
+  </div>
+  <div class="palette">
+    <div class="swatch"><i style="background:#f4f6fb"></i><span>#f4f6fb</span></div>
+    <div class="swatch"><i style="background:#ffffff"></i><span>#ffffff</span></div>
+    <div class="swatch"><i style="background:#4f46e5;border-color:#4f46e5"></i><span>#4f46e5</span></div>
+    <div class="swatch"><i style="background:#7c3aed;border-color:#7c3aed"></i><span>#7c3aed</span></div>
+    <div class="swatch"><i style="background:#059669;border-color:#059669"></i><span>#059669</span></div>
+    <div class="swatch"><i style="background:#b45309;border-color:#b45309"></i><span>#b45309</span></div>
+  </div>
+</header>
+
+<!-- ================= A. 门户登录页 ================= -->
+<section class="screen">
+  <div class="screen-head">
+    <span class="no">A</span>
+    <h2>门户登录页</h2>
+    <p>品牌叙事区 + 登录卡片，首屏即建立专业、可信赖的平台气质</p>
+  </div>
+
+  <div class="portal">
+    <div class="portal-brand">
+      <div class="logo-row">
+        <div class="logo">库</div>
+        <h3>课程建设与学习平台</h3>
+      </div>
+      <div class="slogan">以闯关式实训，掌握 openGauss 数据库核心能力</div>
+      <ul>
+        <li><span class="dot">▸</span>闯关式任务驱动，学习路径清晰可预期</li>
+        <li><span class="dot">▸</span>5C 能力画像，实时反馈成长进度</li>
+        <li><span class="dot">▸</span>AI 助教答疑，随练随评即时纠错</li>
+      </ul>
+    </div>
+
+    <div class="portal-login card hoverable">
+      <h4>学生登录</h4>
+      <div class="sub">使用学号登录，进入你的学习空间</div>
+      <div class="field">
+        <label>账号</label>
+        <div class="input"><span class="ic">◔</span>请输入学号 / 工号</div>
+      </div>
+      <div class="field">
+        <label>密码</label>
+        <div class="input"><span class="ic">●</span>••••••••</div>
+      </div>
+      <div class="btn btn-primary">进入学习</div>
+      <div class="foot">首次登录请使用初始密码，登录后请及时修改 · <b>忘记密码？</b></div>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>设计注解：</b>品牌区采用靛蓝→紫的品牌渐变承载叙事，是全页唯一的大面积彩色区域，与右侧纯白登录卡片形成「叙事 / 功能」的明确分工；登录卡片收敛为单一主按钮「进入学习」，主色 #4f46e5 全页仅出现在可点击元素上，强化「靛蓝 = 可点」的一致心智；输入框采用浅底细描边的安静样式，避免边框过重带来的压迫感。
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ================= B. 课程中心 ================= -->
+<section class="screen">
+  <div class="screen-head">
+    <span class="no">B</span>
+    <h2>课程中心</h2>
+    <p>行式列表承载高密度课程信息，进度与操作一眼可达</p>
+  </div>
+
+  <div class="topnav card">
+    <div class="brand"><span class="logo">库</span>课程建设与学习平台</div>
+    <nav>
+      <a class="active">课程中心</a><a>闯关学习</a><a>能力画像</a><a>排行榜</a>
+    </nav>
+    <div class="user"><span class="avatar">陈</span>陈同学 · 2023 级</div>
+  </div>
+
+  <div class="section-title"><h5>我的课程</h5><span>2 门在读</span></div>
+
+  <div class="course-row card hoverable">
+    <div class="idx">01</div>
+    <div class="info">
+      <div class="name">数据库原理与应用</div>
+      <div class="meta">任课教师：王老师 · 本学期必修 · 32 学时</div>
+    </div>
+    <div class="prog">
+      <div class="nums"><span>学习进度</span><b>68%</b></div>
+      <div class="progress"><i style="width:68%"></i></div>
+    </div>
+    <div class="actions">
+      <span style="font-size:12px;color:var(--text-2);align-self:center">已完成 17/25 任务</span>
+      <div class="btn btn-primary">继续学习</div>
+      <div class="btn btn-ghost">退课</div>
+    </div>
+  </div>
+
+  <div class="course-row card hoverable">
+    <div class="idx violet">02</div>
+    <div class="info">
+      <div class="name">离散数学</div>
+      <div class="meta">任课教师：李老师 · 本学期选修 · 24 学时</div>
+    </div>
+    <div class="prog">
+      <div class="nums"><span>学习进度</span><b>32%</b></div>
+      <div class="progress"><i style="width:32%"></i></div>
+    </div>
+    <div class="actions">
+      <span style="font-size:12px;color:var(--text-2);align-self:center">已完成 6/19 任务</span>
+      <div class="btn btn-primary">继续学习</div>
+      <div class="btn btn-ghost">退课</div>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:32px"><h5>全部课程</h5><span>本学期开放 3 门</span></div>
+
+  <div class="course-row card hoverable">
+    <div class="idx">03</div>
+    <div class="info">
+      <div class="name">操作系统原理</div>
+      <div class="meta">任课教师：赵老师 · 本科三年级 · 40 学时</div>
+    </div>
+    <div class="actions">
+      <div class="btn btn-primary">加入学习</div>
+    </div>
+  </div>
+
+  <div class="course-row card hoverable">
+    <div class="idx violet">04</div>
+    <div class="info">
+      <div class="name">数据结构与算法</div>
+      <div class="meta">任课教师：刘老师 · 本科二年级 · 48 学时</div>
+    </div>
+    <div class="actions">
+      <div class="btn btn-primary">加入学习</div>
+    </div>
+  </div>
+
+  <div class="course-row card hoverable">
+    <div class="idx">05</div>
+    <div class="info">
+      <div class="name">计算机网络</div>
+      <div class="meta">任课教师：孙老师 · 本科三年级 · 36 学时</div>
+    </div>
+    <div class="actions">
+      <div class="btn btn-primary">加入学习</div>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>设计注解：</b>采用行式条目而非卡片网格，一行内并列「序号—课程名—进度—操作」，信息密度高且横向扫读成本低，符合教务场景「找课—看进度—继续学」的高频任务流；进度条使用品牌渐变而非纯色，在克制的页面中成为唯一的视觉动线；主按钮「继续学习」与幽灵按钮「退课」形成明确的强弱层级，破坏性操作被有意弱化。
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ================= C. 闯关页 ================= -->
+<section class="screen">
+  <div class="screen-head">
+    <span class="no">C</span>
+    <h2>闯关页</h2>
+    <p>左栏关卡导航 + 右栏任务工作区，状态语义由色彩精确传达</p>
+  </div>
+
+  <div class="quest">
+    <aside class="level-list card">
+      <h6>关卡列表</h6>
+      <div class="level-chip done">
+        <span class="ln">1</span>
+        <div class="lt"><div class="t1">第1关 数据查询基础</div><div class="t2">已完成 5/5</div></div>
+        <span class="stars">★★★</span>
+      </div>
+      <div class="level-chip selected">
+        <span class="ln">2</span>
+        <div class="lt"><div class="t1">第2关 条件与聚合</div><div class="t2">已完成 3/5</div></div>
+        <span class="stars">★★☆</span>
+      </div>
+      <div class="level-chip">
+        <span class="ln">3</span>
+        <div class="lt"><div class="t1">第3关 多表连接查询</div><div class="t2">已完成 0/5</div></div>
+        <span class="stars">☆☆☆</span>
+      </div>
+      <div class="level-chip locked">
+        <span class="ln">4</span>
+        <div class="lt"><div class="t1">第4关 索引与性能优化</div><div class="t2">未解锁</div></div>
+        <span class="stars">☆☆☆</span>
+      </div>
+    </aside>
+
+    <div class="quest-main">
+      <div class="goal-block card">
+        <div class="gt"><span class="flag">◈</span><h6>综合目标 · 第2关 条件与聚合</h6></div>
+        <p>掌握 WHERE 条件过滤、排序与 LIMIT 分页，能够使用聚合函数（COUNT / SUM / AVG）配合 GROUP BY 完成分组统计，并通过 HAVING 对分组结果进行二次筛选。本关共 5 个任务，完成后解锁第3关。</p>
+      </div>
+
+      <div class="task-grid">
+        <div class="task-card card hoverable s-done">
+          <span class="tic">✓</span>
+          <div class="tinfo">
+            <div class="tn">SELECT 单表查询 <span class="tag">SQL 实操</span></div>
+            <div class="td">从学生表中查询指定字段，理解 SELECT 与 FROM 的基本结构</div>
+          </div>
+          <span class="badge badge-success">已完成</span>
+        </div>
+
+        <div class="task-card card hoverable s-doing">
+          <span class="tic">▶</span>
+          <div class="tinfo">
+            <div class="tn">WHERE 条件过滤 <span class="tag">SQL 实操</span></div>
+            <div class="td">使用比较运算符与 AND / OR 组合条件，筛出符合要求的数据行</div>
+          </div>
+          <span class="badge badge-warning">进行中</span>
+        </div>
+
+        <div class="task-card card s-lock">
+          <span class="tic">🔒</span>
+          <div class="tinfo">
+            <div class="tn">GROUP BY 分组统计 <span class="tag">SQL 实操</span></div>
+            <div class="td">按课程分组统计选课人数与平均分，理解聚合与分组的关系</div>
+          </div>
+          <span class="badge badge-muted">未解锁</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>设计注解：</b>左栏关卡 chip 通过「编号方块 + 选中态浅靛蓝底」建立清晰的位置感，星级与完成数并置，游戏化元素被收敛进教务级的克制表达；右栏任务卡片的状态完全由语义色驱动——翠绿 #059669 表达成、琥珀 #b45309 表达进行中、灰阶表达未解锁，用户无需阅读文字即可感知进度结构；「综合目标」独立为文本块置于任务之上，先给方向再给行动，降低进入任务的认知成本。
+  </div>
+</section>
+
+</body>
+</html>

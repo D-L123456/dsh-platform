@@ -1,0 +1,48 @@
+<<<CONTENT>>>
+本节将解决图的存储与基础遍历问题。我们需要掌握如何根据图的特点选择邻接矩阵或邻接表存储方式，理解广度优先搜索（BFS）在无权图最短路径求解中的应用，以及深度优先搜索（DFS）在环检测和连通分量识别中的作用，最后学习使用拓扑排序判断有向无环图（DAG）。
+
+## 存储结构的选择
+邻接矩阵使用二维数组存储边信息，适合稠密图，查询边存在性的时间复杂度为O(1)，但空间复杂度为O(V²)。邻接表使用链表或数组列表存储每个顶点的邻接点，适合稀疏图，空间复杂度为O(V+E)，但查询边存在性需要O(degree(v))时间。
+
+## BFS与无权最短路
+BFS按层次遍历图，首次访问某顶点时经过的路径就是最短路径（边权相等时）。使用队列实现，时间复杂度O(V+E)。通过记录前驱节点可重构路径。
+
+## DFS与环检测
+DFS通过递归深入遍历图。若在遍历过程中遇到已访问且非父节点的顶点（回边），说明存在环。DFS还可用于计算连通分量，时间复杂度O(V+E)。
+
+## 拓扑排序与DAG判断
+拓扑排序针对有向无环图（DAG），通过不断移除入度为0的顶点得到线性序列。若最终存在顶点未被移除，说明存在环，即不是DAG。时间复杂度O(V+E)。
+
+```python
+from collections import deque
+
+def topological_sort(adj_list):
+    n = len(adj_list)
+    in_degree = [0] * n
+    for u in range(n):
+        for v in adj_list[u]:
+            in_degree[v] += 1
+    
+    q = deque([u for u in range(n) if in_degree[u] == 0])
+    topo_order = []
+    
+    while q:
+        u = q.popleft()
+        topo_order.append(u)
+        for v in adj_list[u]:
+            in_degree[v] -= 1
+            if in_degree[v] == 0:
+                q.append(v)
+                
+    return topo_order if len(topo_order) == n else None  # 返回None说明存在环
+```
+
+代码通过统计入度初始化队列，不断移除入度为0的顶点并更新邻接点入度。若最终排序序列包含所有顶点则为DAG，否则存在环。
+
+易错点：1）DFS判环时未区分回边与父节点；2）拓扑排序未及时更新入度；3）混淆稠密图与稀疏图的存储选择。
+
+本节小结：掌握邻接矩阵和邻接表的适用场景，理解BFS求最短路和DFS判环的原理，学会用拓扑排序判断DAG。
+
+<<<QUIZ>>>
+Q|choice|对于包含V个顶点E条边的稀疏图，最适合的存储方式是？|邻接矩阵|邻接表|十字链表|邻接多重表|1|邻接表空间复杂度O(V+E)更适合稀疏图
+Q|judge|使用BFS可以求解带权图的最短路径问题|false|BFS仅适用于无权图的最短路径，带权图需用Dijkstra等算法

@@ -1,0 +1,65 @@
+name: dsh-platform
+
+services:
+  db:
+    # 必须用 pgvector 版：库里有 3 张表带 vector(1024) 列（教材语义检索）
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?请在 deploy/.env 里设置 POSTGRES_PASSWORD}
+      POSTGRES_DB: opengauss_training
+      TZ: Asia/Shanghai
+      # 中文排序/大小写按 C 处理，与本地 dump 一致，避免恢复后索引行为变化
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+      # 仅在数据卷为空时执行一次：建库 + 恢复 dump（见 deploy/db/*.sql）
+      - ./db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d opengauss_training"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    # 默认不对外暴露数据库端口。需要本地连库调试时再放开
+    # ports:
+    #   - "127.0.0.1:5433:5432"
+
+  backend:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      # 容器内主机名是 db，覆盖 .env 里的 localhost
+      DATABASE_URL: postgresql+asyncpg://postgres:${POSTGRES_PASSWORD}@db:5432/opengauss_training
+      TZ: Asia/Shanghai
+    volumes:
+      # 课程包：老师在工作台里改的知识图谱/能力/关卡都落在这里，必须可写
+      - ../packs:/app/packs
+      # 教材：PDF、OCR 结构、切块、向量缓存、页图
+      - ../backend/data:/app/backend/data
+      # 上传与教材图片
+      - ../backend/static:/app/backend/static
+    expose:
+      - "8000"
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${WEB_PORT:-8080}:80"
+
+volumes:
+  dbdata:
+    name: dsh_dbdata

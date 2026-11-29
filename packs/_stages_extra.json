@@ -1,0 +1,911 @@
+{
+  "1.1": [
+    {
+      "stage": 0,
+      "title": "🧩 拼图：组装建库语句",
+      "description": "拖拽下方卡片到空白处，组装完整的建库语句",
+      "type": "fill_blank",
+      "payload": {
+        "stem": "组装完整的建库语句（卡片库：DATABASE / OWNER / 'UTF8' / CONNECTION / LIMIT）：\nCREATE {{1}} bank_system\n  WITH\n    {{2}} = postgres\n    ENCODING = {{3}}\n    {{4}} {{5}} = 100;",
+        "blanks": [
+          { "accept": ["DATABASE"] },
+          { "accept": ["OWNER"] },
+          { "accept": ["'UTF8'", "UTF8"] },
+          { "accept": ["CONNECTION"] },
+          { "accept": ["LIMIT"] }
+        ]
+      }
+    },
+    {
+      "stage": 1,
+      "title": "🔍 挑错修复：建库脚本",
+      "description": "下面的建库脚本有3处错误，找出每个错误并选择正确的修复方案",
+      "type": "fix_bug",
+      "payload": {
+        "stem": "下面的建库脚本有3处错误，找出每个错误并选择正确的修复方案",
+        "code": "CREATE DATABASE bank_system OWNER = root ENCODING = 'GBK' TABLESPACE = pg_default;",
+        "bugs": [
+          {
+            "id": "a",
+            "desc": "OWNER = root，root 是操作系统用户而非 openGauss 数据库用户",
+            "options": [
+              "改为 admin（admin 也非默认数据库用户）",
+              "改为 postgres（默认超级用户）",
+              "保持 root 不变（无此数据库角色）"
+            ],
+            "answer": 1
+          },
+          {
+            "id": "b",
+            "desc": "ENCODING = 'GBK'，银行系统需支持多语言字符",
+            "options": [
+              "改为 'Latin1'（不支持中文）",
+              "保持 'GBK'（不符合国际标准）",
+              "改为 'UTF8'（国际通用编码）"
+            ],
+            "answer": 2
+          },
+          {
+            "id": "c",
+            "desc": "TABLESPACE = pg_default 配置",
+            "options": [
+              "改为 TABLESPACE = bank_ts（该表空间未创建）",
+              "保持 pg_default（合法的默认表空间）",
+              "移除 TABLESPACE 子句（题目要求修复非删除）"
+            ],
+            "answer": 1
+          }
+        ],
+        "explain": "✅ 全部修复正确！正确语句：CREATE DATABASE bank_system OWNER = postgres ENCODING = 'UTF8' TABLESPACE = pg_default;"
+      }
+    }
+  ],
+  "1.2": [
+    {
+      "stage": 0,
+      "title": "📋 语句排序",
+      "description": "将打乱的SQL片段排列成正确的 CREATE SCHEMA 建模式语句",
+      "type": "order",
+      "payload": {
+        "stem": "将打乱的SQL片段排列成正确的 CREATE SCHEMA 建模式语句",
+        "items": ["CREATE SCHEMA", "bank_schema", "AUTHORIZATION", "postgres", ";"]
+      }
+    },
+    {
+      "stage": 1,
+      "title": "🔍 挑错修复",
+      "description": "选择正确方案修复3处错误",
+      "type": "fix_bug",
+      "payload": {
+        "stem": "选择正确方案修复3处错误",
+        "code": "CREATE SCHEMA audit_log AUTH admin;\nCREATE SCHEMA archive WITH PUBLIC;\nCREATE TABLE audit_log.operation_log (log_id SERIAL PK, msg TEXT);",
+        "bugs": [
+          {
+            "id": "a",
+            "desc": "AUTHORIZATION 语法有误，AUTH 不是合法关键字",
+            "options": [
+              "改为 AUTH postgres（AUTH 非标准关键字）",
+              "改为 AUTHORIZATION postgres（标准语法）",
+              "AUTH admin 没错（语法和用户均错误）"
+            ],
+            "answer": 1
+          },
+          {
+            "id": "b",
+            "desc": "WITH PUBLIC 使所有用户可访问该模式，存在安全隐患",
+            "options": [
+              "保留 WITH PUBLIC（权限过于开放）",
+              "改为 WITH PRIVATE（PRIVATE 非有效选项）",
+              "删除 WITH PUBLIC（默认不公开更安全）"
+            ],
+            "answer": 2
+          },
+          {
+            "id": "c",
+            "desc": "表名 log 不符合复数集合命名规范",
+            "options": [
+              "改为 audit_logs（复数形式符合集合语义）",
+              "改为 log_audit（语义不如 audit_logs 清晰）",
+              "不用改（命名不规范）"
+            ],
+            "answer": 0
+          }
+        ]
+      }
+    }
+  ],
+  "1.3": [
+    {
+      "stage": 0,
+      "title": "🔗 连线匹配：字段与类型",
+      "description": "点击左侧字段名，再点击右侧对应的数据类型完成连线",
+      "type": "line_match",
+      "payload": {
+        "stem": "点击左侧字段名，再点击右侧对应的数据类型完成连线",
+        "pairs": [
+          { "left": "customer_id", "right": "INTEGER" },
+          { "left": "name", "right": "VARCHAR(50)" },
+          { "left": "id_card", "right": "VARCHAR(18)" },
+          { "left": "phone", "right": "VARCHAR(15)" }
+        ]
+      }
+    },
+    {
+      "stage": 1,
+      "title": "🔍 挑错修复：语义错误",
+      "description": "下面建表语句有3处语义错误，选择正确修复",
+      "type": "fix_bug",
+      "payload": {
+        "stem": "下面建表语句有3处语义错误，选择正确修复",
+        "code": "CREATE TABLE bank_schema.customers (\n  customer_id SMALLINT PRIMARY KEY,\n  name VARCHAR(5) NOT NULL,\n  id_card VARCHAR(18),\n  phone VARCHAR(15),\n  balance DECIMAL(6,0)\n);",
+        "bugs": [
+          {
+            "id": "a",
+            "desc": "customer_id 用 SMALLINT，客户量可能超过 32767",
+            "options": [
+              "改为 BIGINT PRIMARY KEY（过度设计，INT 已足够）",
+              "SMALLINT 够用（最大 32767 不够）",
+              "改为 INTEGER PRIMARY KEY（范围足够且高效）"
+            ],
+            "answer": 2
+          },
+          {
+            "id": "b",
+            "desc": "name 用 VARCHAR(5)，中文姓名存不下",
+            "options": [
+              "改为 VARCHAR(50) NOT NULL（支持长姓名且非空）",
+              "改为 VARCHAR(20)（部分姓名超 20 字符）",
+              "VARCHAR(5) 可以（5 字符存不下中文姓名）"
+            ],
+            "answer": 0
+          },
+          {
+            "id": "c",
+            "desc": "balance 用 DECIMAL(6,0)，无小数且额度不足",
+            "options": [
+              "改为 DECIMAL(10,0)（无小数精度）",
+              "改为 DECIMAL(12,2)（支持万亿级带 2 位小数）",
+              "DECIMAL(6,0) 够用（最大 999999 不够）"
+            ],
+            "answer": 1
+          }
+        ]
+      }
+    }
+  ],
+  "1.4": [
+    {
+      "stage": 0,
+      "title": "🎯 场景选择：约束类型",
+      "description": "为每个业务场景选择最合适的约束类型",
+      "items": [
+        {
+          "id": "1.4-0-1",
+          "type": "choice",
+          "title": "客户ID唯一标识",
+          "payload": {
+            "stem": "【客户ID唯一标识】每个客户必须有一个唯一的ID，请选择最合适的约束类型：",
+            "options": ["PRIMARY KEY", "UNIQUE", "CHECK", "FOREIGN KEY"],
+            "answer": 0
+          }
+        },
+        {
+          "id": "1.4-0-2",
+          "type": "choice",
+          "title": "账户关联客户",
+          "payload": {
+            "stem": "【账户关联客户】accounts表的customer_id必须引用customers表，请选择最合适的约束类型：",
+            "options": ["FOREIGN KEY", "PRIMARY KEY", "CHECK", "UNIQUE"],
+            "answer": 0
+          }
+        },
+        {
+          "id": "1.4-0-3",
+          "type": "choice",
+          "title": "身份证号不重复",
+          "payload": {
+            "stem": "【身份证号不重复】customers表的id_card不能有重复，请选择最合适的约束类型：",
+            "options": ["UNIQUE", "PRIMARY KEY", "FOREIGN KEY", "CHECK"],
+            "answer": 0
+          }
+        },
+        {
+          "id": "1.4-0-4",
+          "type": "choice",
+          "title": "余额不能为负",
+          "payload": {
+            "stem": "【余额不能为负】accounts表的balance必须≥0，请选择最合适的约束类型：",
+            "options": ["CHECK", "UNIQUE", "PRIMARY KEY", "FOREIGN KEY"],
+            "answer": 0
+          }
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "title": "🔍 挑错修复：约束定义",
+      "description": "下面约束定义有3处逻辑错误，选择正确修复",
+      "type": "fix_bug",
+      "payload": {
+        "stem": "下面约束定义有3处逻辑错误，选择正确修复",
+        "code": "ALTER TABLE customers ADD CONSTRAINT chk_balance CHECK (balance < 0);\nALTER TABLE accounts ADD CONSTRAINT fk_cust FOREIGN KEY (name) REFERENCES customers(customer_id);\nALTER TABLE customers ADD CONSTRAINT uq_id_card UNIQUE (name);",
+        "bugs": [
+          {
+            "id": "a",
+            "desc": "CHECK(balance < 0) 允许负余额，逻辑反了",
+            "options": [
+              "改为 CHECK(balance >= 0)（余额不能为负）",
+              "改为 CHECK(balance > 0)（余额可以为零）",
+              "原条件没问题（允许负余额是错误的）"
+            ],
+            "answer": 0
+          },
+          {
+            "id": "b",
+            "desc": "FOREIGN KEY 引用了 name 列，应关联客户 ID",
+            "options": [
+              "改为 FOREIGN KEY(id)（id 不是关联列）",
+              "改为 FOREIGN KEY(customer_id)（正确关联客户主键）",
+              "name 是正确的（姓名不能做外键）"
+            ],
+            "answer": 1
+          },
+          {
+            "id": "c",
+            "desc": "UNIQUE 加在 name 上，姓名可以重复",
+            "options": [
+              "name 上 UNIQUE 没问题（同名客户存在）",
+              "改为 UNIQUE(phone)（电话可为空不适合唯一）",
+              "改为 UNIQUE(id_card)（身份证号必须唯一）"
+            ],
+            "answer": 2
+          }
+        ]
+      }
+    }
+  ],
+  "2.1": [
+    {
+      "stage": 0,
+      "title": "🔗 连线匹配：ER关系",
+      "description": "点击左侧实体，再点击右侧对应的关键属性与关联关系完成连线",
+      "type": "line_match",
+      "payload": {
+        "stem": "点击左侧实体，再点击右侧对应的关键属性与关联关系完成连线",
+        "pairs": [
+          { "left": "customers", "right": "customer_id+name+id_card｜1:1 cust→id_card" },
+          { "left": "accounts", "right": "account_id+balance｜1:N cust→account" },
+          { "left": "transactions", "right": "tx_id+amount｜1:N account→tx" }
+        ]
+      }
+    },
+    {
+      "stage": 1,
+      "title": "🔍 挑错：表设计缺陷",
+      "description": "修复3处表设计问题",
+      "type": "fix_bug",
+      "payload": {
+        "stem": "修复3处表设计问题",
+        "code": "CREATE TABLE bank_schema.transactions (tx_id SERIAL, account_id INT REFERENCES accounts(id), type VARCHAR(10), amount DECIMAL(12,2), created_at TIMESTAMP, PRIMARY KEY(tx_id));",
+        "bugs": [
+          {
+            "id": "a",
+            "desc": "外键引用了 customers(id)，但 customers 主键是 customer_id",
+            "options": [
+              "REFERENCES customers(id)（id 列不存在）",
+              "INT没问题（问题在外键引用列）",
+              "REFERENCES accounts(account_id)（正确引用账户主键）"
+            ],
+            "answer": 2
+          },
+          {
+            "id": "b",
+            "desc": "时间戳列无默认值，插入时需手动赋值",
+            "options": [
+              "TIMESTAMP DEFAULT CURRENT_TIMESTAMP（自动填充当前时间）",
+              "TIMESTAMP NOT NULL（仍需手动赋值）",
+              "不用改（插入时容易遗漏）"
+            ],
+            "answer": 0
+          },
+          {
+            "id": "c",
+            "desc": "PRIMARY KEY 单独定义，可内联简化",
+            "options": [
+              "单独CONSTRAINT（写法冗余）",
+              "SERIAL PRIMARY KEY（自增主键内联定义）",
+              "当前正确（未利用内联简化）"
+            ],
+            "answer": 1
+          }
+        ]
+      }
+    }
+  ],
+  "2.2": [
+    {
+      "stage": 0,
+      "title": "📋 排序：安全操作步骤",
+      "description": "将安全改密操作的步骤排列为正确顺序",
+      "type": "order",
+      "payload": {
+        "stem": "将安全改密操作的步骤排列为正确顺序",
+        "items": ["验证旧密码", "输入新密码", "确认新密码", "更新密码并记录审计日志"]
+      }
+    },
+    {
+      "stage": 1,
+      "title": "🔍 挑错：SQL安全漏洞",
+      "description": "3条SQL存在安全问题，选择修复方案",
+      "type": "fix_bug",
+      "payload": {
+        "stem": "3条SQL存在安全问题，选择修复方案",
+        "code": "UPDATE accounts SET password='newpwd' WHERE account_id=1;\nDELETE FROM accounts WHERE status='active';\nSELECT * FROM users WHERE name='\"+name+\"';",
+        "bugs": [
+          {
+            "id": "a",
+            "desc": "改密未验证旧密码，直接 UPDATE 存在安全隐患",
+            "options": [
+              "直接UPDATE可以（跳过验证不安全）",
+              "先SELECT验证旧密码再UPDATE（确保身份）",
+              "用触发器检查（触发器不适合验证逻辑）"
+            ],
+            "answer": 1
+          },
+          {
+            "id": "b",
+            "desc": "DELETE 无 WHERE 条件，会删除全部数据",
+            "options": [
+              "WHERE status='active'可以（删错数据）",
+              "先备份再删除（未解决无条件删除问题）",
+              "改为 WHERE status='frozen'（只删挂失账户）"
+            ],
+            "answer": 2
+          },
+          {
+            "id": "c",
+            "desc": "SQL 拼接存在注入风险",
+            "options": [
+              "使用参数化查询（从根本上防注入）",
+              "加WHERE过滤（WHERE 不防注入）",
+              "拼接SQL没问题（拼接正是注入根源）"
+            ],
+            "answer": 0
+          }
+        ]
+      }
+    }
+  ],
+  "2.3": [
+    {
+      "stage": 0,
+      "title": "🧩 拼图：ALTER TABLE 添加列",
+      "description": "拖拽卡片到空白处，完成ALTER语句",
+      "type": "fill_blank",
+      "payload": {
+        "stem": "拖拽卡片到空白处，完成 ALTER 语句（卡片库：branch / VARCHAR(20) / balance / INT / status / TEXT）：\nALTER TABLE accounts\n  ADD COLUMN {{1}} {{2}};",
+        "blanks": [
+          { "accept": ["branch"] },
+          { "accept": ["VARCHAR(20)"] }
+        ]
+      }
+    },
+    {
+      "stage": 1,
+      "title": "🔍 挑错：数据迁移脚本",
+      "description": "3处迁移脚本错误，选择正确修复",
+      "type": "fix_bug",
+      "payload": {
+        "stem": "3处迁移脚本错误，选择正确修复",
+        "code": "ALTER TABLE accounts ADD COLUMN branch VARCHAR(20);\nUPDATE accounts SET balance = balance * 1.05 WHERE status = 'active';\nDELETE FROM transactions WHERE created_at < '2020-01-01';",
+        "bugs": [
+          {
+            "id": "a",
+            "desc": "ADD COLUMN 缺 NOT NULL，新增列允许 NULL 导致数据不一致",
+            "options": [
+              "ADD COLUMN branch VARCHAR(20) NOT NULL（确保数据完整）",
+              "当前正确（NULL 值破坏一致性）",
+              "改为MODIFY COLUMN（MODIFY 是修改已有列）"
+            ],
+            "answer": 0
+          },
+          {
+            "id": "b",
+            "desc": "利率批量 UPDATE 缺事务保护，出错无法回滚",
+            "options": [
+              "1.05正确（问题不在利率值）",
+              "先BEGIN再UPDATE（事务保证原子性）",
+              "改为1.5（利率值不合理）"
+            ],
+            "answer": 1
+          },
+          {
+            "id": "c",
+            "desc": "DELETE 前未备份，误删无法恢复",
+            "options": [
+              "DELETE正确（无备份风险大）",
+              "改为TRUNCATE（更危险且无法回滚）",
+              "先CREATE TABLE backup AS SELECT再DELETE（备份后删除）"
+            ],
+            "answer": 2
+          }
+        ]
+      }
+    }
+  ],
+  "3.1": [
+    {
+      "stage": 0,
+      "title": "🔗 连线：视图定义匹配",
+      "description": "点击左侧视图场景，再点击右侧对应的SQL语义与用途完成连线",
+      "type": "line_match",
+      "payload": {
+        "stem": "点击左侧视图场景，再点击右侧对应的SQL语义与用途完成连线",
+        "pairs": [
+          { "left": "客户余额视图", "right": "SUM+GROUP BY｜报表统计" },
+          { "left": "交易明细视图", "right": "JOIN多表｜明细查询" },
+          { "left": "活跃账户视图", "right": "WHERE过滤｜监控筛选" }
+        ]
+      }
+    },
+    {
+      "stage": 1,
+      "title": "🔍 挑错：视图JOIN错误",
+      "description": "3处视图定义错误，选择修复",
+      "type": "fix_bug",
+      "payload": {
+        "stem": "3处视图定义错误，选择修复",
+        "code": "CREATE VIEW v_customer_balance AS\nSELECT c.name, a.balance\nFROM customers c\nLEFT JOIN accounts a ON c.id = a.customer_id\nGROUP BY c.name;",
+        "bugs": [
+          {
+            "id": "a",
+            "desc": "SELECT 非聚合列却有 GROUP BY，语法矛盾",
+            "options": [
+              "a.balance正确（有GROUP BY时SELECT必须含聚合）",
+              "改为COUNT(*)（COUNT统计行数非求余额）",
+              "SUM(a.balance) AS total（正确聚合求和）"
+            ],
+            "answer": 2
+          },
+          {
+            "id": "b",
+            "desc": "使用 LEFT JOIN 会包含无账户的客户",
+            "options": [
+              "INNER JOIN（只匹配有账户的客户）",
+              "LEFT JOIN正确（会包含空客户）",
+              "改为CROSS JOIN（产生笛卡尔积）"
+            ],
+            "answer": 0
+          },
+          {
+            "id": "c",
+            "desc": "无聚合函数时 GROUP BY 多余",
+            "options": [
+              "GROUP BY正确（无聚合函数时多余）",
+              "去掉GROUP BY直接查询（简化无聚合的查询）",
+              "改为ORDER BY（ORDER BY是排序非分组）"
+            ],
+            "answer": 1
+          }
+        ]
+      }
+    }
+  ],
+  "3.2": [
+    {
+      "stage": 0,
+      "title": "📋 排序：转账存储过程步骤",
+      "description": "将转账过程的执行步骤排列为正确顺序",
+      "type": "order",
+      "payload": {
+        "stem": "将转账过程的执行步骤排列为正确顺序",
+        "items": ["验证付款方余额", "开启事务BEGIN", "扣款UPDATE付款方", "收款UPDATE收款方", "COMMIT提交"]
+      }
+    },
+    {
+      "stage": 1,
+      "title": "🔍 挑错：存储过程逻辑",
+      "description": "3处过程逻辑错误，选择修复方案",
+      "type": "fix_bug",
+      "payload": {
+        "stem": "3处过程逻辑错误，选择修复方案",
+        "code": "CREATE PROCEDURE transfer(from_id INT, to_id INT, amt DECIMAL)\nBEGIN\n  UPDATE accounts SET balance = balance - amt WHERE id = from_id;\n  UPDATE accounts SET balance = balance + amt WHERE id = to_id;\nCOMMIT;\nEND;",
+        "bugs": [
+          {
+            "id": "a",
+            "desc": "BEGIN前缺余额检查，可能导致透支",
+            "options": [
+              "BEGIN正确（无检查会透支）",
+              "去掉BEGIN（事务需要BEGIN）",
+              "先SELECT查余额再BEGIN（确保余额充足）"
+            ],
+            "answer": 2
+          },
+          {
+            "id": "b",
+            "desc": "COMMIT前缺异常处理，出错时数据不一致",
+            "options": [
+              "COMMIT正确（无异常处理不安全）",
+              "先ROLLBACK ON ERROR再COMMIT（出错先回滚）",
+              "改为ROLLBACK（直接回滚撤销全部）"
+            ],
+            "answer": 1
+          },
+          {
+            "id": "c",
+            "desc": "END前缺日志记录，不利于审计追踪",
+            "options": [
+              "先INSERT日志再END（记录操作日志）",
+              "END正确（缺日志不利审计）",
+              "改为RETURN（RETURN是返回非结束）"
+            ],
+            "answer": 0
+          }
+        ]
+      }
+    }
+  ],
+  "3.3": [
+    {
+      "stage": 0,
+      "title": "🔗 连线：触发器事件链",
+      "description": "点击左侧业务场景，再点击右侧对应的触发事件与动作完成连线",
+      "type": "line_match",
+      "payload": {
+        "stem": "点击左侧业务场景，再点击右侧对应的触发事件与动作完成连线",
+        "pairs": [
+          { "left": "余额变更审计", "right": "BEFORE UPDATE｜INSERT日志表" },
+          { "left": "删除前备份", "right": "BEFORE DELETE｜INSERT备份表" },
+          { "left": "插入时补全", "right": "AFTER INSERT｜UPDATE补字段" }
+        ]
+      }
+    },
+    {
+      "stage": 1,
+      "title": "🔍 挑错：触发器定义",
+      "description": "3处触发器错误，选择修复",
+      "type": "fix_bug",
+      "payload": {
+        "stem": "3处触发器错误，选择修复",
+        "code": "CREATE TRIGGER audit_log\nBEFORE UPDATE ON accounts\nFOR EACH ROW\nEXECUTE PROCEDURE log_func();",
+        "bugs": [
+          {
+            "id": "a",
+            "desc": "审计触发器用 BEFORE，应在操作后记录",
+            "options": [
+              "BEFORE UPDATE正确（操作前无法记录变更结果）",
+              "AFTER UPDATE（操作后记录变更）",
+              "改为INSTEAD OF（INSTEAD OF 用于视图触发器）"
+            ],
+            "answer": 1
+          },
+          {
+            "id": "b",
+            "desc": "缺 FOR EACH ROW，无法逐行触发",
+            "options": [
+              "FOR EACH STATEMENT（语句级无法逐行处理）",
+              "当前正确（缺该子句语法不完整）",
+              "FOR EACH ROW（行级触发器必需）"
+            ],
+            "answer": 2
+          },
+          {
+            "id": "c",
+            "desc": "EXECUTE 语法在 openGauss 中不正确",
+            "options": [
+              "EXECUTE PROCEDURE func()（正确语法）",
+              "CALL func()（CALL 用于存储过程非触发器）",
+              "当前正确（EXECUTE 语法有误）"
+            ],
+            "answer": 0
+          }
+        ]
+      }
+    }
+  ],
+  "3.4": [
+    {
+      "stage": 0,
+      "title": "📋 排序：SAVEPOINT事务流程",
+      "description": "将带保存点的事务步骤排列为正确顺序",
+      "type": "order",
+      "payload": {
+        "stem": "将带保存点的事务步骤排列为正确顺序",
+        "items": ["START TRANSACTION", "UPDATE扣款", "SAVEPOINT sp1", "UPDATE收款", "ROLLBACK TO sp1", "COMMIT"]
+      }
+    },
+    {
+      "stage": 1,
+      "title": "🔍 挑错：事务回滚逻辑",
+      "description": "3处事务控制错误，选择修复",
+      "type": "fix_bug",
+      "payload": {
+        "stem": "3处事务控制错误，选择修复",
+        "code": "START TRANSACTION;\nUPDATE accounts SET balance = balance - 100 WHERE id = 1;\nSAVEPOINT sp1;\nUPDATE accounts SET balance = balance + 100 WHERE id = 2;\nROLLBACK TO sp1;\nCOMMIT;",
+        "bugs": [
+          {
+            "id": "a",
+            "desc": "START TRANSACTION 拼写为 START TRANSCTION",
+            "options": [
+              "BEGIN正确（BEGIN是简写但题目要求标准语法）",
+              "START WORK（START WORK 非标准语法）",
+              "START TRANSACTION（正确标准语法）"
+            ],
+            "answer": 2
+          },
+          {
+            "id": "b",
+            "desc": "SAVEPOINT 位置在 COMMIT 后，无法回滚到保存点",
+            "options": [
+              "SAVEPOINT在UPDATE后（在扣款后设置保存点）",
+              "SAVEPOINT在COMMIT前（COMMIT后无法设置保存点）",
+              "当前正确（位置错误无法使用）"
+            ],
+            "answer": 0
+          },
+          {
+            "id": "c",
+            "desc": "ROLLBACK 缺 TO 关键字，会回滚全部",
+            "options": [
+              "ROLLBACK sp1（缺TO关键字）",
+              "ROLLBACK TO sp1（回滚到指定保存点）",
+              "ROLLBACK WORK（回滚全部非到保存点）"
+            ],
+            "answer": 1
+          }
+        ]
+      }
+    }
+  ],
+  "4.1": [
+    {
+      "stage": 0,
+      "title": "🔗 连线：全密态加密概念",
+      "description": "点击左侧加密场景，再点击右侧对应的算法与用途完成连线",
+      "type": "line_match",
+      "payload": {
+        "stem": "点击左侧加密场景，再点击右侧对应的算法与用途完成连线",
+        "pairs": [
+          { "left": "身份证号加密", "right": "CEIL_GROUP｜确定性查询" },
+          { "left": "手机号加密", "right": "DET｜范围查询" },
+          { "left": "余额同态加密", "right": "HOMO_ADD｜密文加法" }
+        ]
+      }
+    },
+    {
+      "stage": 1,
+      "title": "🔍 挑错：加密SQL语法",
+      "description": "3处全密态语法错误，选择修复",
+      "type": "fix_bug",
+      "payload": {
+        "stem": "3处全密态语法错误，选择修复",
+        "code": "CREATE TABLE sec_users (\n  id ENCRYPTED INT PRIMARY KEY,\n  name ENCRYPTED VARCHAR(50),\n  id_card VARCHAR(18)\n);",
+        "bugs": [
+          {
+            "id": "a",
+            "desc": "ENCRYPTED 写在类型前，位置错误",
+            "options": [
+              "INT ENCRYPTED（类型在前关键字在后）",
+              "ENCRYPTED INT正确（关键字应在类型后）",
+              "INT ENCRYPT（ENCRYPT 非有效关键字）"
+            ],
+            "answer": 0
+          },
+          {
+            "id": "b",
+            "desc": "加密类型缺 WITH 关键字",
+            "options": [
+              "ENCRYPTED VARCHAR(50)正确（关键字顺序错误）",
+              "VARCHAR(50) ENCRYPTED WITH DET（完整加密语法）",
+              "VARCHAR(50) ENC（ENC 非有效关键字）"
+            ],
+            "answer": 1
+          },
+          {
+            "id": "c",
+            "desc": "身份证号是敏感数据但未加密",
+            "options": [
+              "VARCHAR(18)正确（敏感数据需加密）",
+              "ENCRYPT VARCHAR(18)（语法顺序错误）",
+              "VARCHAR(18) ENCRYPTED WITH CEIL_GROUP（正确加密声明）"
+            ],
+            "answer": 2
+          }
+        ]
+      }
+    }
+  ],
+  "4.2": [
+    {
+      "stage": 0,
+      "title": "🔗 连线：DB4AI机器学习概念",
+      "description": "点击左侧AI任务，再点击右侧对应的算法与应用场景完成连线",
+      "type": "line_match",
+      "payload": {
+        "stem": "点击左侧AI任务，再点击右侧对应的算法与应用场景完成连线",
+        "pairs": [
+          { "left": "客户流失预测", "right": "逻辑回归LR｜回归预测" },
+          { "left": "信用评分分类", "right": "XGBoost分类｜二分类监督" },
+          { "left": "交易异常检测", "right": "K-Means聚类｜无监督聚类" }
+        ]
+      }
+    },
+    {
+      "stage": 1,
+      "title": "🔍 挑错：模型训练SQL",
+      "description": "3处DB4AI训练语法错误，选择修复",
+      "type": "fix_bug",
+      "payload": {
+        "stem": "3处DB4AI训练语法错误，选择修复",
+        "code": "CREATE MODEL churn_model\nUSING xgboost\nFEATURES age, balance, tx_count\nTARGET churn_label\nFROM customer_data;",
+        "bugs": [
+          {
+            "id": "a",
+            "desc": "CREATE MODEL 拼写为 CREATE ML MODEL",
+            "options": [
+              "CREATE ML MODEL（ML 关键字多余）",
+              "MODEL CREATE（语序完全错误）",
+              "CREATE MODEL（正确 DB4AI 语法）"
+            ],
+            "answer": 2
+          },
+          {
+            "id": "b",
+            "desc": "USING 拼写为 WITH，非指定算法的关键字",
+            "options": [
+              "WITH xgboost（WITH 非算法指定关键字）",
+              "USING xgboost（正确指定算法）",
+              "ALGORITHM xgboost（ALGORITHM 非有效关键字）"
+            ],
+            "answer": 1
+          },
+          {
+            "id": "c",
+            "desc": "FROM 拼写为 DATA，非数据源关键字",
+            "options": [
+              "FROM customer_data（正确指定数据源）",
+              "DATA customer_data（DATA 非有效关键字）",
+              "TABLE customer_data（TABLE 非有效关键字）"
+            ],
+            "answer": 0
+          }
+        ]
+      }
+    }
+  ],
+  "5.1": [
+    {
+      "stage": 0,
+      "title": "🎯 选择：查询优化方案",
+      "description": "为每个慢查询选择最佳优化方案",
+      "items": [
+        {
+          "id": "5.1-0-1",
+          "type": "choice",
+          "title": "慢查询1：全表扫描100万行",
+          "payload": {
+            "stem": "慢查询1：全表扫描100万行 —— SELECT * FROM accounts WHERE name = ?; 请选择最佳优化方案：",
+            "options": ["CREATE INDEX ON name", "加LIMIT 100", "改SELECT列"],
+            "answer": 0
+          }
+        },
+        {
+          "id": "5.1-0-2",
+          "type": "choice",
+          "title": "慢查询2：多条件查询慢",
+          "payload": {
+            "stem": "慢查询2：多条件查询慢 —— SELECT * FROM accounts WHERE status=? AND balance>?; 请选择最佳优化方案：",
+            "options": ["单列索引status", "复合索引(status,balance)", "不建索引"],
+            "answer": 1
+          }
+        },
+        {
+          "id": "5.1-0-3",
+          "type": "choice",
+          "title": "慢查询3：JOIN查询慢",
+          "payload": {
+            "stem": "慢查询3：JOIN查询慢 —— SELECT * FROM a JOIN b ON a.id=b.aid; 请选择最佳优化方案：",
+            "options": ["在a.id建索引", "在b.aid建索引", "两个表都建索引"],
+            "answer": 2
+          }
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "title": "🔍 挑错：索引设计问题",
+      "description": "3处索引设计错误，选择修复",
+      "type": "fix_bug",
+      "payload": {
+        "stem": "3处索引设计错误，选择修复",
+        "code": "CREATE INDEX idx_name ON accounts(name);\nCREATE INDEX idx_status ON accounts(status);\nCREATE INDEX idx_all ON accounts(name, status, balance);",
+        "bugs": [
+          {
+            "id": "a",
+            "desc": "低基数列建索引无意义，浪费空间且不提速",
+            "options": [
+              "DROP该索引改位图扫描（低基数列适合位图扫描）",
+              "保留索引（浪费空间无收益）",
+              "改为UNIQUE INDEX（低基数列值重复多不能UNIQUE）"
+            ],
+            "answer": 0
+          },
+          {
+            "id": "b",
+            "desc": "status 单列索引，多条件查询效率低",
+            "options": [
+              "保留单列（单列索引效率低）",
+              "DROP单列建复合（复合索引匹配多条件）",
+              "改为部分索引（部分索引不解决多条件问题）"
+            ],
+            "answer": 1
+          },
+          {
+            "id": "c",
+            "desc": "索引列顺序未按选择性排列",
+            "options": [
+              "当前顺序正确（未按选择性排列效率低）",
+              "(balance,name,status)（选择性从低到高错误）",
+              "(status,name,balance)按选择性（高选择性列在前）"
+            ],
+            "answer": 2
+          }
+        ]
+      }
+    }
+  ],
+  "5.2": [
+    {
+      "stage": 0,
+      "title": "📋 排序：开源贡献流程",
+      "description": "将向openGauss社区贡献代码的步骤排列为正确顺序",
+      "type": "order",
+      "payload": {
+        "stem": "将向openGauss社区贡献代码的步骤排列为正确顺序",
+        "items": ["Fork社区仓库", "Clone到本地", "创建特性分支", "编写代码并测试", "Commit并Push", "提交Pull Request", "回应Review评论", "合并入主分支"]
+      }
+    },
+    {
+      "stage": 1,
+      "title": "🔍 挑错：代码审查问题",
+      "description": "3处PR代码问题，选择修复建议",
+      "type": "fix_bug",
+      "payload": {
+        "stem": "3处PR代码问题，选择修复建议",
+        "code": "SELECT * FROM accounts WHERE balance > 0;\nUPDATE accounts SET balance = balance - amt;\nDROP TABLE IF EXISTS temp_data;",
+        "bugs": [
+          {
+            "id": "a",
+            "desc": "SELECT * 不符合编码规范，应明确列名",
+            "options": [
+              "SELECT*可以（不符合编码规范）",
+              "改为SELECT id（只查id丢失其他字段）",
+              "列出具体列名（明确所需字段）"
+            ],
+            "answer": 2
+          },
+          {
+            "id": "b",
+            "desc": "变量名 amt 缺前缀，不符合命名规范",
+            "options": [
+              "amt正确（不符合命名规范）",
+              "p_amt或v_amt（p_表参数v_表变量）",
+              "改为amount（未遵循前缀规范）"
+            ],
+            "answer": 1
+          },
+          {
+            "id": "c",
+            "desc": "DROP 删除表结构和数据，操作过于危险",
+            "options": [
+              "改为TRUNCATE（只删数据保留表结构）",
+              "加确认提示（提示不防止误操作）",
+              "DROP正确（会删除表结构无法恢复）"
+            ],
+            "answer": 0
+          }
+        ]
+      }
+    }
+  ]
+}

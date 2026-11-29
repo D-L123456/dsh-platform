@@ -1,0 +1,247 @@
+/**
+ * 知识小岛 · 动作肉鸽皮肤（只作用于 .rogue-app）
+ * 全站仍只有「青阅」一套主题；这里不覆盖 body / 全局变量。
+ *
+ * 布局：页面固定在视口上（position: fixed; inset: 0），画布铺满整屏，
+ * 标题栏 / HUD / 提示都是画布上的浮层。世界坐标仍是 900×560，
+ * 由 JS 按视口等比缩放绘制，所以全屏只改显示、不改任何已验证的数值。
+ */
+.rogue-app {
+  --rg-bg: #f3f2ed;
+  --rg-stage: #efece4;
+  --rg-card: #fbfbf9;
+  --rg-ink: #16171a;
+  --rg-ink2: #6e7075;
+  --rg-brand: #0c8599;
+  --rg-brand-soft: #e9f4f6;
+  --rg-peach: #f4c0d1;
+  --rg-cream: #fac775;
+  --rg-mint: #9fe1cb;
+  --rg-red: #e24b4a;
+  --rg-line: #dad8d0;
+  --rg-r: 16px;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--rg-stage);
+  color: var(--rg-ink);
+  font-family: inherit;
+  line-height: 1.6;
+}
+.rogue-app *, .rogue-app *::before, .rogue-app *::after { box-sizing: border-box; }
+.rogue-app button { font-family: inherit; cursor: pointer; }
+.rogue-app button:disabled { cursor: default; opacity: .6; }
+.rogue-app h1, .rogue-app h2, .rogue-app h3 { margin: 0; font-weight: 600; }
+.rogue-app p { margin: 0; }
+
+/* ---------- 顶部浮条 ---------- */
+.rg-head {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 9;  /* 高于全屏弹窗遮罩，开着弹窗也能全屏/重开 */
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap;
+  padding: 10px 14px 20px;
+  background: linear-gradient(180deg, rgba(247, 245, 239, .97) 0%, rgba(247, 245, 239, .74) 58%, rgba(247, 245, 239, 0) 100%);
+  pointer-events: none;
+}
+.rg-head button { pointer-events: auto; }
+.rg-head-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.rg-head-title { min-width: 0; }
+.rg-head h1 { font-size: 18px; line-height: 1.25; color: var(--rg-ink); text-shadow: 0 1px 0 rgba(255, 255, 255, .85); }
+.rg-sub { font-size: 11.5px; color: var(--rg-ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46vw; }
+.rg-head-right { display: flex; gap: 7px; flex-wrap: wrap; }
+.rg-back, .rg-ghost, .rg-primary {
+  border: 1.5px solid var(--rg-line); border-radius: 999px;
+  background: rgba(251, 251, 249, .92); color: var(--rg-ink);
+  padding: 5px 13px; font-size: 12.5px; transition: transform .16s ease, background .16s ease;
+  white-space: nowrap;
+}
+.rg-back:hover, .rg-ghost:hover { background: var(--rg-brand-soft); }
+.rg-primary {
+  background: var(--rg-brand); border-color: var(--rg-brand); color: #fff; font-weight: 600;
+  box-shadow: 0 3px 0 #0a6d7d;
+}
+.rg-primary:hover { transform: translateY(-1px); }
+.rg-primary:active { transform: translateY(2px); box-shadow: 0 1px 0 #0a6d7d; }
+.rg-big { font-size: 16px; padding: 10px 26px; }
+
+.rg-loading, .rg-error {
+  position: absolute; inset: 0; z-index: 8;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; background: var(--rg-bg); font-size: 14px; color: var(--rg-ink2);
+}
+.rg-error p { color: var(--rg-red); max-width: 520px; text-align: center; padding: 0 20px; }
+
+/* ---------- 画布舞台：铺满视口 ---------- */
+.rg-stage { position: absolute; inset: 0; overflow: hidden; background: var(--rg-stage); }
+.rg-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+/* ---------- HUD 浮层 ---------- */
+.rg-hud {
+  position: absolute; top: 50px; left: 12px; right: 12px; z-index: 5;
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  pointer-events: none;
+}
+.rg-hud-bar {
+  display: flex; align-items: center; gap: 7px;
+  min-width: 200px; max-width: 300px;
+  padding: 4px 11px; border-radius: 999px;
+  background: rgba(251, 251, 249, .9);
+  border: 1.5px solid var(--rg-line);
+  box-shadow: 0 3px 10px -6px rgba(22, 23, 26, .45);
+}
+.rg-hud-xp { min-width: 148px; flex: 0 1 178px; }
+.rg-hud-label { font-size: 11px; color: var(--rg-ink2); white-space: nowrap; }
+.rg-hud-bar b { font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rg-bar {
+  height: 9px; flex: 1; min-width: 54px; border-radius: 999px;
+  background: var(--rg-bg); border: 1.5px solid var(--rg-line); overflow: hidden;
+}
+.rg-bar i { display: block; height: 100%; background: var(--rg-brand); transition: width .12s linear; }
+.rg-hud-xp .rg-bar i { background: var(--rg-cream); }
+.rg-hud-chips { display: flex; gap: 5px; flex-wrap: wrap; margin-left: auto; }
+.rg-chip {
+  font-size: 11px; padding: 2px 9px; border-radius: 999px;
+  background: rgba(233, 244, 246, .94); color: var(--rg-brand);
+  border: 1px solid #c8e2e7;
+}
+.rg-chip.off { opacity: .55; }
+
+/* ---------- 触屏摇杆 / 冲刺 ---------- */
+.rg-joy {
+  position: absolute; width: 86px; height: 86px; margin: -43px 0 0 -43px; z-index: 4;
+  border: 2px solid var(--rg-brand); border-radius: 50%;
+  background: rgba(233, 244, 246, .45); pointer-events: none;
+}
+.rg-joy i {
+  position: absolute; left: 50%; top: 50%; width: 36px; height: 36px;
+  margin: -18px 0 0 -18px; border-radius: 50%;
+  background: var(--rg-brand); border: 2px solid #fff;
+}
+.rg-dash {
+  position: absolute; right: 18px; bottom: 22px; z-index: 5;
+  width: 68px; height: 68px; border-radius: 50%;
+  border: 2px solid #fff; background: rgba(12, 133, 153, .85); color: #fff;
+  font-size: 13px; font-weight: 600; box-shadow: 0 4px 14px rgba(12, 133, 153, .35);
+}
+.rg-dash:active { transform: scale(.94); }
+
+/* ---------- 底部提示 ---------- */
+.rg-hint {
+  position: absolute; left: 14px; bottom: 6px; z-index: 4;
+  font-size: 11.5px; color: #8d8b83; max-width: 58vw;
+  pointer-events: none;
+}
+.rg-rotate {
+  position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 4;
+  font-size: 11px; padding: 2px 12px; border-radius: 999px;
+  background: #faeeda; color: #854f0b;
+}
+
+/* ---------- 弹窗（覆盖整个视口） ---------- */
+.rg-overlay {
+  position: absolute; inset: 0; z-index: 7;
+  display: grid; place-items: center;
+  background: rgba(239, 236, 228, .82);
+  padding: 24px; overflow: auto;
+}
+.rg-modal {
+  width: min(560px, 100%); max-height: 88vh; overflow: auto;
+  padding: 18px 20px;
+  background: var(--rg-card); border: 2px solid var(--rg-line); border-radius: var(--rg-r);
+  box-shadow: 0 18px 48px -18px rgba(22, 23, 26, .4); text-align: center;
+}
+.rg-modal h2 { font-size: 18px; margin-bottom: 8px; }
+.rg-title img {
+  width: 100%; max-height: min(34vh, 230px); object-fit: cover; object-position: center 38%;
+  border-radius: 12px; margin-bottom: 12px; clip-path: inset(0 0 6% 0);
+}
+.rg-title p, .rg-map-hint { font-size: 13px; color: var(--rg-ink2); margin-bottom: 8px; }
+.rg-title-hint { font-size: 12px !important; }
+.rg-title .rg-big { margin-top: 14px; }
+
+.rg-upgrade-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 14px; }
+.rg-upgrade {
+  display: flex; flex-direction: column; align-items: center; gap: 5px;
+  padding: 14px 8px; border: 2px solid var(--rg-line); border-radius: 12px;
+  background: var(--rg-card); transition: transform .16s ease, border-color .16s ease;
+}
+.rg-upgrade:hover { transform: translateY(-3px); border-color: var(--rg-brand); background: var(--rg-brand-soft); }
+.rg-upgrade-icon { font-size: 22px; color: var(--rg-brand); }
+.rg-upgrade b { font-size: 13px; }
+.rg-upgrade small { font-size: 11px; color: var(--rg-ink2); }
+
+.rg-quiz { width: min(520px, 100%); text-align: left; }
+.rg-quiz h2 { text-align: center; }
+.rg-quiz .rg-map-hint { text-align: center; }
+
+/* RogueQuestion（无 scoped，统一挂在 .rogue-app 下） */
+.rogue-app .rq { border: 1.5px solid var(--rg-line); border-radius: 12px; padding: 13px; background: var(--rg-bg); }
+.rq-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.rq-tag { font-size: 11px; padding: 2px 9px; border-radius: 999px; background: var(--rg-brand); color: #fff; }
+.rq-hint { font-size: 11px; color: var(--rg-ink2); }
+.rq-stem { margin: 0 0 12px; font-size: 14px; font-weight: 600; line-height: 1.7; white-space: pre-wrap; }
+.rq-opts { display: grid; gap: 7px; }
+.rq-judge { grid-template-columns: 1fr 1fr; }
+.rq-opt {
+  display: flex; align-items: center; gap: 9px; text-align: left;
+  padding: 9px 11px; border: 1.5px solid var(--rg-line); border-radius: 10px;
+  background: var(--rg-card); font-size: 13px; color: var(--rg-ink);
+  transition: border-color .16s ease, background .16s ease;
+}
+.rq-opt:hover:not(:disabled) { border-color: var(--rg-brand); }
+.rq-opt.on { border-color: var(--rg-brand); background: var(--rg-brand-soft); }
+.rq-opt-idx {
+  flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--rg-bg); font-size: 11px; font-weight: 600;
+}
+.rq-submit {
+  margin-top: 12px; width: 100%; padding: 9px; border: none; border-radius: 10px;
+  background: var(--rg-brand); color: #fff; font-size: 14px; font-weight: 600;
+  box-shadow: 0 3px 0 #0a6d7d;
+}
+.rq-submit:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #0a6d7d; }
+.rg-flash { margin-top: 8px; font-size: 12px; color: var(--rg-brand); text-align: center; }
+
+.rg-result-sub { font-size: 13px; color: var(--rg-ink2); margin-bottom: 10px !important; }
+.rg-weak {
+  display: inline-block; margin: 2px 0 12px; padding: 9px 14px;
+  border-radius: 10px; background: #faeeda; color: #854f0b; font-size: 12px;
+}
+.rg-result-note { font-size: 11px; color: var(--rg-ink2); }
+.rg-result-acts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
+
+/* 战绩面板：居中浮层，不占布局 */
+.rg-codex {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  z-index: 10; width: min(520px, 92vw);
+  background: var(--rg-card); border: 1.5px solid var(--rg-line);
+  border-radius: var(--rg-r); padding: 14px 18px;
+  box-shadow: 0 18px 48px -18px rgba(22, 23, 26, .4);
+}
+.rg-codex h2 { font-size: 15px; }
+.rg-codex p { font-size: 12px; color: var(--rg-ink2); }
+.rg-codex-note { margin-top: 4px; }
+
+@media (max-width: 720px) {
+  .rg-head { padding: 8px 10px 14px; }
+  .rg-head h1 { font-size: 16px; }
+  .rg-sub { display: none; }
+  /* 窄屏放不下三个按钮，只保留战绩与重开（全屏在手机上体验也一般） */
+  .rg-head-right .rg-ghost:first-child { display: none; }
+  .rg-back, .rg-ghost { padding: 4px 10px; font-size: 12px; }
+  .rg-hud { top: 52px; left: 8px; right: 8px; gap: 6px; }
+  .rg-hud-bar { min-width: 132px; max-width: 210px; padding: 3px 9px; }
+  .rg-hud-xp { min-width: 116px; }
+  .rg-hud-chips { margin-left: 0; }
+  .rg-upgrade-grid { grid-template-columns: 1fr; }
+  .rg-dash { width: 58px; height: 58px; right: 12px; bottom: 16px; }
+  .rg-hint { display: none; }
+  .rg-overlay { padding: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rogue-app *, .rogue-app *::before, .rogue-app *::after {
+    animation-duration: .01ms !important; transition-duration: .01ms !important;
+  }
+}

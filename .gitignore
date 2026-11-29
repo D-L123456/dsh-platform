@@ -1,0 +1,46 @@
+node_modules/
+venv/
+.venv/
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+output/
+.env
+*.log
+frontend/dist/
+# 学科包保存前的一份备份（PackStore.save 自动生成，属于运行时产物）
+packs/*.yaml.bak
+packs/*.yaml.tmp
+# 测试复制出来的副本包（test_admin_api.py / test_textbook_ingest.py），跑完必须删掉
+packs/zz-*
+# UI 探针（tools/ui_probe.mjs）的截图与报告，只是本地验收产物
+.shots/
+packs/_textbook_ingest_report.json
+packs/_textbook_*_report.json
+# 临时构建校验目录（vite build --outDir .tmpcheck 生成，沙箱里删不掉，先忽略）
+.tmp*/
+# 临时 json（调试导出）
+.tmp*.json
+
+# ---------------------------------------------------------------- 上传 GitHub 前追加
+# 部署包 / 压缩产物：单文件 >100MB，GitHub 拒绝接收
+*.tar.gz
+*.zip
+# 密钥备份
+.env.bak*
+*.env.bak*
+backend/.env.bak*
+# 本地工具与探针产物（CodeBuddy / playwright / 安全扫描 / 演示素材）
+.workbuddy/
+.playwright-cli/
+.arts/
+.security/
+.cache/
+
+# 教材原件 / OCR 页图 / 切块与向量缓存（运行时数据，282MB，由教师导入生成，不入库）
+backend/data/
+
+# 误提交的截图 / 含学生姓名与密码的演示账号表（公开仓库不放）
+--sel
+演示学生账号*.xlsx

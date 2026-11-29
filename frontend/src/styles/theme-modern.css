@@ -1,0 +1,535 @@
+/**
+ * 现代化改造层（P1）· 2026-11-03
+ * ============================================================
+ * 背景
+ *   原「成绩单」方向（纸白墨字 / 装饰性阴影一律去掉 / 近直角 / 彩色面积 <5%）
+ *   是刻意为之的，但落地后整站偏灰、偏平：卡片没有海拔、按钮没有反馈、
+ *   颜色只剩墨蓝一种，观感像"没做完的后台"。
+ *
+ * 本次方向（参考 Linear / Vercel / Stripe / Notion 这些成熟产品的配色与形制）
+ *   画布   冷调浅灰蓝 + 极淡的三点光晕，给纯色底一点空气感
+ *   卡片   纯白 + 1px 浅描边 + 分层柔和投影，圆角 12px
+ *   主色   靛蓝 #4f46e5（唯一点击色）；次色紫 #7c3aed 只做渐变/编号点缀
+ *   达成   翠绿 #059669；待办琥珀；错误玫红
+ *   交互   hover 上浮 1~2px + 投影加深 / 品牌色微光；按下回弹；键盘焦点环
+ *
+ * 约定
+ *   - 只作用于 data-theme='book' / 'journey'，duo（闯关皮肤）完全不受影响；
+ *   - 形制一律引用 token，不写字面色值，换肤自动跟随；
+ *   - 必须排在 theme-book.css / theme-studio-book.css 之后加载（见 main.ts）。
+ *   - 特异性：通用件用 body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx'])（0,2,1）
+ *     压过 scoped（0,2,0）；闯关页/教师端深层规则用 .pack-play.theme-book.theme-book /
+ *     .theme-book.theme-book 叠类（0,5,1 / 0,3,1）压过原叠类规则（0,4,0 / 0,2,0）。
+ *     原规则里带 !important 的，这里也带 !important（同权重 + 后加载 = 生效）。
+ */
+
+/* ============================================================
+   0 · Token 覆写（与 theme-book.css 同选择器，靠加载顺序取胜）
+   ============================================================ */
+body[data-theme='book'] {
+  /* ---- 面板阶：冷调浅灰蓝画布 + 纯白卡片 ---- */
+  --paper-50: #ffffff;    /* 卡片 / 行底 */
+  --paper-100: #f8fafc;   /* 次级底、表头、hover */
+  --paper-200: #f4f6fb;   /* 画布 */
+  --paper-300: #eef1f7;   /* 分隔线（细） */
+  --paper-400: #e4e9f1;   /* 描边 */
+  --paper-500: #cbd5e1;   /* 强调描边 / 滚动条 */
+
+  /* ---- 文字阶：slate ---- */
+  --ink-900: #0f172a;
+  --ink-700: #334155;
+  --ink-500: #64748b;
+  --ink-400: #94a3b8;
+  --ink-300: #cbd5e1;
+
+  /* ---- 主色：靛蓝（按钮 / 选中 / 链接） ---- */
+  --brand: #4f46e5;
+  --brand-soft: #eef2ff;
+  --brand-deep: #4338ca;
+
+  /* ---- 次色：紫（编号、渐变、名次点缀） ---- */
+  --accent: #7c3aed;
+  --accent-deep: #6d28d9;
+  --accent-soft: #f5f3ff;
+  --accent-rgb: 124, 58, 237;
+
+  /* ---- 达成 / 正确：翠绿 ---- */
+  --seal: #059669;
+  --seal-deep: #047857;
+  --seal-soft: #ecfdf5;
+  --seal-rgb: 5, 150, 105;
+
+  /* ---- 语义色 ---- */
+  --ok: #059669;
+  --ok-soft: #ecfdf5;
+  --warn: #d97706;
+  --warn-soft: #fffbeb;
+  --danger: #e11d48;
+  --danger-soft: #fff1f2;
+  --info: #4f46e5;
+  --info-soft: #eef2ff;
+
+  /* ---- rgba 通道 ---- */
+  --brand-rgb: 79, 70, 229;
+  --ok-rgb: 5, 150, 105;
+  --warn-rgb: 217, 119, 6;
+  --danger-rgb: 225, 29, 72;
+  --ink-rgb: 15, 23, 42;
+
+  /* ---- 圆角：现代产品的 8 / 12 / 16 阶梯，胶囊留给状态点与进度条 ---- */
+  --r-seal: 8px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+
+  /* ---- 投影：分层柔和（越小越贴近背景，越大越像浮起来） ---- */
+  --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-2: 0 4px 12px rgba(15, 23, 42, 0.08), 0 2px 4px rgba(15, 23, 42, 0.05);
+  --shadow-3: 0 12px 28px rgba(15, 23, 42, 0.12), 0 4px 10px rgba(15, 23, 42, 0.06);
+  --shadow-modal: 0 24px 64px rgba(15, 23, 42, 0.24);
+  --shadow-brand: 0 8px 20px rgba(79, 70, 229, 0.28);
+  --ring-focus: 0 0 0 3px rgba(79, 70, 229, 0.22);
+  --ring-seal: 0 0 0 3px rgba(5, 150, 105, 0.25);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ---- 画布：三点极淡光晕（不是渐变背景，是"空气感"） ---- */
+  background-color: #f4f6fb !important;
+  background-image:
+    radial-gradient(1100px 560px at 8% -14%, rgba(var(--brand-rgb), 0.10), transparent 62%),
+    radial-gradient(920px 520px at 102% -6%, rgba(124, 58, 237, 0.09), transparent 58%),
+    radial-gradient(820px 640px at 50% 120%, rgba(5, 150, 105, 0.06), transparent 62%) !important;
+  background-attachment: fixed !important;
+}
+html:has(body[data-theme='book']) { background: #f4f6fb !important; }
+
+/* ============================================================
+   1 · 卡片：静置海拔 + 悬浮上浮
+   ============================================================ */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) :is(
+  .cp-card, .th-card, .db-card, .rv-card, .cap-card, .pp-glass,
+  .lv-q, .lv-match-card, .st-side, .lv-side, .lv-card
+) {
+  border-radius: var(--r-md) !important;
+  border-color: var(--paper-400) !important;
+  box-shadow: var(--shadow-1) !important;
+}
+
+/* 明确可点的卡片：hover 真上浮（大面板除外，只加深投影） */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) :is(.th-card, .cp-card) {
+  transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out);
+  will-change: transform;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) :is(.th-card, .cp-card):hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-2) !important;
+  border-color: var(--brand) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) :is(.db-card, .rv-card, .cap-card, .pp-glass, .lv-q) {
+  transition: box-shadow var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out);
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) :is(.db-card, .rv-card, .cap-card, .pp-glass, .lv-q):hover {
+  box-shadow: var(--shadow-2) !important;
+}
+
+/* ============================================================
+   2 · 按钮：圆角 + 过渡 + hover 上浮/发光 + 按下回弹
+   ============================================================ */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) :is(
+  .pp-btn, .pp-pager-btn, .st-btn, .lv-btn, .rv-btn, .db-btn, .th-btn,
+  .cap-btn, .page-btn, .cp-btn, .cp-btn-ghost, .pt-ghost, .pp-btn-ghost
+) {
+  border-radius: var(--r-sm) !important;
+  transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out),
+    background-color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out),
+    color var(--dur-2) var(--ease-out) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) :is(
+  .pp-btn, .pp-pager-btn, .st-btn, .lv-btn, .rv-btn, .db-btn, .th-btn,
+  .cap-btn, .page-btn, .cp-btn, .cp-btn-ghost, .pt-ghost, .pp-btn-ghost
+):hover:not(:disabled) {
+  transform: translateY(-1px) !important;
+  box-shadow: var(--shadow-2) !important;
+  border-color: var(--brand) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) :is(
+  .pp-btn, .pp-pager-btn, .st-btn, .lv-btn, .rv-btn, .db-btn, .th-btn,
+  .cap-btn, .page-btn, .cp-btn, .cp-btn-ghost, .pt-ghost, .pp-btn-ghost
+):active:not(:disabled) {
+  transform: translateY(0) scale(0.98) !important;
+}
+
+/* 列表行内的轻操作（文字按钮）：不参与投影与位移，只换底色 */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cp-btn.cp-btn-soft:hover:not(:disabled) {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* 主行动钮：靛蓝实底 + hover 品牌微光 */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) :is(
+  .cp-btn:not(.cp-btn-soft), .th-primary, .st-primary, .lv-primary, .rv-primary, .pp-empty-go
+) {
+  border-radius: var(--r-sm) !important;
+  box-shadow: 0 1px 2px rgba(var(--brand-rgb), 0.24) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) :is(
+  .cp-btn:not(.cp-btn-soft), .th-primary, .st-primary, .lv-primary, .rv-primary, .pp-empty-go
+):hover:not(:disabled) {
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-brand, 0 8px 20px rgba(var(--brand-rgb), 0.28)) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) :is(
+  .cp-btn:not(.cp-btn-soft), .th-primary, .st-primary, .lv-primary, .rv-primary, .pp-empty-go
+):active:not(:disabled) {
+  transform: translateY(0) scale(0.985) !important;
+  box-shadow: 0 1px 3px rgba(var(--brand-rgb), 0.3) !important;
+}
+
+/* 底部主提交（闯关页）：印章绿 → 主行动靛蓝，去掉宽字距的印刷腔 */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) :is(.pp-submit, .qt-btn, .pp-guide-go) {
+  background: var(--brand) !important;
+  border: 1px solid var(--brand) !important;
+  color: #ffffff !important;
+  border-radius: var(--r-sm) !important;
+  font-family: var(--font-sans) !important;
+  letter-spacing: 0 !important;
+  font-weight: 600 !important;
+  box-shadow: 0 1px 2px rgba(var(--brand-rgb), 0.24) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) :is(.pp-submit, .qt-btn, .pp-guide-go):hover:not(:disabled) {
+  background: var(--brand-deep) !important;
+  border-color: var(--brand-deep) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-brand, 0 8px 20px rgba(var(--brand-rgb), 0.28)) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) :is(.pp-submit, .qt-btn, .pp-guide-go):active:not(:disabled) {
+  transform: translateY(0) scale(0.985) !important;
+  box-shadow: 0 1px 3px rgba(var(--brand-rgb), 0.3) !important;
+}
+
+/* ============================================================
+   3 · 行列表（选课中心 / 教师课程列表）：hover 更明确，序号有色彩
+   ============================================================ */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .row {
+  transition: background var(--dur-1) var(--ease-std), box-shadow var(--dur-1) var(--ease-std);
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .row.taken { background: rgba(var(--brand-rgb), 0.035); }
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .rows-mine .row:hover,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .rows-pick .row:hover {
+  background: rgba(var(--brand-rgb), 0.055);
+  box-shadow: inset 3px 0 0 var(--brand);
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .row-idx { color: var(--accent); font-weight: 700; }
+
+/* 区块标题：细横线改成极淡，标题略放大 */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .sec-head { border-bottom-color: var(--paper-300); }
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .sec-head h2 { font-size: 16px; letter-spacing: -0.01em; }
+
+/* ============================================================
+   4 · 徽章 / 标签：印章方角 → 胶囊
+   ============================================================ */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) :is(
+  .cp-tag, .pp-rr-tag, .lv-tab-n, .cap-chip, .st-dirty, .cp-stats span, .pp-badge, .qt-badge, .qt-points
+) {
+  border-radius: var(--r-pill) !important;
+  padding: 2px 9px !important;
+  letter-spacing: 0 !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cp-tag {
+  background: var(--ok-soft) !important;
+  border-color: rgba(5, 150, 105, 0.35) !important;
+  color: var(--ok) !important;
+  font-weight: 600;
+}
+
+/* ============================================================
+   5 · 进度条：细条 + 靛蓝渐变 + 胶囊端点
+   ============================================================ */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) :is(.cp-prog-bar, .cap-dim-bar, .c5-bar) {
+  height: 6px !important;
+  border-radius: var(--r-pill) !important;
+  background: var(--paper-300) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) [class*='-bar'] i,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .row-prog .bar i {
+  border-radius: var(--r-pill);
+  background: linear-gradient(90deg, rgba(var(--brand-rgb), 0.55), var(--brand)) !important;
+  box-shadow: 0 0 6px rgba(var(--brand-rgb), 0.28);
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) [class*='-bar'] i.hi,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) [class*='-bar'] i.ok,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) [class*='-bar'] i.on {
+  background: linear-gradient(90deg, rgba(var(--ok-rgb), 0.55), var(--ok)) !important;
+  box-shadow: 0 0 6px rgba(var(--ok-rgb), 0.28);
+}
+
+/* ============================================================
+   6 · 表单：圆角 + hover 描边 + 靛蓝焦点环
+   ============================================================ */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) :is(input:not([type='checkbox']):not([type='radio']):not([type='range']), textarea, select) {
+  border-radius: var(--r-sm) !important;
+  transition: border-color var(--dur-1) var(--ease-std), box-shadow var(--dur-1) var(--ease-std);
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) :is(input, textarea, select):focus {
+  border-color: var(--brand) !important;
+  box-shadow: var(--ring-focus) !important;
+  outline: none !important;
+}
+
+/* ============================================================
+   7 · 浮层：更大的圆角 + 更厚的投影
+   ============================================================ */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) :is(.cp-modal, .th-modal, .lv-modal, .st-modal, .pp-guide-card) {
+  border-radius: var(--r-lg) !important;
+  box-shadow: var(--shadow-modal) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) :is(.cp-mask, .th-mask, .lv-mask, .st-mask, .pp-guide-mask) {
+  background: rgba(var(--ink-rgb), 0.44) !important;
+  backdrop-filter: blur(4px) !important;
+}
+
+/* ============================================================
+   8 · 页头：门户 / 选课中心吸顶 + 毛玻璃
+   ============================================================ */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) :is(.pt-head, .cp-head) {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--paper-50) !important;
+  background: color-mix(in srgb, var(--paper-50) 86%, transparent) !important;
+  backdrop-filter: blur(12px) saturate(1.2) !important;
+  border-bottom: 1px solid var(--paper-400) !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+}
+
+/* ============================================================
+   9 · 闯关页（pack-play）：重新点亮柔光，题目区去印刷腔
+   ============================================================ */
+/* 原主题层把光斑整层 display:none（"纸不需要发光"）—— 新方向要这点空气感 */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pack-play.theme-book.theme-book .pp-aurora {
+  display: block !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pack-play.theme-book.theme-book .pp-aurora span {
+  opacity: 0.5 !important;
+}
+/* 题目卡：双界栏内嵌线 → 现代卡片（圆角 + 描边 + 静置投影） */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pack-play.theme-book.theme-book .qt {
+  border: 1px solid var(--paper-400) !important;
+  border-radius: var(--r-lg) !important;
+  background: var(--paper-50) !important;
+  box-shadow: var(--shadow-1) !important;
+}
+/* 选项：虚线下划线 → 圆角选项条，hover/选中/对错各有反馈 */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pack-play.theme-book.theme-book .qt-option {
+  border: 1px solid transparent !important;
+  border-bottom: 1px solid transparent !important;
+  border-radius: var(--r-sm) !important;
+  background: var(--paper-100) !important;
+  padding: 11px 14px !important;
+  margin-bottom: 6px !important;
+  transition: background var(--dur-1) var(--ease-std), border-color var(--dur-1) var(--ease-std),
+    box-shadow var(--dur-1) var(--ease-std), transform var(--dur-1) var(--ease-std) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pack-play.theme-book.theme-book .qt-option:hover:not(:disabled) {
+  background: var(--brand-soft) !important;
+  border-color: rgba(var(--brand-rgb), 0.35) !important;
+  transform: translateX(2px) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pack-play.theme-book.theme-book .qt-option.selected {
+  background: var(--brand-soft) !important;
+  border-color: var(--brand) !important;
+  box-shadow: 0 0 0 3px rgba(var(--brand-rgb), 0.12) !important;
+  color: var(--ink-900) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pack-play.theme-book.theme-book .qt-option.ok {
+  background: var(--ok-soft) !important;
+  border-color: var(--ok) !important;
+  color: var(--ok) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pack-play.theme-book.theme-book .qt-option.bad {
+  background: var(--danger-soft) !important;
+  border-color: var(--danger) !important;
+  color: var(--danger) !important;
+}
+/* 选项字母徽记：斜体衬线方框 → 圆形色片 */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pack-play.theme-book.theme-book .qt-option > span:first-child,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pack-play.theme-book.theme-book .qt-option::before {
+  background: var(--paper-50) !important;
+  border: 1px solid var(--paper-400) !important;
+  border-radius: var(--r-pill) !important;
+  color: var(--brand) !important;
+  font-family: var(--font-sans) !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pack-play.theme-book.theme-book .qt-option.selected > span:first-child,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pack-play.theme-book.theme-book .qt-option.selected::before {
+  background: var(--brand) !important;
+  border-color: var(--brand) !important;
+  color: #ffffff !important;
+}
+/* 左侧任务 / 阶段页签：下划线页签 → 药丸页签 */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pack-play.theme-book.theme-book .pp-tab,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pack-play.theme-book.theme-book .pp-stage-tab {
+  border-radius: var(--r-sm) !important;
+  border-bottom: none !important;
+  padding: 6px 12px !important;
+  transition: background var(--dur-1) var(--ease-std), color var(--dur-1) var(--ease-std) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pack-play.theme-book.theme-book .pp-tab.on,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pack-play.theme-book.theme-book .pp-stage-tab.active {
+  background: var(--brand-soft) !important;
+  color: var(--brand-deep) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pack-play.theme-book.theme-book .pp-tab:hover,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pack-play.theme-book.theme-book .pp-stage-tab:hover {
+  background: var(--paper-100) !important;
+  color: var(--brand) !important;
+}
+/* 左右栏 / 页头：卡片化 + 静置投影 */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pack-play.theme-book.theme-book .pp-side {
+  box-shadow: var(--shadow-1) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pack-play.theme-book.theme-book :is(.pp-head, .pp-topbar) {
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05) !important;
+}
+/* 5C 匹配卡 / 关卡芯片：去掉纸感重边 */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pack-play.theme-book.theme-book .pp-match-card {
+  border-radius: var(--r-md) !important;
+  box-shadow: var(--shadow-1) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pack-play.theme-book.theme-book .pp-level-chip {
+  border-radius: var(--r-sm) !important;
+  transition: transform var(--dur-1) var(--ease-std), box-shadow var(--dur-1) var(--ease-std),
+    border-color var(--dur-1) var(--ease-std) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pack-play.theme-book.theme-book .pp-level-chip:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-2) !important;
+}
+
+/* ============================================================
+   10 · 教师端工作台：面板海拔 + 按钮反馈（对抗 scoped !important）
+   ============================================================ */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .theme-book.theme-book :is(
+  .st-side, .lv-side, .rv-card, .db-card, .lv-q, .lv-match-card, .lv-report-row, .lv-add-row, .lv-inline
+) {
+  border-radius: var(--r-md) !important;
+  box-shadow: var(--shadow-1) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .theme-book.theme-book :is(
+  .st-btn, .lv-btn, .rv-btn, .db-btn, .lv-type-btn, .lv-plus
+) {
+  border-radius: var(--r-sm) !important;
+  transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .theme-book.theme-book :is(
+  .st-btn, .lv-btn, .rv-btn, .db-btn, .lv-type-btn, .lv-plus
+):hover:not(:disabled) {
+  transform: translateY(-1px) !important;
+  box-shadow: var(--shadow-2) !important;
+  border-color: var(--brand) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .theme-book.theme-book :is(.st-primary, .lv-primary, .rv-primary) {
+  box-shadow: 0 1px 2px rgba(var(--brand-rgb), 0.24) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .theme-book.theme-book :is(.st-primary, .lv-primary, .rv-primary):hover:not(:disabled) {
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-brand, 0 8px 20px rgba(var(--brand-rgb), 0.28)) !important;
+}
+
+/* ============================================================
+   11 · 门户：登录卡上浮 + 品牌印记微光
+   ============================================================ */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pt-card {
+  border-radius: var(--r-lg) !important;
+  box-shadow: var(--shadow-3) !important;
+  transition: transform var(--dur-3) var(--ease-out), box-shadow var(--dur-3) var(--ease-out);
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pt-mark {
+  background: linear-gradient(135deg, var(--brand), var(--accent)) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: var(--shadow-brand, 0 8px 20px rgba(var(--brand-rgb), 0.28)) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pt-feat-icon {
+  border-radius: var(--r-sm) !important;
+  transition: transform var(--dur-2) var(--ease-pop), box-shadow var(--dur-2) var(--ease-out);
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pt-feats li:hover .pt-feat-icon {
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: var(--shadow-2);
+}
+
+/* ============================================================
+   12 · 滚动条 / 选中 / 焦点：跟随新主色
+   ============================================================ */
+body[data-theme='book'] ::-webkit-scrollbar-thumb {
+  background: var(--paper-500);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+body[data-theme='book'] ::-webkit-scrollbar-thumb:hover { background: var(--ink-400); background-clip: padding-box; }
+body[data-theme='book'] ::selection { background: rgba(79, 70, 229, 0.18); }
+
+/* ============================================================
+   13 · 行列表（教师课程列表 / 学生选课列表）：统一 hover 反馈
+   ============================================================ */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .rows .row:hover {
+  background: rgba(var(--brand-rgb), 0.055) !important;
+  box-shadow: inset 3px 0 0 var(--brand);
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .row-go {
+  color: var(--brand) !important;
+  font-weight: 600;
+}
+
+/* ============================================================
+   14 · 排行榜矩阵表：容器卡片化 + 行悬浮 + 名次徽记
+   ============================================================ */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .leaderboard-root .table-wrap {
+  border: 1px solid var(--paper-400) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: var(--shadow-1) !important;
+  background: var(--paper-50) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .leaderboard-root .topbar {
+  border-radius: var(--r-md) !important;
+  box-shadow: var(--shadow-1) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .leaderboard-root .tabs button {
+  border-radius: var(--r-sm) !important;
+  transition: background var(--dur-1) var(--ease-std), color var(--dur-1) var(--ease-std) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) table.leaderboard-table .user-row {
+  transition: background var(--dur-1) var(--ease-std);
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) table.leaderboard-table .user-row:hover {
+  background: rgba(var(--brand-rgb), 0.07) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .rank-badge {
+  border-radius: var(--r-pill) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .rank-badge.top {
+  background: linear-gradient(135deg, var(--brand), var(--accent)) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(var(--brand-rgb), 0.35);
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .leaderboard-table .avatar {
+  border-radius: var(--r-pill) !important;
+  background: var(--brand-soft) !important;
+  color: var(--brand-deep) !important;
+}
+
+/* ============================================================
+   13 · 无障碍：偏好减少动效时关掉装饰动画与位移
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-aurora span { animation: none !important; }
+  body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) :is(button, .row, .th-card, .cp-card, .qt-option) {
+    transition: none !important;
+  }
+  body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) :is(button, .th-card, .cp-card, .qt-option):hover {
+    transform: none !important;
+  }
+}

@@ -1,0 +1,344 @@
+/**
+ * 老师端主题：新拟物（soft / neumorphism）。
+ *
+ * 目标：长时间编辑不刺眼，卡片靠"凹凸"而非边框分层。
+ * 关键约束：所有可见面同色（#e8edf2），只靠双向阴影区分层级 —— 所以覆盖重点是
+ * background / border / box-shadow 三件套。
+ * 特异性用双类 `.theme-soft.theme-soft`（0,3,0），高于 scoped 的 `.x[data-v-*]`（0,2,0）。
+ */
+
+.theme-soft.theme-soft {
+  --soft-bg: #e8edf2;
+  --soft-bg-deep: #e2e8ee;
+  --soft-ink: #3f4c5a;
+  --soft-ink-2: #64748b;
+  --soft-ink-3: #94a3b8;
+  --soft-accent: #4f46e5;
+  --soft-accent-2: #818cf8;
+  --soft-up: -4px -4px 9px #ffffff, 4px 4px 9px #c5d0dc;
+  --soft-down: inset -3px -3px 7px #ffffff, inset 3px 3px 7px #c5d0dc;
+
+  background: var(--soft-bg) !important;
+  color: var(--soft-ink);
+}
+
+/* ---------- 顶栏 ---------- */
+.theme-soft.theme-soft .st-head,
+.theme-soft.theme-soft .lv-head,
+.theme-soft.theme-soft .rv-head,
+.theme-soft.theme-soft .db-head {
+  background: var(--soft-bg);
+  border-bottom: none;
+  box-shadow: 0 3px 8px rgba(197, 208, 220, 0.55);
+}
+.theme-soft.theme-soft .st-course,
+.theme-soft.theme-soft .lv-course,
+.theme-soft.theme-soft .rv-course,
+.theme-soft.theme-soft .db-course {
+  color: var(--soft-ink);
+}
+.theme-soft.theme-soft .st-sub,
+.theme-soft.theme-soft .lv-sub,
+.theme-soft.theme-soft .rv-sub,
+.theme-soft.theme-soft .db-sub { color: var(--soft-ink-2); }
+
+/* ---------- 左栏 / 侧栏 / 卡片 ---------- */
+.theme-soft.theme-soft .st-side,
+.theme-soft.theme-soft .lv-side,
+.theme-soft.theme-soft .rv-card,
+.theme-soft.theme-soft .db-card,
+.theme-soft.theme-soft .lv-q {
+  background: var(--soft-bg) !important;
+  border: none !important;
+  border-radius: 16px !important;
+  box-shadow: var(--soft-up) !important;
+}
+
+/* 卡片内的浅色块也统一到同色系 */
+.theme-soft.theme-soft .lv-q-head,
+.theme-soft.theme-soft .rv-card-head,
+.theme-soft.theme-soft .rv-card-body,
+.theme-soft.theme-soft .lv-inline,
+.theme-soft.theme-soft .lv-match-card,
+.theme-soft.theme-soft .lv-report-row,
+.theme-soft.theme-soft .lv-add-row {
+  background: var(--soft-bg) !important;
+  border-color: rgba(148, 163, 184, 0.25) !important;
+}
+.theme-soft.theme-soft .lv-q-head,
+.theme-soft.theme-soft .rv-card-head {
+  border-bottom: none !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 4px rgba(197, 208, 220, 0.35);
+}
+
+/* ---------- 按钮 ---------- */
+.theme-soft.theme-soft .st-btn,
+.theme-soft.theme-soft .lv-btn,
+.theme-soft.theme-soft .rv-btn,
+.theme-soft.theme-soft .db-btn,
+.theme-soft.theme-soft .lv-type-btn,
+.theme-soft.theme-soft .lv-level-chip,
+.theme-soft.theme-soft .lv-side-tab,
+.theme-soft.theme-soft .lv-tab {
+  background: var(--soft-bg) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  color: var(--soft-ink-2) !important;
+  box-shadow: var(--soft-up) !important;
+  transition: box-shadow 0.15s, color 0.15s, transform 0.1s;
+}
+.theme-soft.theme-soft .st-btn:hover,
+.theme-soft.theme-soft .lv-btn:hover,
+.theme-soft.theme-soft .rv-btn:hover,
+.theme-soft.theme-soft .db-btn:hover,
+.theme-soft.theme-soft .lv-type-btn:hover {
+  box-shadow: -2px -2px 5px #ffffff, 2px 2px 5px #c5d0dc !important;
+  color: var(--soft-accent) !important;
+}
+.theme-soft.theme-soft .st-btn:active,
+.theme-soft.theme-soft .lv-btn:active,
+.theme-soft.theme-soft .rv-btn:active {
+  box-shadow: var(--soft-down) !important;
+}
+
+/* 主按钮：不靠颜色面积，靠"压下去"的强调 */
+.theme-soft.theme-soft .st-primary,
+.theme-soft.theme-soft .lv-primary,
+.theme-soft.theme-soft .rv-primary {
+  background: linear-gradient(145deg, #f0f4f8, #dfe6ed) !important;
+  color: var(--soft-accent) !important;
+  border: none !important;
+  font-weight: 600;
+  box-shadow: -4px -4px 10px #ffffff, 4px 4px 10px #c5d0dc !important;
+}
+.theme-soft.theme-soft .st-primary:disabled,
+.theme-soft.theme-soft .lv-primary:disabled {
+  color: var(--soft-ink-3) !important;
+  box-shadow: var(--soft-down) !important;
+}
+
+/* 选中态：内凹 */
+.theme-soft.theme-soft .lv-side-tab.on,
+.theme-soft.theme-soft .lv-tab.on,
+.theme-soft.theme-soft .lv-level-chip.on,
+.theme-soft.theme-soft .lv-task.on {
+  box-shadow: var(--soft-down) !important;
+  color: var(--soft-accent) !important;
+  background: var(--soft-bg) !important;
+  border: none !important;
+}
+
+/* ---------- 输入类：内凹 ---------- */
+.theme-soft.theme-soft .st-input,
+.theme-soft.theme-soft .lv-input,
+.theme-soft.theme-soft .lv-textarea,
+.theme-soft.theme-soft .rv-input,
+.theme-soft.theme-soft .if-input {
+  background: var(--soft-bg) !important;
+  border: none !important;
+  border-radius: 10px !important;
+  box-shadow: var(--soft-down) !important;
+  color: var(--soft-ink) !important;
+}
+.theme-soft.theme-soft .st-input:focus,
+.theme-soft.theme-soft .lv-input:focus,
+.theme-soft.theme-soft .lv-textarea:focus,
+.theme-soft.theme-soft .if-input:focus {
+  box-shadow: var(--soft-down), 0 0 0 2px rgba(129, 140, 248, 0.35) !important;
+}
+
+/* ---------- 图谱节点 ---------- */
+.theme-soft.theme-soft .st-canvas {
+  background: var(--soft-bg);
+  background-image: none;
+}
+.theme-soft.theme-soft .st-node {
+  background: var(--soft-bg) !important;
+  border: none !important;
+  border-radius: 14px !important;
+  box-shadow: var(--soft-up) !important;
+  color: var(--soft-ink) !important;
+}
+.theme-soft.theme-soft .st-node.on {
+  box-shadow: var(--soft-down), 0 0 0 2px rgba(129, 140, 248, 0.4) !important;
+}
+.theme-soft.theme-soft .st-center {
+  background: linear-gradient(145deg, #eef2f7, #dde4ec) !important;
+  color: var(--soft-accent) !important;
+  box-shadow: -6px -6px 14px #ffffff, 6px 6px 14px #c5d0dc !important;
+  border-radius: 18px !important;
+}
+.theme-soft.theme-soft .st-center-add {
+  background: var(--soft-bg) !important;
+  color: var(--soft-accent) !important;
+  border: none !important;
+  box-shadow: var(--soft-up) !important;
+}
+.theme-soft.theme-soft .st-link { stroke: #c2cfdb; }
+.theme-soft.theme-soft .st-link.d2 { stroke: #d2dce6; }
+
+/* ---------- 进度条 / 徽章 ---------- */
+.theme-soft.theme-soft [class*="-bar"] {
+  background: var(--soft-bg-deep) !important;
+  box-shadow: inset 1px 1px 3px #c5d0dc !important;
+}
+.theme-soft.theme-soft [class*="-bar"] i {
+  background: linear-gradient(90deg, #a5b4fc, #818cf8) !important;
+}
+
+/* ---------- 其他零散面 ---------- */
+.theme-soft.theme-soft .lv-modal,
+.theme-soft.theme-soft .st-modal,
+.theme-soft.theme-soft .rv-modal {
+  background: var(--soft-bg) !important;
+  border: none !important;
+  border-radius: 20px !important;
+  box-shadow: -8px -8px 20px #ffffff, 8px 8px 20px #c5d0dc !important;
+}
+.theme-soft.theme-soft .lv-mask,
+.theme-soft.theme-soft .st-mask {
+  background: rgba(200, 210, 220, 0.55) !important;
+  backdrop-filter: blur(4px);
+}
+
+
+/* 直接覆写各页面自己的局部变量，一站换色 */
+.theme-soft.theme-soft .st-page,
+.theme-soft.theme-soft .lv-page,
+.theme-soft.theme-soft .rv-page,
+.theme-soft.theme-soft .db-page {
+  --ink: #3f4c5a;
+  --line: #cfdae4;
+  --brand: #4f46e5;
+  --brand2: #818cf8;
+  /* 题目渲染器的字面量已变量化，这里统一成靛蓝系 */
+  --pp-green-rgb: 79, 70, 229;
+  --pp-gold-rgb: 180, 83, 9;
+  --pp-red-rgb: 163, 45, 45;
+}
+
+/* 题目预览区：让题型渲染也跟随新拟物，不然蓝色主色里混着绿色很跳 */
+.theme-soft.theme-soft .qt {
+  background: var(--soft-bg) !important;
+  border: none !important;
+}
+.theme-soft.theme-soft .qt-option {
+  background: var(--soft-bg) !important;
+  border: none !important;
+  border-radius: 10px !important;
+  box-shadow: var(--soft-up) !important;
+  color: var(--soft-ink-2) !important;
+}
+.theme-soft.theme-soft .qt-option.selected {
+  box-shadow: var(--soft-down) !important;
+  color: var(--soft-accent) !important;
+  background: var(--soft-bg) !important;
+}
+.theme-soft.theme-soft .qt-option.ok { color: #3b6d11 !important; }
+.theme-soft.theme-soft .qt-option.bad { color: #a32d2d !important; }
+.theme-soft.theme-soft .qt-stem { color: var(--soft-ink) !important; }
+.theme-soft.theme-soft .qt-title,
+.theme-soft.theme-soft .qt-points { color: var(--soft-ink-2) !important; }
+.theme-soft.theme-soft .qt-points {
+  background: var(--soft-bg) !important;
+  border: none !important;
+  box-shadow: var(--soft-up) !important;
+  border-radius: 8px !important;
+}
+
+/* 选项字母与判定按钮：去掉绿色，融进新拟物 */
+.theme-soft.theme-soft .qt-option > span:first-child {
+  background: var(--soft-bg) !important;
+  border: none !important;
+  box-shadow: var(--soft-up) !important;
+  border-radius: 7px !important;
+  color: var(--soft-accent) !important;
+}
+.theme-soft.theme-soft .qt-option.selected > span:first-child {
+  box-shadow: var(--soft-down) !important;
+}
+.theme-soft.theme-soft .qt-verdict button,
+.theme-soft.theme-soft .qt-submit,
+.theme-soft.theme-soft button[class*="submit"] {
+  background: var(--soft-bg) !important;
+  border: none !important;
+  border-radius: 10px !important;
+  box-shadow: var(--soft-up) !important;
+  color: var(--soft-ink-2) !important;
+}
+.theme-soft.theme-soft .qt-verdict button:hover {
+  box-shadow: var(--soft-down) !important;
+  color: var(--soft-accent) !important;
+}
+
+/* 提交按钮：新拟物凸起 */
+.theme-soft.theme-soft .qt-btn {
+  background: var(--soft-bg) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  box-shadow: var(--soft-up) !important;
+  color: var(--soft-accent) !important;
+  font-weight: 600;
+}
+.theme-soft.theme-soft .qt-btn:active { box-shadow: var(--soft-down) !important; }
+.theme-soft.theme-soft .qt-btn:disabled {
+  color: var(--soft-ink-3) !important;
+  box-shadow: var(--soft-down) !important;
+}
+.theme-soft.theme-soft .qt-btn-ghost {
+  background: var(--soft-bg) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  box-shadow: var(--soft-up) !important;
+  color: var(--soft-ink-2) !important;
+}
+
+/* 排行前三：从青绿改成靛蓝 */
+.theme-soft.theme-soft .db-rank li.top { background: rgba(79, 70, 229, 0.07) !important; }
+.theme-soft.theme-soft .db-rank li.top .db-rank-no {
+  background: var(--soft-accent) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+.theme-soft.theme-soft .db-rank-score { color: var(--soft-accent) !important; }
+.theme-soft.theme-soft .db-rank-no { box-shadow: var(--soft-up); }
+
+/* 5C 达标率里的绿色/青色文字统一到靛蓝 */
+.theme-soft.theme-soft .db-out-rate.hi,
+.theme-soft.theme-soft .db-out-avg { color: var(--soft-accent) !important; }
+.theme-soft.theme-soft .db-out-avg { background: rgba(79, 70, 229, 0.1) !important; }
+.theme-soft.theme-soft .db-out-bar i.hi { background: linear-gradient(90deg, #c7d2fe, #818cf8) !important; }
+.theme-soft.theme-soft .db-out-bar i.mid { background: linear-gradient(90deg, #fde68a, #f59e0b) !important; }
+.theme-soft.theme-soft .db-out-bar i.low { background: linear-gradient(90deg, #dbe3ec, #a8b9c9) !important; }
+.theme-soft.theme-soft .db-legend b,
+.theme-soft.theme-soft .db-legend-bar i { color: var(--soft-accent) !important; }
+.theme-soft.theme-soft .db-legend-bar i { background: linear-gradient(90deg, #c7d2fe, #818cf8) !important; }
+.theme-soft.theme-soft .db-shape { fill: rgba(129, 140, 248, 0.3) !important; stroke: #4f46e5 !important; }
+.theme-soft.theme-soft .db-shape-student { fill: rgba(79, 70, 229, 0.16) !important; stroke: #3730a3 !important; }
+.theme-soft.theme-soft .db-item-bar i { background: linear-gradient(90deg, #c7d2fe, #818cf8) !important; }
+.theme-soft.theme-soft .db-item-rate { color: var(--soft-accent) !important; }
+.theme-soft.theme-soft .db-prog-bar i { background: linear-gradient(90deg, #c7d2fe, #818cf8) !important; }
+.theme-soft.theme-soft .db-rank li.top .db-rank-name { color: var(--soft-accent) !important; }
+
+/* 向导条已完成状态的连接线与圆点 */
+.theme-soft.theme-soft .fs-line.lit { background: #a5b4fc !important; }
+.theme-soft.theme-soft .fs-item.done .fs-dot {
+  background: var(--soft-accent) !important;
+  border-color: var(--soft-accent) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+.theme-soft.theme-soft .fs-item.done .fs-label { color: var(--soft-accent) !important; }
+.theme-soft.theme-soft .fs-item.on .fs-link {
+  background: linear-gradient(145deg, #eef2f8, #dde4ec) !important;
+  color: var(--soft-accent) !important;
+  box-shadow: var(--soft-down);
+}
+.theme-soft.theme-soft .fs-item.on .fs-dot {
+  background: var(--soft-bg) !important;
+  color: var(--soft-accent) !important;
+  border: none !important;
+  box-shadow: var(--soft-up);
+}
+.theme-soft.theme-soft .fs-item.on .fs-hint { color: var(--soft-ink-2) !important; }
+.theme-soft.theme-soft .fs-bar { background: var(--soft-bg) !important; border-bottom: none !important; }

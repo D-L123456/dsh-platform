@@ -1,0 +1,35 @@
+<<<CONTENT>>>
+## 本节要解决的问题
+在数据库管理过程中，我们经常需要了解数据库对象的结构信息、约束条件和索引情况。本节将介绍如何通过系统表和information_schema来查询这些元数据，并探讨如何利用元数据进行数据质量检查。
+
+## 系统表与information_schema
+现代数据库系统通过系统表（System Tables）和information_schema视图来存储和提供数据库的元数据信息。系统表是数据库内部使用的表，记录了数据库对象、用户权限、约束等系统级信息。information_schema则是一组标准化的视图，提供了跨数据库平台的统一元数据查询接口，使开发者能够以一致的方式访问数据库结构信息。
+
+## 查看表结构、约束与索引
+通过查询information_schema中的特定视图，我们可以获取表的详细结构信息。COLUMNS视图提供了所有表的列信息，包括列名、数据类型、是否允许空值等。TABLE_CONSTRAINTS和KEY_COLUMN_USAGE视图展示了表上的主键、外键等约束信息。而STATISTICS视图则包含了索引的相关信息，如索引名称、索引类型和索引字段。
+
+## 元数据驱动的数据质量检查
+利用元数据可以进行自动化的数据质量检查。例如，通过查询列的数据类型和长度约束，可以验证数据是否符合定义规范；通过检查外键约束，可以确保数据的引用完整性。这种基于元数据的检查能够在数据入库前或运行时自动发现问题，提高数据质量。
+
+## 代码示例
+以下SQL语句查询指定表的列信息：
+
+```sql
+SELECT COLUMN_NAME, DATA_TYPE, IS_NULLABLE, CHARACTER_MAXIMUM_LENGTH
+FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_NAME = 'students';
+```
+
+该查询从COLUMNS视图中选择指定表（'students'）的列名、数据类型、是否允许空值和字符最大长度字段，帮助开发者快速了解表结构。
+
+## 易错点
+1. 混淆系统表和information_schema视图的用途：系统表是数据库内部实现相关的，而information_schema提供了标准化的访问方式
+2. 忽略不同数据库系统对information_schema的实现差异，可能导致查询语句不可移植
+3. 未考虑权限问题，普通用户可能无法访问某些系统表或视图
+
+## 本节小结
+本节介绍了通过系统表和information_schema查询数据库元数据的方法，包括查看表结构、约束和索引信息。我们还探讨了如何利用元数据进行数据质量检查，并通过具体示例演示了如何查询表结构信息。掌握这些元数据查询技术对数据库开发和管理具有重要意义。
+
+<<<QUIZ>>>
+Q|choice|在标准SQL中，查询数据库表结构信息最推荐使用哪种方式？|直接查询系统表|使用information_schema视图|查看数据库日志文件|分析存储过程|1|information_schema提供了标准化的元数据访问接口
+Q|judge|information_schema视图在所有关系型数据库系统中的实现完全一致|false|不同数据库系统对information_schema的实现存在差异

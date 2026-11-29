@@ -1,0 +1,698 @@
+{
+  "count": 12,
+  "types": [
+    {
+      "id": "choice",
+      "label": "单选题",
+      "icon": "🔘",
+      "category": "objective",
+      "description": "从若干选项中选出一个正确答案",
+      "editor_schema": {
+        "type": "object",
+        "required": [
+          "stem",
+          "options",
+          "answer"
+        ],
+        "properties": {
+          "stem": {
+            "type": "string",
+            "title": "题干",
+            "format": "textarea"
+          },
+          "options": {
+            "type": "array",
+            "title": "选项",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2
+          },
+          "answer": {
+            "type": "integer",
+            "title": "正确选项序号（从 0 开始）",
+            "minimum": 0
+          },
+          "explain": {
+            "type": "string",
+            "title": "解析",
+            "format": "textarea"
+          },
+          "difficulty": {
+            "type": "integer",
+            "title": "难度 1-5",
+            "minimum": 1,
+            "maximum": 5,
+            "default": 3
+          }
+        }
+      },
+      "renderer": "choice",
+      "needs_runtime": false
+    },
+    {
+      "id": "fill_blank",
+      "label": "填空题",
+      "icon": "✏️",
+      "category": "objective",
+      "description": "填写文本答案，支持多空、多答案、正则与部分分",
+      "editor_schema": {
+        "type": "object",
+        "required": [
+          "stem",
+          "blanks"
+        ],
+        "properties": {
+          "stem": {
+            "type": "string",
+            "title": "题干（用 {{1}} {{2}} 标记空位）",
+            "format": "textarea"
+          },
+          "blanks": {
+            "type": "array",
+            "title": "各空答案",
+            "items": {
+              "type": "object",
+              "properties": {
+                "accept": {
+                  "type": "array",
+                  "title": "可接受答案",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "regex": {
+                  "type": "string",
+                  "title": "正则（可选，优先于 accept）"
+                },
+                "case_sensitive": {
+                  "type": "boolean",
+                  "title": "区分大小写",
+                  "default": false
+                }
+              }
+            }
+          },
+          "explain": {
+            "type": "string",
+            "title": "解析",
+            "format": "textarea"
+          }
+        }
+      },
+      "renderer": "fill_blank",
+      "needs_runtime": false
+    },
+    {
+      "id": "judge",
+      "label": "判断题",
+      "icon": "⚖️",
+      "category": "objective",
+      "description": "判断陈述是否正确",
+      "editor_schema": {
+        "type": "object",
+        "required": [
+          "stem",
+          "answer"
+        ],
+        "properties": {
+          "stem": {
+            "type": "string",
+            "title": "陈述",
+            "format": "textarea"
+          },
+          "answer": {
+            "type": "boolean",
+            "title": "正确答案（对/错）"
+          },
+          "explain": {
+            "type": "string",
+            "title": "解析",
+            "format": "textarea"
+          }
+        }
+      },
+      "renderer": "judge",
+      "needs_runtime": false
+    },
+    {
+      "id": "multi_choice",
+      "label": "多选题",
+      "icon": "☑️",
+      "category": "objective",
+      "description": "选出所有正确选项，支持部分分",
+      "editor_schema": {
+        "type": "object",
+        "required": [
+          "stem",
+          "options",
+          "answers"
+        ],
+        "properties": {
+          "stem": {
+            "type": "string",
+            "title": "题干",
+            "format": "textarea"
+          },
+          "options": {
+            "type": "array",
+            "title": "选项",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2
+          },
+          "answers": {
+            "type": "array",
+            "title": "正确选项序号集合",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "explain": {
+            "type": "string",
+            "title": "解析",
+            "format": "textarea"
+          },
+          "partial_credit": {
+            "type": "boolean",
+            "title": "启用部分分",
+            "default": true
+          }
+        }
+      },
+      "renderer": "multi_choice",
+      "needs_runtime": false
+    },
+    {
+      "id": "sql_guide",
+      "label": "引导式 SQL 补全",
+      "icon": "🧩",
+      "category": "objective",
+      "description": "给出业务背景与部分代码，学生补全缺失片段",
+      "editor_schema": {
+        "type": "object",
+        "required": [
+          "task_title",
+          "guide",
+          "answers"
+        ],
+        "properties": {
+          "task_title": {
+            "type": "string",
+            "title": "阶段标题"
+          },
+          "guide": {
+            "type": "array",
+            "title": "脚手架（每行一条，含业务背景与'请补充'提示）",
+            "items": {
+              "type": "string",
+              "format": "textarea"
+            }
+          },
+          "answers": {
+            "type": "array",
+            "title": "可接受答案（按行，多条=多行脚本）",
+            "items": {
+              "type": "string",
+              "format": "textarea"
+            }
+          },
+          "match_mode": {
+            "type": "string",
+            "title": "比对方式",
+            "enum": [
+              "normalized",
+              "exact",
+              "keywords",
+              "contains"
+            ],
+            "default": "normalized"
+          },
+          "required_keywords": {
+            "type": "array",
+            "title": "必须包含的关键字",
+            "items": {
+              "type": "string"
+            }
+          },
+          "forbidden_keywords": {
+            "type": "array",
+            "title": "禁止出现的关键字",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "renderer": "sql_guide",
+      "needs_runtime": false
+    },
+    {
+      "id": "fix_bug",
+      "label": "错误修复题",
+      "icon": "🔧",
+      "category": "interactive",
+      "description": "代码/方案中有若干处错误，为每处选择正确的修复方式",
+      "editor_schema": {
+        "type": "object",
+        "required": [
+          "stem",
+          "bugs"
+        ],
+        "properties": {
+          "stem": {
+            "type": "string",
+            "title": "题目说明",
+            "format": "textarea"
+          },
+          "code": {
+            "type": "string",
+            "title": "待修复的代码/方案",
+            "format": "code"
+          },
+          "bugs": {
+            "type": "array",
+            "title": "错误点",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "desc",
+                "options",
+                "answer"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "title": "编号"
+                },
+                "desc": {
+                  "type": "string",
+                  "title": "错误描述"
+                },
+                "line": {
+                  "type": "integer",
+                  "title": "行号（可选）"
+                },
+                "options": {
+                  "type": "array",
+                  "title": "修复选项",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "answer": {
+                  "type": "integer",
+                  "title": "正确选项序号"
+                }
+              }
+            }
+          },
+          "explain": {
+            "type": "string",
+            "title": "整体解析",
+            "format": "textarea"
+          }
+        }
+      },
+      "renderer": "fix_bug",
+      "needs_runtime": false
+    },
+    {
+      "id": "line_match",
+      "label": "连线题",
+      "icon": "🔗",
+      "category": "interactive",
+      "description": "将左栏与右栏配对",
+      "editor_schema": {
+        "type": "object",
+        "required": [
+          "stem",
+          "pairs"
+        ],
+        "properties": {
+          "stem": {
+            "type": "string",
+            "title": "题目说明",
+            "format": "textarea"
+          },
+          "pairs": {
+            "type": "array",
+            "title": "正确配对",
+            "items": {
+              "type": "object",
+              "required": [
+                "left",
+                "right"
+              ],
+              "properties": {
+                "left": {
+                  "type": "string",
+                  "title": "左项"
+                },
+                "right": {
+                  "type": "string",
+                  "title": "右项"
+                }
+              }
+            }
+          }
+        }
+      },
+      "renderer": "line_match",
+      "needs_runtime": false
+    },
+    {
+      "id": "order",
+      "label": "排序题",
+      "icon": "🔢",
+      "category": "interactive",
+      "description": "将条目排成正确顺序（如执行步骤、流程）",
+      "editor_schema": {
+        "type": "object",
+        "required": [
+          "stem",
+          "items"
+        ],
+        "properties": {
+          "stem": {
+            "type": "string",
+            "title": "题目说明",
+            "format": "textarea"
+          },
+          "items": {
+            "type": "array",
+            "title": "按正确顺序排列的条目",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "renderer": "order",
+      "needs_runtime": false
+    },
+    {
+      "id": "table_design",
+      "label": "表结构设计题",
+      "icon": "🧱",
+      "category": "structure",
+      "description": "拖拽/填写设计数据表结构，断言列名、类型、约束",
+      "editor_schema": {
+        "type": "object",
+        "required": [
+          "stem",
+          "expected_columns"
+        ],
+        "properties": {
+          "stem": {
+            "type": "string",
+            "title": "设计需求",
+            "format": "textarea"
+          },
+          "background": {
+            "type": "string",
+            "title": "业务背景",
+            "format": "textarea"
+          },
+          "table_name": {
+            "type": "string",
+            "title": "表名"
+          },
+          "expected_columns": {
+            "type": "array",
+            "title": "期望列",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "type"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "title": "列名"
+                },
+                "type": {
+                  "type": "string",
+                  "title": "类型"
+                },
+                "nullable": {
+                  "type": "boolean",
+                  "title": "可空",
+                  "default": true
+                },
+                "pk": {
+                  "type": "boolean",
+                  "title": "主键",
+                  "default": false
+                },
+                "default": {
+                  "type": "string",
+                  "title": "默认值"
+                },
+                "check": {
+                  "type": "string",
+                  "title": "检查约束"
+                }
+              }
+            }
+          },
+          "strict_type": {
+            "type": "boolean",
+            "title": "严格匹配类型",
+            "default": false
+          }
+        }
+      },
+      "renderer": "table_design",
+      "needs_runtime": false
+    },
+    {
+      "id": "code_run",
+      "label": "编程题",
+      "icon": "💻",
+      "category": "lab",
+      "description": "在沙箱运行代码，按测试用例判分",
+      "editor_schema": {
+        "type": "object",
+        "required": [
+          "stem",
+          "language"
+        ],
+        "properties": {
+          "stem": {
+            "type": "string",
+            "title": "题目描述",
+            "format": "textarea"
+          },
+          "background": {
+            "type": "string",
+            "title": "背景故事",
+            "format": "textarea"
+          },
+          "language": {
+            "type": "string",
+            "title": "语言",
+            "enum": [
+              "python",
+              "javascript",
+              "java",
+              "cpp",
+              "c",
+              "go",
+              "sql"
+            ]
+          },
+          "scaffold": {
+            "type": "string",
+            "title": "初始代码",
+            "format": "code"
+          },
+          "solution": {
+            "type": "string",
+            "title": "参考解法",
+            "format": "code"
+          },
+          "testcases": {
+            "type": "array",
+            "title": "测试用例",
+            "items": {
+              "type": "object",
+              "properties": {
+                "stdin": {
+                  "type": "string",
+                  "title": "输入"
+                },
+                "expected_stdout": {
+                  "type": "string",
+                  "title": "期望输出"
+                },
+                "hidden": {
+                  "type": "boolean",
+                  "title": "隐藏用例",
+                  "default": false
+                },
+                "weight": {
+                  "type": "number",
+                  "title": "权重",
+                  "default": 1
+                }
+              }
+            }
+          },
+          "time_limit_ms": {
+            "type": "integer",
+            "title": "时间限制(ms)",
+            "default": 5000
+          },
+          "env_id": {
+            "type": "string",
+            "title": "运行环境模板"
+          }
+        }
+      },
+      "renderer": "code_run",
+      "needs_runtime": true
+    },
+    {
+      "id": "sql_exec",
+      "label": "SQL 实验题",
+      "icon": "🗄️",
+      "category": "lab",
+      "description": "在沙箱数据库执行 SQL，并与期望结果集比对",
+      "editor_schema": {
+        "type": "object",
+        "required": [
+          "stem"
+        ],
+        "properties": {
+          "stem": {
+            "type": "string",
+            "title": "任务描述",
+            "format": "textarea"
+          },
+          "background": {
+            "type": "string",
+            "title": "业务背景",
+            "format": "textarea"
+          },
+          "scaffold": {
+            "type": "string",
+            "title": "初始代码脚手架",
+            "format": "code",
+            "language": "sql"
+          },
+          "expected_sql": {
+            "type": "string",
+            "title": "参考答案 SQL",
+            "format": "code",
+            "language": "sql"
+          },
+          "assert_mode": {
+            "type": "string",
+            "title": "判定方式",
+            "enum": [
+              "result_set",
+              "sql_equivalent",
+              "no_error",
+              "schema_check"
+            ],
+            "default": "result_set"
+          },
+          "expected_rows": {
+            "type": "array",
+            "title": "期望结果集（result_set 模式）",
+            "items": {
+              "type": "array"
+            }
+          },
+          "expected_columns": {
+            "type": "array",
+            "title": "期望列名",
+            "items": {
+              "type": "string"
+            }
+          },
+          "schema_assert": {
+            "type": "object",
+            "title": "结构断言（schema_check 模式）"
+          },
+          "env_id": {
+            "type": "string",
+            "title": "实验环境模板"
+          }
+        }
+      },
+      "renderer": "sql_exec",
+      "needs_runtime": true
+    },
+    {
+      "id": "short_answer",
+      "label": "简答/论述题",
+      "icon": "📝",
+      "category": "subjective",
+      "description": "开放作答，由 LLM 按评分点 rubric 判分",
+      "editor_schema": {
+        "type": "object",
+        "required": [
+          "stem",
+          "rubric"
+        ],
+        "properties": {
+          "stem": {
+            "type": "string",
+            "title": "题目",
+            "format": "textarea"
+          },
+          "background": {
+            "type": "string",
+            "title": "背景材料",
+            "format": "textarea"
+          },
+          "reference": {
+            "type": "string",
+            "title": "参考答案",
+            "format": "textarea"
+          },
+          "rubric": {
+            "type": "array",
+            "title": "评分点",
+            "items": {
+              "type": "object",
+              "required": [
+                "point",
+                "score"
+              ],
+              "properties": {
+                "point": {
+                  "type": "string",
+                  "title": "评分点描述"
+                },
+                "score": {
+                  "type": "number",
+                  "title": "分值"
+                }
+              }
+            }
+          },
+          "min_words": {
+            "type": "integer",
+            "title": "最少字数",
+            "default": 0
+          },
+          "keywords": {
+            "type": "array",
+            "title": "必备关键词（缺失扣分）",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "renderer": "short_answer",
+      "needs_runtime": false
+    }
+  ]
+}

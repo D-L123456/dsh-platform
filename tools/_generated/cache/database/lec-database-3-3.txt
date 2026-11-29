@@ -1,0 +1,50 @@
+<<<CONTENT>>>
+## 本节目标
+本节将讲解SQL中如何通过约束保证数据的完整性与一致性，重点包括主键、外键、唯一性和检查约束的定义与作用。同时将介绍如何使用ALTER TABLE语句修改表结构，并讨论索引的创建时机与性能代价。
+
+## 约束类型与作用
+数据库约束用于确保数据的正确性和有效性。PRIMARY KEY约束定义表的主键，保证每行数据的唯一性且非空；FOREIGN KEY约束用于维护表间的引用完整性；UNIQUE约束确保某列的值唯一但允许空值；CHECK约束则允许定义条件表达式来限制列值的范围。这些约束在创建表时可通过CREATE TABLE语句定义，也可后期通过ALTER TABLE添加。
+
+## 表结构修改
+ALTER TABLE语句用于修改现有表的结构，常见操作包括添加列（ADD COLUMN）、删除列（DROP COLUMN）、添加约束（ADD CONSTRAINT）和删除约束（DROP CONSTRAINT）。修改表结构时需注意数据兼容性，例如删除列会导致该列数据永久丢失，添加非空约束需确保现有数据符合条件。
+
+## 索引的创建与代价
+索引是一种提高查询性能的数据结构，但会增加存储空间和写操作（INSERT/UPDATE/DELETE）的维护开销。创建索引的典型时机包括：频繁作为查询条件的列、需要排序或分组的列、以及外键列。然而，索引并非越多越好，过多的索引会降低写操作效率，因此需在读写性能之间权衡。
+
+## 代码示例
+以下SQL示例展示了创建带约束的表、修改表结构以及创建索引的过程：
+```sql
+-- 创建部门表
+CREATE TABLE department (
+    dept_id INT PRIMARY KEY,
+    dept_name VARCHAR(50) UNIQUE NOT NULL
+);
+
+-- 创建员工表（含外键和检查约束）
+CREATE TABLE employee (
+    emp_id INT PRIMARY KEY,
+    emp_name VARCHAR(50) NOT NULL,
+    salary DECIMAL(10,2) CHECK (salary > 0),
+    dept_id INT,
+    FOREIGN KEY (dept_id) REFERENCES department(dept_id)
+);
+
+-- 修改表：添加年龄列
+ALTER TABLE employee ADD COLUMN age INT;
+
+-- 创建索引（针对频繁查询的列）
+CREATE INDEX idx_emp_name ON employee(emp_name);
+```
+关键点说明：主键保证员工编号唯一，外键确保部门编号存在于部门表中，检查约束防止工资为负值。索引idx_emp_name可加速按姓名查询的速度，但会增加插入新员工时的开销。
+
+## 易错点
+1. 添加外键约束时，被引用表必须已存在且具有对应主键或唯一约束。
+2. 删除表或列时若存在外键引用，需先处理依赖关系或使用CASCADE选项。
+3. 盲目添加索引可能导致写操作性能下降，需根据实际查询需求选择。
+
+## 本节小结
+本节介绍了SQL中主要的数据完整性约束及其作用，演示了通过ALTER TABLE修改表结构的方法，并分析了索引的适用场景与代价。合理使用约束和索引是保证数据质量与查询效率的关键。
+
+<<<QUIZ>>>
+Q|choice|以下哪种约束允许字段值为空但要求非空值唯一？|PRIMARY KEY|FOREIGN KEY|UNIQUE|CHECK|2|UNIQUE约束允许空值但要求非空值唯一，其他选项均有不同限制。
+Q|judge|创建索引一定会提高数据库的查询性能，但不会影响写入操作。|false|索引会提高查询速度，但会增加插入、更新和删除操作的开销，因为索引需要同步维护。

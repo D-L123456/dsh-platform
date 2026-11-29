@@ -1,0 +1,80 @@
+{
+  "courses": [
+    {
+      "id": "database",
+      "name": "数据库原理与应用",
+      "direction": "数据库开发",
+      "description": "以银行业务系统为主线，从建库建表到性能调优的数据库闯关实训",
+      "theme": {
+        "primary": "#0052FF",
+        "secondary": "#4D7CFF",
+        "accent": "#F59E0B",
+        "background": "#050912"
+      },
+      "stats": {
+        "levels": 5,
+        "tasks": 15,
+        "stages": 47,
+        "items": 52,
+        "items_by_type": {
+          "fill_blank": 2,
+          "fix_bug": 15,
+          "sql_guide": 15,
+          "order": 5,
+          "line_match": 6,
+          "choice": 7,
+          "sql_exec": 2
+        },
+        "ability_dims": 8,
+        "outcomes": 36,
+        "outcomes_by_category": {
+          "course": 6,
+          "competition": 8,
+          "certificate": 7,
+          "research": 7,
+          "position": 8
+        },
+        "knowledge_nodes": 58,
+        "max_score": 2205
+      },
+      "updated_at": "2026-10-12T05:34:03.740633+00:00"
+    },
+    {
+      "id": "discrete-math",
+      "name": "离散数学",
+      "direction": "计算机科学基础",
+      "description": "计算机类专业的数学基础课，讲授数理逻辑、集合论、关系、图论、组合计数与代数结构，为数据结构、算法、编译原理、数据库等后续课程提供形式化工具",
+      "theme": {
+        "primary": "#0052FF",
+        "secondary": "#4D7CFF",
+        "accent": "#F59E0B",
+        "background": "#050912"
+      },
+      "stats": {
+        "levels": 5,
+        "tasks": 10,
+        "stages": 13,
+        "items": 34,
+        "items_by_type": {
+          "choice": 10,
+          "multi_choice": 10,
+          "judge": 10,
+          "fill_blank": 3,
+          "short_answer": 1
+        },
+        "ability_dims": 5,
+        "outcomes": 44,
+        "outcomes_by_category": {
+          "course": 12,
+          "competition": 10,
+          "certificate": 8,
+          "research": 7,
+          "position": 7
+        },
+        "knowledge_nodes": 29,
+        "max_score": 1200
+      },
+      "updated_at": "2026-10-12T05:34:18.373140+00:00"
+    }
+  ]
+}

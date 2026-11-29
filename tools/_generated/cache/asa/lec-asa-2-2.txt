@@ -1,0 +1,55 @@
+<<<CONTENT>>>
+本节我们将探讨顺序表的核心特性：如何通过连续内存实现随机访问，分析插入删除操作的效率瓶颈，以及动态扩容策略如何保证操作的高效性。
+
+## 连续内存与随机访问
+顺序表将元素存储在连续的内存空间中，每个元素占用相同大小的内存单元。通过首地址（基地址）加上元素索引与单元大小的乘积，可以直接计算出任意元素的物理地址。这种寻址方式使得访问任意位置元素的时间复杂度为 O(1)，实现了真正的随机访问。
+
+## 插入删除的效率分析
+在顺序表中插入或删除元素时，需要移动受影响位置后的所有元素以保持连续性。例如在位置 i 插入元素，需要将 i 及之后的元素向后移动一位；删除操作则需要向前移动。平均情况下需要移动 n/2 个元素，因此时间复杂度为 O(n)。
+
+## 动态扩容策略
+当顺序表空间不足时，需要申请更大的连续内存空间并将原有数据复制到新空间。采用倍乘策略（如容量翻倍）进行扩容，虽然单次扩容成本为 O(n)，但通过摊还分析可知多次操作的平均时间复杂度仍为 O(1)。
+
+```python
+class SequentialList:
+    def __init__(self):
+        self.capacity = 4
+        self.size = 0
+        self.data = [None] * self.capacity
+    
+    def insert(self, index, value):
+        if index < 0 or index > self.size:
+            raise IndexError("Index out of range")
+        if self.size == self.capacity:
+            self._resize()
+        for i in range(self.size, index, -1):
+            self.data[i] = self.data[i-1]
+        self.data[index] = value
+        self.size += 1
+    
+    def _resize(self):
+        self.capacity *= 2
+        new_data = [None] * self.capacity
+        for i in range(self.size):
+            new_data[i] = self.data[i]
+        self.data = new_data
+
+# 示例：插入元素触发扩容
+lst = SequentialList()
+for i in range(5):
+    lst.insert(i, i*2)
+```
+
+代码示例展示了一个简单的动态顺序表实现。当插入元素导致空间不足时，`_resize` 方法会将容量翻倍并迁移数据。插入操作中的元素后移体现了 O(n) 的时间开销。
+
+## 易错点
+1. 忽略索引越界检查可能导致内存访问错误
+2. 扩容时未正确迁移所有现有元素会造成数据丢失
+3. 误认为每次插入操作都是 O(1) 时间，而忽略了扩容和元素移动的开销
+
+## 本节小结
+顺序表通过连续内存实现 O(1) 随机访问，但插入删除操作需要 O(n) 时间。采用倍乘策略的动态扩容能在摊还意义上保持插入操作的高效性。这种结构适合查询频繁、修改较少的场景。
+
+<<<QUIZ>>>
+Q|choice|顺序表实现随机访问的时间复杂度是多少？|O(1)|O(n)|O(log n)|O(n^2)|0|顺序表通过首地址加偏移直接定位元素，访问时间为常数级
+Q|judge|顺序表在插入操作时总是需要移动元素|false|只有在非尾部插入时才需要移动元素，尾部插入不需要移动

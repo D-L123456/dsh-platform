@@ -1,0 +1,1184 @@
+/**
+ * 学生端主题：书页知识卡（paper / book）。
+ *
+ * 两段式架构（视觉重设计 P0）：
+ *   第 1 段 变量层 —— §2 全部 token 挂在 body[data-theme='book']，
+ *         旧变量名（--paper-* / --pp-*）保留为别名指向新 token。
+ *   第 2 段 组件规则层 —— 按视觉规范 §3 写一次组件规则，
+ *         选择器组罗列各页既有 class（pp/st/lv/rv/db/th/cp/cap/qt），
+ *         前缀 body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) 同时覆盖西游主题
+ *         （journey 只在 theme-journey.css 覆写差异变量，规则全部复用）。
+ *   特异性：前缀 = 0,2,1 > scoped 的 .x[data-v-*] = 0,2，无需 !important。
+ */
+
+/* ============================================================
+   第 0 段 · 全主题共享刻度
+   ------------------------------------------------------------
+   字号刻度放在 :root 而不是 body[data-theme]：
+   duo / journey 两套趣味皮肤没有自己的字号表，
+   变量若只挂在 book 上，切皮肤后 var(--fs-h2) 全部失效、字号塌回继承值。
+   ============================================================ */
+:root {
+  --fs-display: 28px;
+  --fs-h1: 20px;
+  --fs-h2: 15px;
+  --fs-h3: 13.5px;
+  --fs-body: 13.5px;
+  --fs-sm: 12.5px;
+  --fs-xs: 11px;
+  --fs-num: 26px;
+}
+
+/* ============================================================
+   第 1 段 · 变量层（book 主题默认值）
+   ============================================================ */
+body[data-theme='book'] {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  background: #f4f4ef !important;
+  color: var(--ink-900);
+  font-family: var(--font-sans);
+
+  /* ---- 面板阶：纸白画布 + 纯白行底 ----
+     方向是「成绩单」：底色像印刷纸（微暖中性，不是冷灰），
+     卡片/行靠 1px 线分层，不靠阴影。 */
+  --paper-50: #ffffff;    /* 卡片 / 行底 */
+  --paper-100: #fafaf6;   /* 次级底、表头、hover */
+  --paper-200: #f4f4ef;   /* 画布（纸白） */
+  --paper-300: #eae9e1;   /* 分隔线（细） */
+  --paper-400: #dcdbd1;   /* 描边（可见但不抢） */
+  --paper-500: #c4c2b6;   /* 强调描边 / 滚动条 */
+  /* ---- 文字阶：墨 ----
+     正文 #1a1f29 对纸白 15:1，辅助字 #6b7280 也有 4.6:1。 */
+  --ink-900: #1a1f29;
+  --ink-700: #3d4450;
+  --ink-500: #6b7280;
+  --ink-400: #949aa5;
+  --ink-300: #c8cbd2;
+  /* ---- 主色：墨蓝 ----
+     全站唯一的主行动色（按钮 / 选中 / 链接）。比靛蓝更沉，
+     像公文抬头，而不是 SaaS 的主按钮。 */
+  --brand: #1d3557;
+  --brand-soft: #eef0f3;
+  --brand-deep: #14263f;
+  /* ---- 强调：黄铜 ----
+     只用于序号、名次、编号、达成标记这类小面积装饰。
+     这是页面上唯一允许出现的"彩色"，一屏面积不超过 5%。 */
+  --accent: #9a6b22;
+  --accent-deep: #7d5518;
+  --accent-soft: #f7f1e4;
+  --accent-rgb: 154, 107, 34;
+  /* ---- 印章色：墨绿（提交 / 正确 / 达标）----
+     比原 #34c38f 更深、更沉，避免「荧光绿」的玩具感。 */
+  --seal: #2f6b4f;
+  --seal-deep: #235540;
+  --seal-soft: #eaf2ee;
+  --seal-rgb: 47, 107, 79;
+  /* ---- 语义色（墨绿 / 赭金 / 朱红 / 靛蓝）---- */
+  --ok: #2f6b4f;
+  --ok-soft: #eaf2ee;
+  --warn: #a6621a;
+  --warn-soft: #fbf2e6;
+  --danger: #a62b22;
+  --danger-soft: #fbeeec;
+  --info: #1d3557;
+  --info-soft: #eef0f3;
+  /* ---- rgba 通道 ---- */
+  --brand-rgb: 29, 53, 87;
+  --ok-rgb: 47, 107, 79;
+  --warn-rgb: 166, 98, 26;
+  --danger-rgb: 166, 43, 34;
+  --ink-rgb: 26, 31, 41;
+  /* ---- 圆角：近乎直角 ----
+     10~14px 圆角是"卡片套件"最明显的记号；2~3px 之后整页从"网页组件"变成"印刷品"。
+     胶囊只留给状态点与进度条。 */
+  --r-seal: 2px;
+  --r-sm: 3px;
+  --r-md: 2px;
+  --r-lg: 4px;
+  --r-pill: 999px;
+  /* ---- 阴影：默认没有 ----
+     卡片/行不用阴影（层级交给 1px 线和留白）；下面四个只允许出现在浮层。 */
+  --shadow-1: 0 1px 1px rgba(26, 31, 41, 0.04);
+  --shadow-2: 0 6px 18px rgba(26, 31, 41, 0.09);
+  --shadow-3: 0 12px 32px rgba(26, 31, 41, 0.13);
+  --shadow-modal: 0 28px 70px rgba(26, 31, 41, 0.20);
+  --ring-focus: 0 0 0 3px rgba(var(--brand-rgb), 0.18);
+  --ring-seal: 0 0 0 3px rgba(var(--seal-rgb), 0.25);
+  /* ---- 间距 ---- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-12: 48px;
+  /* ---- 动效 ---- */
+  --dur-1: 120ms;
+  --dur-2: 180ms;
+  --dur-3: 300ms;
+  --dur-4: 600ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-std: ease;
+  /* ---- 字号刻度（唯一一套；页面内不要再自造 px） ---- */
+  --fs-display: 28px;
+  --fs-h1: 20px;
+  --fs-h2: 15px;
+  --fs-h3: 13.5px;
+  --fs-body: 13.5px;
+  --fs-sm: 12.5px;
+  --fs-xs: 11px;
+  --fs-num: 26px;
+  /* ---- 字体栈（全站无衬线，数字用等宽数字位） ---- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --font-serif: var(--font-sans);
+
+  /* ---- 旧变量别名（存量引用不断） ---- */
+  --paper: var(--paper-200);
+  --paper-card: var(--paper-50);
+  --paper-line: var(--paper-400);
+  --paper-line-soft: var(--paper-300);
+  --paper-ink: var(--ink-900);
+  --paper-ink-2: var(--ink-700);
+  --paper-ink-3: var(--ink-400);
+  --paper-accent: var(--brand);
+  --paper-accent-soft: var(--brand-soft);
+  --paper-sans: var(--font-sans);
+  --paper-serif: var(--font-serif);
+  --paper-display: var(--font-serif);
+  /* ---- 课程包 meta 变量兜底（防学科包自带的底色漏进浅色画布） ---- */
+  --meta-bg: var(--paper-200);
+  --meta-text: var(--ink-900);
+  --meta-text-dim: var(--ink-400);
+  --meta-border: var(--paper-400);
+  --meta-cyan: var(--brand);
+  --meta-gold: var(--warn);
+}
+
+/* 学生侧页面根容器大多自带深色/白色背景，让它透明，露出钢板底 */
+body[data-theme='book'] #app > div:not(.pack-play):not([class*='theme-']) {
+  background-color: transparent;
+}
+body[data-theme='book'] ::-webkit-scrollbar { width: 10px; height: 10px; }
+body[data-theme='book'] ::-webkit-scrollbar-thumb {
+  background: var(--paper-500);
+  border-radius: var(--r-pill);
+  border: 2px solid var(--paper-200);
+}
+body[data-theme='book'] ::-webkit-scrollbar-track { background: transparent; }
+
+/* 主行动钮：纯色靛蓝，不再用渐变（渐变按钮是上一版「工业青」的签名，
+   在学术配色里会和纯色卡片打架） */
+body[data-theme='book'] [class*='-btn'].pp-btn,
+body[data-theme='book'] .cap-go,
+body[data-theme='book'] .cp-btn:not(.cp-btn-soft),
+body[data-theme='book'] .db-ops .db-btn:first-child {
+  background: var(--brand) !important;
+  border-color: var(--brand) !important;
+  color: #ffffff !important;
+}
+body[data-theme='book'] [class*='-btn'].pp-btn:hover:not(:disabled),
+body[data-theme='book'] .cap-go:hover:not(:disabled),
+body[data-theme='book'] .cp-btn:not(.cp-btn-soft):hover:not(:disabled),
+body[data-theme='book'] .db-ops .db-btn:first-child:hover:not(:disabled) {
+  background: var(--brand-deep) !important;
+  border-color: var(--brand-deep) !important;
+}
+/* 焦点环跟随品牌色 */
+body[data-theme='book'] .pp-input:focus,
+body[data-theme='book'] input:focus-visible,
+body[data-theme='book'] select:focus-visible {
+  box-shadow: var(--ring-focus);
+}
+body[data-theme='book'] [class*='-card'],
+body[data-theme='book'] [class*='-head'] {
+  position: relative;
+}
+
+body[data-theme='soft'] {
+  background: #e8edf2 !important;
+  color: #3f4c5a;
+}
+body[data-theme='soft'] ::-webkit-scrollbar { width: 10px; height: 10px; }
+body[data-theme='soft'] ::-webkit-scrollbar-thumb {
+  background: #c5d0dc;
+  border-radius: 99px;
+  border: 2px solid #e8edf2;
+}
+
+/* ============================================================
+   闯关页（pack-play）自身的主题变量：全部改为 token 别名
+   ============================================================ */
+.pack-play.theme-book.theme-book {
+  /* 直接覆写学生端自己的主题变量 —— 所有用变量的元素自动换色 */
+  --pp-bg: var(--paper-200);
+  --pp-panel: var(--paper-50);
+  --pp-line: var(--paper-400);
+  --pp-text: var(--ink-900);
+  --pp-dim: var(--ink-400);
+  --pp-green: var(--ok);
+  --pp-cyan: var(--brand);
+  --pp-gold: var(--warn);
+  --pp-violet: var(--brand-deep);
+  --pp-shadow: var(--shadow-1);
+
+  /* renderer.css / PackPlayView 里 rgba(16,185,129) 之类的字面量已改成 var(--pp-*-rgb)，
+     通道指向语义色，journey 只需覆写语义 token 即可整体换色 */
+  --pp-green-rgb: var(--ok-rgb);
+  --pp-gold-rgb: var(--warn-rgb);
+  --pp-red-rgb: var(--danger-rgb);
+
+  background: var(--paper) !important;
+  font-family: var(--paper-sans);
+  color: var(--paper-ink);
+}
+
+/* 去掉极光背景，纸不需要发光 */
+.pack-play.theme-book.theme-book .pp-aurora { display: none; }
+
+/* ---------- 顶栏（形制 A：实底 + 双界栏书口线） ---------- */
+.pack-play.theme-book.theme-book .pp-topbar,
+.pack-play.theme-book.theme-book .pp-head {
+  background: var(--paper-50);
+  border-bottom: 1px solid var(--paper-400);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+.pack-play.theme-book.theme-book .pp-title {
+  font-family: var(--paper-sans);
+  color: var(--paper-ink);
+  letter-spacing: 0.5px;
+}
+.pack-play.theme-book.theme-book .pp-sub { color: var(--paper-ink-3); }
+
+/* ---------- 侧栏（关卡介绍 / AI 助学） ---------- */
+.pack-play.theme-book.theme-book .pp-side {
+  background: var(--paper-card);
+  border-right: 1px solid var(--paper-line);
+  box-shadow: inset -6px 0 0 var(--paper-card), inset -7px 0 0 var(--paper-line-soft);
+}
+.pack-play.theme-book.theme-book .pp-tab {
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--paper-ink-3);
+  font-family: var(--paper-sans);
+}
+.pack-play.theme-book.theme-book .pp-tab.on {
+  color: var(--paper-accent);
+  border-bottom-color: var(--paper-accent);
+  background: transparent;
+}
+
+/* ---------- 阶段页签 ---------- */
+.pack-play.theme-book.theme-book .pp-stage-tab {
+  border-radius: 0;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--paper-ink-3);
+  font-family: var(--paper-sans);
+}
+.pack-play.theme-book.theme-book .pp-stage-tab:hover {
+  background: transparent;
+  transform: none;
+  color: var(--paper-accent);
+}
+.pack-play.theme-book.theme-book .pp-stage-tab.active {
+  background: transparent;
+  color: var(--paper-accent);
+  border-bottom-color: var(--paper-accent);
+  box-shadow: none;
+}
+.pack-play.theme-book.theme-book .pp-stage-dot {
+  background: var(--paper-300);
+  box-shadow: none;
+}
+.pack-play.theme-book.theme-book .pp-stage-tab.active .pp-stage-dot,
+.pack-play.theme-book.theme-book .pp-stage-tab.done .pp-stage-dot {
+  background: var(--paper-accent);
+}
+
+/* ---------- 题目卡片 ---------- */
+.pack-play.theme-book.theme-book .pp-items { gap: 0; }
+.pack-play.theme-book.theme-book .qt-bg,
+.pack-play.theme-book.theme-book .qt-card,
+.pack-play.theme-book.theme-book [class*="qt-wrap"] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+/* 题干：正文（全站阅读密度最高，15px/1.72 是唯一例外） */
+.pack-play.theme-book.theme-book .qt-stem {
+  font-family: var(--paper-sans);
+  font-size: 15px;
+  line-height: 1.72;
+  color: var(--paper-ink);
+  letter-spacing: 0.2px;
+}
+
+/* 题型标题 / 分值 */
+.pack-play.theme-book.theme-book .qt-title,
+.pack-play.theme-book.theme-book .qt-head {
+  color: var(--paper-ink-3);
+  font-family: var(--paper-sans);
+  letter-spacing: 1px;
+  background: transparent;
+  border: none;
+}
+.pack-play.theme-book.theme-book .qt-points {
+  color: var(--paper-ink-3);
+  background: transparent;
+  border: 1px solid var(--paper-line);
+  border-radius: var(--r-seal);
+}
+.pack-play.theme-book.theme-book .qt-badge {
+  background: transparent;
+  border: 1px solid var(--paper-line);
+  color: var(--paper-ink-3);
+  border-radius: var(--r-seal);
+}
+
+/* 选项：无圆角、虚线下划线，像书里的条目 */
+.pack-play.theme-book.theme-book .qt-option {
+  background: transparent;
+  border: none;
+  border-bottom: 1px dotted var(--paper-line);
+  border-radius: 0;
+  padding: 9px 4px;
+  margin-bottom: 1px;
+  color: var(--paper-ink-2);
+  font-family: var(--paper-sans);
+  font-size: 13.5px;
+  transition: background 0.15s;
+}
+.pack-play.theme-book.theme-book .qt-option:hover:not(:disabled) {
+  background: rgba(var(--brand-rgb), 0.05);
+  transform: none;
+}
+.pack-play.theme-book.theme-book .qt-option.selected {
+  background: var(--paper-accent-soft);
+  border-bottom-color: var(--paper-accent);
+  color: var(--paper-ink);
+  box-shadow: none;
+}
+.pack-play.theme-book.theme-book .qt-option.ok {
+  background: var(--ok-soft);
+  border-bottom-color: var(--ok);
+  color: var(--ok);
+}
+.pack-play.theme-book.theme-book .qt-option.bad {
+  background: var(--danger-soft);
+  border-bottom-color: var(--danger);
+  color: var(--danger);
+}
+
+/* ---------- 按钮（pack-play 局部，与组件规则层同形制） ---------- */
+.pack-play.theme-book.theme-book .pp-btn,
+.pack-play.theme-book.theme-book .pp-submit,
+.pack-play.theme-book.theme-book .pp-pager-btn {
+  border-radius: var(--r-sm);
+  font-family: var(--paper-sans);
+  letter-spacing: 0.8px;
+  box-shadow: none;
+}
+.pack-play.theme-book.theme-book .pp-btn,
+.pack-play.theme-book.theme-book .pp-pager-btn {
+  background: var(--paper-100);
+  border: 1px solid var(--paper-line);
+  color: var(--paper-ink-2);
+}
+.pack-play.theme-book.theme-book .pp-btn:hover,
+.pack-play.theme-book.theme-book .pp-pager-btn:hover:not(:disabled) {
+  background: var(--paper-100);
+  border-color: var(--paper-accent);
+  color: var(--paper-ink);
+  transform: none;
+}
+
+/* 分页 / 进度 */
+.pack-play.theme-book.theme-book .pp-pager {
+  background: var(--paper-card);
+  border: 1px solid var(--paper-line);
+  border-radius: var(--r-sm);
+  box-shadow: none;
+  font-family: var(--paper-sans);
+}
+.pack-play.theme-book.theme-book .pp-pager-dot {
+  background: var(--paper-300);
+  box-shadow: none;
+}
+.pack-play.theme-book.theme-book .pp-pager-dot.on {
+  background: var(--paper-accent);
+}
+
+/* 前置条件 / 提示 */
+.pack-play.theme-book.theme-book .pp-prereq-chip,
+.pack-play.theme-book.theme-book .pp-prereq-note {
+  background: var(--paper-accent-soft);
+  border: 1px solid var(--paper-line);
+  border-radius: var(--r-seal);
+  color: var(--paper-ink-2);
+  font-family: var(--paper-sans);
+}
+
+/* 输入类（填空、简答） */
+.pack-play.theme-book.theme-book input,
+.pack-play.theme-book.theme-book textarea,
+.pack-play.theme-book.theme-book select {
+  background: var(--paper-50);
+  border: 1px solid var(--paper-line);
+  border-radius: var(--r-sm);
+  color: var(--paper-ink);
+  font-family: var(--paper-sans);
+}
+.pack-play.theme-book.theme-book input:focus,
+.pack-play.theme-book.theme-book textarea:focus {
+  border-color: var(--brand);
+  box-shadow: var(--ring-focus);
+}
+
+/* ============================================================
+   补充覆盖：renderer.css / PackPlayView 里硬编码的 emerald
+   （变量只能管到用了 var() 的地方，这些是写死的 rgba(16,185,129)）
+   ============================================================ */
+
+/* 选项前的字母徽章（模板可能是 span 或 ::before，三种都盖） */
+.pack-play.theme-book.theme-book .qt-option > span:first-child,
+.pack-play.theme-book.theme-book .qt-option::before {
+  background: transparent !important;
+  border: 1px solid var(--paper-line) !important;
+  border-radius: var(--r-seal) !important;
+  color: var(--paper-accent) !important;
+  font-family: var(--paper-serif) !important;
+  font-style: italic;
+  box-shadow: none !important;
+}
+.pack-play.theme-book.theme-book .qt-option.selected > span:first-child,
+.pack-play.theme-book.theme-book .qt-option.selected::before {
+  border-color: var(--paper-accent) !important;
+  color: var(--paper-accent) !important;
+  font-weight: 700;
+}
+
+/* 顶栏 / 页脚的小按钮 */
+.pack-play.theme-book.theme-book .pp-btn-ghost {
+  background: transparent !important;
+  border: 1px solid var(--paper-line) !important;
+  color: var(--paper-ink-3) !important;
+  border-radius: var(--r-sm) !important;
+}
+.pack-play.theme-book.theme-book .pp-btn-ghost:hover {
+  background: var(--paper-accent-soft) !important;
+  border-color: var(--paper-accent) !important;
+  color: var(--paper-ink) !important;
+  transform: none !important;
+}
+
+/* 5C 匹配卡：彩色边框柔化成纸张描线 */
+.pack-play.theme-book.theme-book .pp-match-card {
+  background: var(--paper-card) !important;
+  border: 1px solid var(--paper-line) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: none !important;
+}
+.pack-play.theme-book.theme-book .pp-match-head {
+  color: var(--paper-ink-3) !important;
+  letter-spacing: 0.8px;
+}
+.pack-play.theme-book.theme-book .pp-match-row {
+  color: var(--paper-ink-2) !important;
+  border-bottom: 1px dotted var(--paper-line-soft);
+}
+.pack-play.theme-book.theme-book .pp-match-row b {
+  color: var(--paper-accent) !important;
+}
+
+/* 关卡 tab / 徽章：去掉胶囊，改书签感 */
+.pack-play.theme-book.theme-book .pp-badge {
+  background: transparent !important;
+  border: 1px solid var(--paper-line) !important;
+  border-radius: var(--r-seal) !important;
+  color: var(--paper-ink-3) !important;
+}
+
+/* 提交按钮：改成"印章"——全站行动色 --seal 实底 */
+.pack-play.theme-book.theme-book .pp-submit,
+.pack-play.theme-book.theme-book button[class*="submit"] {
+  background: var(--seal) !important;
+  border: 1px solid var(--seal) !important;
+  color: #ffffff !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: none !important;
+  font-family: var(--paper-serif) !important;
+  letter-spacing: 1.4px;
+  font-weight: 600;
+}
+.pack-play.theme-book.theme-book .pp-submit:hover:not(:disabled),
+.pack-play.theme-book.theme-book button[class*="submit"]:hover:not(:disabled) {
+  background: var(--seal-deep) !important;
+  border-color: var(--seal-deep) !important;
+}
+.pack-play.theme-book.theme-book .pp-submit:active:not(:disabled),
+.pack-play.theme-book.theme-book button[class*="submit"]:active:not(:disabled) {
+  box-shadow: inset 0 1px 2px rgba(var(--seal-rgb), 0.35) !important;
+}
+.pack-play.theme-book.theme-book .pp-submit:disabled,
+.pack-play.theme-book.theme-book button[class*="submit"]:disabled {
+  background: var(--paper-300) !important;
+  border-color: var(--paper-400) !important;
+  color: var(--ink-400) !important;
+}
+
+/* 题目容器：透明，让纸面透上来（签名双界栏） */
+.pack-play.theme-book.theme-book .qt {
+  background: var(--paper-card) !important;
+  border: 1px solid var(--paper-line) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: inset 0 0 0 5px var(--paper-card), inset 0 0 0 6px var(--paper-line-soft) !important;
+}
+
+/* 提交按钮（StageRunner 的 .qt-btn）：印章 */
+.pack-play.theme-book.theme-book .qt-btn {
+  background: var(--seal) !important;
+  border: 1px solid var(--seal) !important;
+  border-radius: var(--r-sm) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+  font-family: var(--paper-serif) !important;
+  letter-spacing: 1.4px;
+  font-weight: 600;
+}
+.pack-play.theme-book.theme-book .qt-btn:hover:not(:disabled) {
+  background: var(--seal-deep) !important;
+  border-color: var(--seal-deep) !important;
+}
+.pack-play.theme-book.theme-book .qt-btn:active:not(:disabled) {
+  box-shadow: inset 0 1px 2px rgba(var(--seal-rgb), 0.35) !important;
+}
+.pack-play.theme-book.theme-book .qt-btn:disabled {
+  background: var(--paper-300) !important;
+  border-color: var(--paper-400) !important;
+  color: var(--ink-400) !important;
+}
+.pack-play.theme-book.theme-book .qt-btn-ghost {
+  background: transparent !important;
+  border: 1px solid var(--paper-line) !important;
+  border-radius: var(--r-sm) !important;
+  color: var(--paper-ink-3) !important;
+  font-family: var(--paper-sans) !important;
+}
+.pack-play.theme-book.theme-book .qt-btn-ghost:hover {
+  border-color: var(--paper-accent) !important;
+  color: var(--paper-accent) !important;
+}
+
+/* 对 / 错反馈：批改红笔的力度（淡底 + 同色左缘） */
+.pack-play.theme-book.theme-book .pp-result.ok {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+  box-shadow: inset 3px 0 0 var(--ok);
+}
+.pack-play.theme-book.theme-book .pp-result.warn {
+  background: var(--warn-soft);
+  border-color: var(--warn);
+  box-shadow: inset 3px 0 0 var(--warn);
+}
+
+/* ============================================================
+   第 2 段 · 组件规则层（P0-3）
+   前缀 body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) = 0,2,1，
+   压过 scoped 的 0,2,0；journey 通过变量覆写自动换肤，规则不重复。
+   新增规则不加 !important（变量层到位后 scoped 引用变量的元素自动生效）。
+   ============================================================ */
+
+/* ---------- 1.6 焦点与键盘可达性：全站焦点环 ---------- */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) input:focus-visible,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) textarea:focus-visible,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) select:focus-visible,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) button:focus-visible,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) a:focus-visible {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: var(--ring-focus);
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .st-primary:focus-visible,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .lv-primary:focus-visible,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .rv-primary:focus-visible,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .th-primary:focus-visible,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cp-btn:focus-visible,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-submit:focus-visible,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-guide-go:focus-visible,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-empty-go:focus-visible,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .st-node:focus-visible {
+  box-shadow: var(--ring-seal);
+}
+
+/* ---------- 3.2 按钮 · secondary 形制 ---------- */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-btn,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-pager-btn,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .st-btn,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .lv-btn,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .rv-btn,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .db-btn,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .th-btn,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cap-btn,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .page-btn {
+  background: var(--paper-100);
+  border: 1px solid var(--paper-400);
+  border-radius: var(--r-sm);
+  color: var(--ink-700);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  min-height: 32px;
+  padding: 6px 14px;
+  box-shadow: none;
+  transition: background var(--dur-1) var(--ease-std), border-color var(--dur-1) var(--ease-std),
+    color var(--dur-1) var(--ease-std), box-shadow var(--dur-1) var(--ease-std);
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-btn:hover:not(:disabled),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-pager-btn:hover:not(:disabled),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .st-btn:hover:not(:disabled),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .lv-btn:hover:not(:disabled),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .rv-btn:hover:not(:disabled),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .db-btn:hover:not(:disabled),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .th-btn:hover:not(:disabled),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cap-btn:hover:not(:disabled),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .page-btn:hover:not(:disabled) {
+  background: var(--paper-100);
+  border-color: var(--brand);
+  color: var(--ink-900);
+  transform: translateY(-1px);
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-btn:active:not(:disabled),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-pager-btn:active:not(:disabled),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .st-btn:active:not(:disabled),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .lv-btn:active:not(:disabled),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .rv-btn:active:not(:disabled),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .db-btn:active:not(:disabled),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .th-btn:active:not(:disabled),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cap-btn:active:not(:disabled),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .page-btn:active:not(:disabled) {
+  background: var(--brand-soft);
+  transform: none;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-btn:disabled,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-pager-btn:disabled,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .st-btn:disabled,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .lv-btn:disabled,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .rv-btn:disabled,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .db-btn:disabled,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .th-btn:disabled,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cap-btn:disabled,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .page-btn:disabled {
+  background: var(--paper-300);
+  border-color: var(--paper-400);
+  color: var(--ink-400);
+  cursor: not-allowed;
+}
+
+/* ---------- 3.2 按钮 · ghost 形制 ---------- */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cp-btn-ghost,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .lv-type-btn,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .lv-plus,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .lv-task-move button,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .lv-task-del {
+  background: transparent;
+  border: 1px solid var(--paper-400);
+  border-radius: var(--r-sm);
+  color: var(--ink-500);
+  font-family: var(--font-sans);
+  transition: background var(--dur-1) var(--ease-std), border-color var(--dur-1) var(--ease-std),
+    color var(--dur-1) var(--ease-std);
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cp-btn-ghost:hover:not(:disabled),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .lv-type-btn:hover:not(:disabled),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .lv-plus:hover:not(:disabled),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .lv-task-move button:hover:not(:disabled),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .lv-task-del:hover:not(:disabled) {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  color: var(--brand-deep);
+}
+
+/* 次级行动：列表行内的轻操作。
+   不填充、不描边，默认只有文字 —— 一屏 8 个实心按钮会形成"按钮墙"，
+   把视线的落点从数字（成绩单真正的主角）抢走。 */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cp-btn.cp-btn-soft {
+  background: transparent;
+  border-color: transparent;
+  color: var(--brand);
+  font-weight: 500;
+  padding: 6px 10px;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cp-btn.cp-btn-soft:hover:not(:disabled) {
+  background: var(--brand-soft);
+  border-color: transparent;
+  color: var(--brand-deep);
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cp-btn.cp-btn-soft:focus-visible {
+  outline: none;
+  box-shadow: var(--ring-focus);
+}
+
+/* 次级行动：列表行内的轻操作。
+   不填充、不描边，默认只有文字 —— 一屏 8 个实心按钮会形成"按钮墙"，
+   把视线从数字（成绩单真正的主角）上抢走。 */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cp-btn.cp-btn-soft {
+  background: transparent;
+  border-color: transparent;
+  color: var(--brand);
+  font-weight: 500;
+  padding: 6px 10px;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cp-btn.cp-btn-soft:hover:not(:disabled) {
+  background: var(--brand-soft);
+  border-color: transparent;
+  color: var(--brand-deep);
+}
+
+/* ---------- 3.2 按钮 · primary（品牌靛蓝实底，全站唯一实心按钮） ----------
+   绿（--seal）只留给「正确 / 达成」这类状态，不再兼任主行动色。 */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cp-btn:not(.cp-btn-soft),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .th-primary,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .st-primary,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .lv-primary,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .rv-primary,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-empty-go {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: var(--r-sm);
+  font-family: var(--font-sans);
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cp-btn:not(.cp-btn-soft):not(.cp-btn-soft):hover:not(:disabled),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .th-primary:hover:not(:disabled),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .st-primary:hover:not(:disabled),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .lv-primary:hover:not(:disabled),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .rv-primary:hover:not(:disabled),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-empty-go:hover:not(:disabled) {
+  background: var(--brand-deep);
+  border-color: var(--brand-deep);
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cp-btn:not(.cp-btn-soft):not(.cp-btn-soft):active:not(:disabled),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .th-primary:active:not(:disabled),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .st-primary:active:not(:disabled),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .lv-primary:active:not(:disabled),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .rv-primary:active:not(:disabled),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-empty-go:active:not(:disabled) {
+  background: var(--brand-deep);
+  box-shadow: inset 0 1px 2px rgba(var(--brand-rgb), 0.35);
+  transform: none;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cp-btn:not(.cp-btn-soft):not(.cp-btn-soft):disabled,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .th-primary:disabled,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .st-primary:disabled,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .lv-primary:disabled,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .rv-primary:disabled,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-empty-go:disabled {
+  background: var(--paper-300);
+  border-color: var(--paper-400);
+  color: var(--ink-400);
+  cursor: not-allowed;
+}
+/* 页面主提交印：衬线 + 宽字距（闯关页专属仪式感） */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-guide-go {
+  background: var(--seal);
+  border: 1px solid var(--seal);
+  border-radius: var(--r-sm);
+  color: #ffffff;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: 1.4px;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-guide-go:hover:not(:disabled) {
+  background: var(--brand-deep);
+  border-color: var(--brand-deep);
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-guide-go:active:not(:disabled) {
+  box-shadow: inset 0 1px 2px rgba(var(--seal-rgb), 0.35);
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-guide-go:disabled {
+  background: var(--paper-300);
+  border-color: var(--paper-400);
+  color: var(--ink-400);
+}
+
+/* ---------- 3.2 按钮 · danger 形制（审核页驳回） ---------- */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .rv-danger {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--danger);
+  transition: background var(--dur-1) var(--ease-std);
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .rv-danger:hover:not(:disabled) {
+  background: var(--danger);
+  color: #ffffff;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .rv-danger.arming {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+/* ---------- 3.3 输入框三态 + 焦点环 ---------- */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) input:not([type='checkbox']):not([type='radio']):not([type='range']),
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) textarea,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) select {
+  background: var(--paper-50);
+  border: 1px solid var(--paper-400);
+  border-radius: var(--r-sm);
+  color: var(--ink-900);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  padding: 7px 10px;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) textarea { line-height: 1.7; }
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) input:not([type='checkbox']):not([type='radio']):not([type='range']):hover,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) textarea:hover,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) select:hover {
+  border-color: var(--paper-500);
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) input:not([type='checkbox']):not([type='radio']):not([type='range']):focus,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) textarea:focus,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) select:focus {
+  border-color: var(--brand);
+  box-shadow: var(--ring-focus);
+  outline: none;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) input::placeholder,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) textarea::placeholder {
+  color: var(--ink-400);
+}
+
+/* ---------- 3.4 徽章（2px 印章形制，禁胶囊） ---------- */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cp-tag,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-rr-tag,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .lv-tab-n,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cap-chip,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .st-dirty,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cp-stats span {
+  border-radius: var(--r-seal);
+  background: var(--paper-100);
+  border: 1px solid var(--paper-400);
+  color: var(--ink-500);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-badge.ok {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+  color: var(--ok);
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-badge.warn {
+  background: var(--warn-soft);
+  border-color: var(--warn);
+  color: var(--warn);
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-chip.bad { color: var(--danger); }
+
+/* 印章徽记（题号 / 序号 / 名次）：--seal 实底 + 衬线 */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-task-id,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .qt-key,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .lv-q-no,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cap-step-medal {
+  background: var(--seal);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--r-seal);
+  font-family: var(--font-serif);
+  letter-spacing: 1px;
+}
+
+/* ---------- 3.5 进度条 ---------- */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cp-prog-bar,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cap-dim-bar,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .c5-bar {
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--paper-300);
+  box-shadow: none;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cp-prog-fill,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cap-dim-bar i,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .c5-bar i {
+  background: linear-gradient(90deg, var(--paper-500), var(--brand));
+  border-radius: var(--r-pill);
+  transition: width var(--dur-4) var(--ease-out);
+}
+
+/* ---------- 3.6 模态框 ---------- */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cp-mask,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .th-mask,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .lv-mask,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .st-mask,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-guide-mask {
+  background: rgba(var(--ink-rgb), 0.4);
+  backdrop-filter: blur(3px);
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cp-modal,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .th-modal,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .lv-modal,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .st-modal,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-guide-card {
+  background: var(--paper-50);
+  border: 1px solid var(--paper-400);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-modal);
+  animation: dsh-modal-in var(--dur-3) var(--ease-out);
+}
+@keyframes dsh-modal-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+/* ---------- 3.7 页面头（双界栏，全站签名） ---------- */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-head,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cp-head,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .th-head,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .st-head,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .lv-head,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .db-head,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .rv-head,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cap-head,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .topbar {
+  background: var(--paper-50);
+  border-bottom: 1px solid var(--paper-400);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-head {
+  min-height: 56px;
+  padding-top: 0;
+  padding-bottom: 0;
+  backdrop-filter: none;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .topbar {
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--r-sm);
+}
+/* 头部标题统一 h1 17px/700 sans（排行榜页主标题允许衬线） */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-title,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cp-title,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .th-title,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .st-course,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .lv-course,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .db-course,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .rv-course,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cap-title h1 {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink-900);
+  letter-spacing: 0.5px;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .topbar-title {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink-900);
+  letter-spacing: 1px;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-sub,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cp-sub,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .th-sub,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .st-sub,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .lv-sub,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .db-sub,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .rv-sub,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .topbar-sub,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cap-sub {
+  color: var(--ink-400);
+  font-size: 12px;
+}
+
+/* ---------- 1.3 卡片统一（纸卡 + 海拔系统） ---------- */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cp-card,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .th-card,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .db-card,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .rv-card,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-glass,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cap-card,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .lv-q,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .lv-match-card {
+  background: var(--paper-50);
+  border: 1px solid var(--paper-400);
+  border-radius: var(--r-md);
+}
+/* 签名双界栏 + 静置阴影 */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-glass,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cap-card,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .db-card,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .th-card {
+  box-shadow: var(--shadow-1);
+}
+
+/* ---------- 1.5 加载 / 错误 / 空状态 ---------- */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-loading,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cp-state,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .th-state,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .st-state,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .lv-state,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .db-state,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .rv-state,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cap-loading {
+  background: var(--paper-100);
+  border: 1px solid var(--paper-400);
+  border-radius: var(--r-md);
+  padding: var(--sp-12) var(--sp-4);
+  color: var(--ink-500);
+  font-size: 12px;
+  text-align: center;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-error,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cp-error,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .th-err,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .st-err,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .lv-err,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .db-err,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .rv-err,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .cap-error {
+  background: var(--danger-soft);
+  border: 1px solid var(--danger);
+  border-radius: var(--r-md);
+  padding: var(--sp-12) var(--sp-4);
+  color: var(--danger);
+  font-size: 12px;
+  text-align: center;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-empty,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .th-empty,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .rv-empty,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .lv-empty,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .lv-q-empty,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .db-empty {
+  padding: var(--sp-12) var(--sp-4);
+  color: var(--ink-500);
+  font-size: 12px;
+  text-align: center;
+}
+/* 空状态图标：空白藏书章（1px 界线小方框） */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-empty-icon,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .th-empty-icon,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .rv-empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: var(--sp-2);
+  border: 1px solid var(--paper-400);
+  border-radius: var(--r-seal);
+  color: var(--ink-300);
+  font-size: 20px;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-empty-hint,
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .rv-empty-hint {
+  color: var(--ink-500);
+  font-size: 12px;
+}
+
+/* ---------- 2.7.4 学情三档：归入语义通道（对抗 scoped 里的字面量） ---------- */
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .st-node.m-good {
+  border-color: var(--ok) !important;
+  background: var(--ok-soft) !important;
+  box-shadow: inset 0 0 0 3px var(--ok-soft), inset 0 0 0 4px rgba(var(--ok-rgb), 0.35) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .st-node.m-watch {
+  border-color: var(--warn) !important;
+  background: var(--warn-soft) !important;
+  box-shadow: inset 0 0 0 3px var(--warn-soft), inset 0 0 0 4px rgba(var(--warn-rgb), 0.35) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .st-node.m-weak {
+  border-color: var(--danger) !important;
+  background: var(--danger-soft) !important;
+  box-shadow: inset 0 0 0 3px var(--danger-soft), inset 0 0 0 4px rgba(var(--danger-rgb), 0.35) !important;
+}
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .smb-good { background: var(--ok-soft); color: var(--ok); }
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .smb-watch { background: var(--warn-soft); color: var(--warn); }
+body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .smb-weak { background: var(--danger-soft); color: var(--danger); }
+
+/* ---------- 1.6 动效纪律：prefers-reduced-motion 下关闭装饰动画 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-aurora span,
+  body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-confetti span,
+  body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .pp-result-stars span,
+  body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .logo-pulse,
+  body:is([data-theme='book'],[data-theme='journey'],[data-theme='cosmos'],[data-theme='sx']) .portal-logo-ring {
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+   选课中心区块标题的"章"节奏与衬线标题（旧块收编为 token 引用）
+   ============================================================ */
+body[data-theme='book'] .cp-brand,
+body[data-theme='book'] .cap-cat {
+  color: var(--ink-900);
+  font-family: var(--paper-serif);
+}
+body[data-theme='book'] .cp-block-head h2 {
+  color: var(--ink-900);
+  border-left: 3px solid var(--brand);
+  padding-left: var(--sp-3);
+  font-weight: 700;
+}
+body[data-theme='book'] .cp-block-sub,
+body[data-theme='book'] .cp-desc {
+  color: var(--ink-400);
+}
+
+/* ---------- 画布兜底：课程包 meta 主题的底色不许从圆角容器外漏出来 ---------- */
+html:has(body[data-theme='book']) {
+  background: #f4f4ef !important;
+}
+/* 能力页维度色点：JS 调色板是冷色，书卷暖色系下降饱和融入 */
+body[data-theme='book'] .cap-dim-dot {
+  filter: saturate(0.45);
+}
+
+/* ============================================================
+   「工」专属配色收口 —— 对齐参考稿（浅蓝灰画布 / 白卡片 / 青主色 / 绿达成）
+   只作用于 data-theme='book'，西游与闯关主题不受影响。
+   ============================================================ */
+
+/* 进度条：默认靛蓝渐变；只有带语义档位（hi/ok/on）时才转墨绿。
+   上一版是「所有条子一律绿」，导致 20% 和 100% 长得一样，阈值语义被抹平。 */
+body[data-theme='book'] [class*='-bar'] i,
+body[data-theme='book'] .theme-book.theme-book [class*='-bar'] i {
+  background: linear-gradient(90deg, rgba(var(--brand-rgb), 0.45), var(--brand)) !important;
+}
+body[data-theme='book'] [class*='-bar'] i.hi,
+body[data-theme='book'] [class*='-bar'] i.ok,
+body[data-theme='book'] [class*='-bar'] i.on,
+body[data-theme='book'] .theme-book.theme-book [class*='-bar'] i.hi,
+body[data-theme='book'] .theme-book.theme-book [class*='-bar'] i.ok,
+body[data-theme='book'] .theme-book.theme-book [class*='-bar'] i.on {
+  background: linear-gradient(90deg, rgba(var(--ok-rgb), 0.45), var(--ok)) !important;
+}
+
+/* 个人能力雷达 vs 班级基准：不引入第二种彩色。
+   班级是参照系（灰），个人是本页主角（墨蓝）。原来个人用紫罗兰，
+   一页里同时出现墨蓝、墨绿、紫三种线，雷达看起来像从别处抠来的。 */
+body[data-theme='book'] .db-shape,
+body[data-theme='book'] .theme-book.theme-book .db-shape {
+  fill: rgba(var(--ink-rgb), 0.05) !important;
+  stroke: rgba(var(--ink-rgb), 0.28) !important;
+}
+body[data-theme='book'] .db-shape-student,
+body[data-theme='book'] .theme-book.theme-book .db-shape-student {
+  fill: rgba(var(--brand-rgb), 0.16) !important;
+  stroke: var(--brand) !important;
+}
+
+/* 卡片：参考稿是 1px 浅描边 + 极浅投影，不要纸感的重边和内嵌白线 */
+body[data-theme='book'] .theme-book.theme-book .cap-card,
+body[data-theme='book'] .theme-book.theme-book .db-card,
+body[data-theme='book'] .theme-book.theme-book .st-card,
+body[data-theme='book'] .theme-book.theme-book .lv-card {
+  border-color: var(--paper-400) !important;
+  box-shadow: var(--shadow-1) !important;
+}

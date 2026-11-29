@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>闯关报告预览</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif; background: rgba(15,23,42,0.5); backdrop-filter: blur(4px); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.report-modal { width: 520px; max-width: 92vw; background: #fff; border-radius: 20px; display: flex; flex-direction: column; box-shadow: 0 20px 60px rgba(0,0,0,0.2); overflow: hidden; animation: reportIn 300ms ease-out; }
+@keyframes reportIn { from { opacity: 0; transform: scale(0.92) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+.report-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px 16px; border-bottom: 1px solid #F1F5F9; }
+.report-title { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; color: #0F172A; }
+.report-icon { font-size: 24px; }
+.report-close-btn { width: 32px; height: 32px; border: none; border-radius: 8px; background: #F1F5F9; font-size: 14px; color: #64748B; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.report-summary { padding: 16px 24px; display: flex; align-items: center; gap: 10px; }
+.report-task-badge { background: linear-gradient(135deg, #0052FF, #4D7CFF); color: #fff; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 6px; }
+.report-task-name { font-size: 16px; font-weight: 700; color: #0F172A; }
+.report-stats { display: flex; gap: 0; padding: 0 24px; margin-bottom: 16px; }
+.stat-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 8px; background: #F8FAFC; border-radius: 10px; margin: 0 4px; }
+.stat-icon { font-size: 18px; }
+.stat-label { font-size: 11px; color: #64748B; }
+.stat-value { font-size: 18px; font-weight: 700; color: #0F172A; }
+.stat-value.score { color: #0052FF; }
+.score-total { font-size: 12px; font-weight: 400; color: #94A3B8; }
+.stat-value.zero { color: #10B981; }
+.report-abilities { padding: 0 24px; margin-bottom: 16px; }
+.abilities-title { font-size: 12px; font-weight: 600; color: #0F172A; margin-bottom: 10px; }
+.abilities-list { display: flex; flex-direction: column; gap: 8px; }
+.ability-gain-item { display: flex; align-items: center; gap: 10px; }
+.ability-name { font-size: 12px; color: #334155; width: 70px; flex-shrink: 0; }
+.ability-bar-track { flex: 1; height: 8px; background: #F1F5F9; border-radius: 4px; overflow: hidden; }
+.ability-bar-fill { height: 100%; background: linear-gradient(90deg, #0891B2, #06B6D4); border-radius: 4px; transition: width 500ms ease-out; }
+.ability-value { font-size: 12px; font-weight: 600; color: #0891B2; width: 36px; text-align: right; flex-shrink: 0; }
+.report-ai-section { padding: 0 24px; margin-bottom: 16px; }
+.ai-section-title { font-size: 12px; font-weight: 600; color: #0F172A; margin-bottom: 10px; }
+.ai-content { font-size: 13px; line-height: 1.8; color: #334155; background: #F8FAFC; border-radius: 10px; padding: 14px 16px; border: 1px solid #E2E8F0; }
+.report-footer { padding: 14px 24px; border-top: 1px solid #F1F5F9; display: flex; justify-content: flex-end; }
+.btn-continue { padding: 8px 24px; border: none; border-radius: 8px; background: linear-gradient(135deg, #0052FF, #4D7CFF); color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 14px rgba(0,82,255,0.25); }
+</style>
+</head>
+<body>
+<div class="report-modal">
+  <div class="report-header">
+    <div class="report-title"><span class="report-icon">🏆</span><span>闯关报告</span></div>
+    <button class="report-close-btn">✕</button>
+  </div>
+  <div class="report-summary">
+    <div class="report-task-badge">任务 1.1</div>
+    <div class="report-task-name">建库</div>
+  </div>
+  <div class="report-stats">
+    <div class="stat-item"><span class="stat-icon">⏱</span><span class="stat-label">本次用时</span><span class="stat-value">3分5秒</span></div>
+    <div class="stat-item"><span class="stat-icon">⭐</span><span class="stat-label">综合评分</span><span class="stat-value score">93<span class="score-total"> / 100</span></span></div>
+    <div class="stat-item"><span class="stat-icon">❌</span><span class="stat-label">错误次数</span><span class="stat-value">2次</span></div>
+  </div>
+  <div class="report-abilities">
+    <div class="abilities-title">🎯 本次提升的能力点</div>
+    <div class="abilities-list">
+      <div class="ability-gain-item"><span class="ability-name">环境搭建</span><div class="ability-bar-track"><div class="ability-bar-fill" style="width:70%"></div></div><span class="ability-value">+18</span></div>
+      <div class="ability-gain-item"><span class="ability-name">数据建模</span><div class="ability-bar-track"><div class="ability-bar-fill" style="width:10%"></div></div><span class="ability-value">+3</span></div>
+      <div class="ability-gain-item"><span class="ability-name">SQL操作</span><div class="ability-bar-track"><div class="ability-bar-fill" style="width:10%"></div></div><span class="ability-value">+3</span></div>
+      <div class="ability-gain-item"><span class="ability-name">安全特性</span><div class="ability-bar-track"><div class="ability-bar-fill" style="width:10%"></div></div><span class="ability-value">+3</span></div>
+    </div>
+  </div>
+  <div class="report-ai-section">
+    <div class="ai-section-title">🤖 AI点评</div>
+    <div class="ai-content">同学在1.1建库任务中表现非常出色，总用时仅3分5秒且综合评分高达93分，展现出高效的学习能力和扎实的数据库基础。各阶段时间分配合理，基础阶段40秒快速完成，进阶阶段55秒稳扎稳打，挑战阶段1分30秒思路清晰。建议在挑战阶段进一步提升细节把控能力，减少操作失误，相信通过积累实战经验，错误次数会逐步降低。继续保持良好状态，未来任务定能更上一层楼！</div>
+  </div>
+  <div class="report-footer">
+    <button class="btn-continue">继续下一关 ➤</button>
+  </div>
+</div>
+</body>
+</html>

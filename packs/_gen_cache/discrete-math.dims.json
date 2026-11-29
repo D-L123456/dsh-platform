@@ -1,0 +1,32 @@
+[
+  {
+    "id": "logic",
+    "name": "逻辑推理",
+    "desc": "能够识别命题结构，正确使用真值表与推理规则进行演绎，并能判断论证有效性",
+    "generated_by": "ability-agent"
+  },
+  {
+    "id": "set_operation",
+    "name": "集合运算",
+    "desc": "能够准确表示集合及其分类，熟练完成并集、交集、补集等集合运算",
+    "generated_by": "ability-agent"
+  },
+  {
+    "id": "relation_analysis",
+    "name": "关系分析",
+    "desc": "能够判断关系的性质（如自反性、对称性、传递性），并使用矩阵或图表示关系",
+    "generated_by": "ability-agent"
+  },
+  {
+    "id": "graph_traversal",
+    "name": "图遍历",
+    "desc": "能够识别不同类型的图结构，并正确实现深度优先搜索和广度优先搜索算法",
+    "generated_by": "ability-agent"
+  },
+  {
+    "id": "combinatorics",
+    "name": "组合计数",
+    "desc": "能够运用排列组合原理和计数规则解决实际问题",
+    "generated_by": "ability-agent"
+  }
+]
